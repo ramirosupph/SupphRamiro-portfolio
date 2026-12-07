@@ -111,7 +111,6 @@ window.setInterval(updateBuenosAiresClock, 15000);
 const header = document.getElementById('siteHeader');
 const landingShell = document.getElementById('landingShell');
 const scrollProgress = document.getElementById('scrollProgress');
-const heroRoleTag = document.querySelector('.hero__role-tag');
 const worksSection = document.getElementById('work');
 const navLinks = document.querySelectorAll('.site-nav__link');
 const sections = ['about', 'work', 'contact']
@@ -130,12 +129,6 @@ function updateHeaderState() {
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const progress = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
     scrollProgress.style.transform = `scaleX(${progress.toFixed(4)})`;
-  }
-
-  // Profundidad sutil en el tag de rol del Hero (solo desktop con movimiento habilitado)
-  if (heroRoleTag && isFinePointer && !prefersReducedMotion && scrollY < window.innerHeight) {
-    const shift = Math.min(scrollY * 0.08, 36);
-    heroRoleTag.style.transform = `translate3d(0, calc(-0.18em - ${shift.toFixed(1)}px), 0)`;
   }
 
   if (worksSection) {
