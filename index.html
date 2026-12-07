@@ -3,26 +3,614 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ramiro Supph - Portfolio</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      text-align: center;
-    }
-    h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
-    p { color: #94a3b8; font-size: 1.1rem; }
-  </style>
+  <title>RAMIRO SUPPH® — Diseñador Multimedial</title>
+  <meta
+    name="description"
+    content="Portfolio profesional de RAMIRO SUPPH®, Diseñador Multimedial en Buenos Aires, Argentina. Diseño gráfico, edición de video, inteligencia artificial y motion graphics."
+  />
+
+  <!-- Tipografías: Poppins (Bold/ExtraBold/Black) + Inter (+ Montserrat alternativa). Prohibido Roboto. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@600;700;800&family=Poppins:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles/main.css" />
 </head>
 <body>
-  <main>
-    <h1>Ramiro Supph</h1>
-    <p>Portfolio conectado correctamente con GitHub y Vercel 🚀</p>
+  <!-- Textura sutil editorial (grano analógico) -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Cursor editorial personalizado (solo desktop con mouse) -->
+  <div class="custom-cursor" aria-hidden="true">
+    <span class="custom-cursor__label"></span>
+  </div>
+
+  <!-- =========================================================
+       HEADER — Simple, elegante y dinámico
+  ========================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a href="#top" class="brand-mark" aria-label="RAMIRO SUPPH inicio">
+        <span class="brand-mark__text">RAMIRO SUPPH<sup>®</sup></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#about" class="site-nav__link" data-nav="about">
+          <span class="link-roll"><span class="link-roll__inner" data-text="ABOUT">ABOUT</span></span>
+        </a>
+        <a href="#work" class="site-nav__link" data-nav="work">
+          <span class="link-roll"><span class="link-roll__inner" data-text="WORK">WORK</span></span>
+        </a>
+        <a href="#contact" class="site-nav__link" data-nav="contact">
+          <span class="link-roll"><span class="link-roll__inner" data-text="CONTACT">CONTACT</span></span>
+        </a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <span class="menu-toggle__label">MENÚ</span>
+        <span class="menu-toggle__lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menú mobile editorial fullscreen -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu__inner">
+      <div class="mobile-menu__meta">
+        <span>BUENOS AIRES, ARGENTINA</span>
+        <span class="live-clock" data-clock>--:-- ART</span>
+      </div>
+      <nav class="mobile-menu__nav" aria-label="Navegación móvil">
+        <a href="#about" class="mobile-menu__link">
+          <span class="mobile-menu__index">01</span>
+          <span class="mobile-menu__text">ABOUT</span>
+        </a>
+        <a href="#work" class="mobile-menu__link">
+          <span class="mobile-menu__index">02</span>
+          <span class="mobile-menu__text">WORK</span>
+        </a>
+        <a href="#contact" class="mobile-menu__link">
+          <span class="mobile-menu__index">03</span>
+          <span class="mobile-menu__text">CONTACT</span>
+        </a>
+      </nav>
+      <div class="mobile-menu__footer">
+        <span>RAMIRO SUPPH® — DISEÑADOR MULTIMEDIAL</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- =========================================================
+         HERO — Identidad Visual Principal (Composición Asimétrica)
+    ========================================================== -->
+    <section class="hero" aria-label="Portada principal">
+      <div class="container">
+        <div class="hero__topbar reveal">
+          <div class="meta-pill">
+            <span class="meta-pill__dot" aria-hidden="true"></span>
+            <span>BUENOS AIRES, ARGENTINA</span>
+          </div>
+          <div class="hero__clock">
+            <span class="meta-label">LOCAL TIME</span>
+            <span class="live-clock" data-clock>--:-- ART</span>
+          </div>
+        </div>
+
+        <div class="hero__stage">
+          <p class="hero__kicker reveal">PORTFOLIO PROFESIONAL — DISEÑO &amp; COMUNICACIÓN</p>
+
+          <h1 class="hero__title" aria-label="RAMIRO SUPPH">
+            <span class="hero__line">
+              <span class="hero__word">RAMIRO</span>
+            </span>
+            <span class="hero__line hero__line--offset">
+              <span class="hero__word">SUPPH<sup class="hero__reg">®</sup></span>
+              <span class="hero__role-tag">DISEÑADOR<br />MULTIMEDIAL</span>
+            </span>
+          </h1>
+        </div>
+
+        <div class="hero__bottom">
+          <div class="hero__lead reveal">
+            <p>
+              Creatividad, comunicación y marketing en intersección. Soluciones
+              visuales con impacto estético y objetivos concretos.
+            </p>
+          </div>
+
+          <div class="hero__actions reveal">
+            <a href="#work" class="btn-editorial">
+              <span class="btn-editorial__text">SELECTED WORKS</span>
+              <span class="btn-editorial__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="#about" class="scroll-cue" aria-label="Desplazar hacia About Me">
+              <span>EXPLORAR</span>
+              <span class="scroll-cue__line" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banda cinética de disciplinas (del brief) -->
+    <div class="discipline-ribbon" aria-hidden="true">
+      <div class="discipline-ribbon__track">
+        <div class="discipline-ribbon__group">
+          <span>DISEÑO GRÁFICO</span>
+          <span class="ribbon-sep">✦</span>
+          <span>EDICIÓN DE VIDEO</span>
+          <span class="ribbon-sep">✦</span>
+          <span>INTELIGENCIA ARTIFICIAL</span>
+          <span class="ribbon-sep">✦</span>
+          <span>MOTION GRAPHICS</span>
+          <span class="ribbon-sep">✦</span>
+          <span>COMUNICACIÓN</span>
+          <span class="ribbon-sep">✦</span>
+          <span>MARKETING</span>
+          <span class="ribbon-sep">✦</span>
+        </div>
+        <div class="discipline-ribbon__group">
+          <span>DISEÑO GRÁFICO</span>
+          <span class="ribbon-sep">✦</span>
+          <span>EDICIÓN DE VIDEO</span>
+          <span class="ribbon-sep">✦</span>
+          <span>INTELIGENCIA ARTIFICIAL</span>
+          <span class="ribbon-sep">✦</span>
+          <span>MOTION GRAPHICS</span>
+          <span class="ribbon-sep">✦</span>
+          <span>COMUNICACIÓN</span>
+          <span class="ribbon-sep">✦</span>
+          <span>MARKETING</span>
+          <span class="ribbon-sep">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         ABOUT ME — Composición Editorial Asimétrica (No CV)
+    ========================================================== -->
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="section-head__eyebrow">
+            <span class="section-index">01</span>
+            <span class="section-tag">ABOUT ME</span>
+          </div>
+          <h2 class="section-head__title" id="aboutTitle">
+            IDEAS EN EXPERIENCIAS VISUALES <span class="accent-slash">/</span> COMUNICACIONALES.
+          </h2>
+        </header>
+
+        <!-- Bloque superior editorial: Retrato reservado + Manifiesto -->
+        <div class="about__editorial-grid">
+          <!-- Espacio reservado para futura fotografía personal -->
+          <aside class="portrait-col reveal">
+            <figure class="portrait-frame" aria-label="Espacio reservado para futura fotografía personal">
+              <div class="portrait-frame__corners" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="portrait-frame__grid" aria-hidden="true"></div>
+
+              <!--
+                PARA REEMPLAZAR POR TU FOTOGRAFÍA PERSONAL:
+                Agregá tu foto en assets/portrait.jpg y reemplazá el div .portrait-frame__placeholder por:
+                <img src="assets/portrait.jpg" alt="Retrato de Ramiro Supph" class="portrait-frame__img" />
+              -->
+              <div class="portrait-frame__placeholder">
+                <span class="portrait-frame__code">FRAME 01 // 3:4</span>
+                <div class="portrait-frame__icon" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="6" y="6" width="52" height="52" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" />
+                    <circle cx="32" cy="26" r="9" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M16 52C17.8 43.2 24.2 39 32 39C39.8 39 46.2 43.2 48 52" stroke="currentColor" stroke-width="1.5" />
+                  </svg>
+                </div>
+                <p class="portrait-frame__note">Espacio reservado para fotografía personal</p>
+              </div>
+
+              <figcaption class="portrait-frame__caption">
+                <span>RAMIRO SUPPH®</span>
+                <span>BS. AS., AR</span>
+              </figcaption>
+            </figure>
+          </aside>
+
+          <!-- Narrativa editorial -->
+          <div class="about__narrative">
+            <p class="about__statement reveal">
+              Soy diseñador multimedial con más de tres años de experiencia en
+              agencias de publicidad, marketing y comunicación institucional.
+            </p>
+
+            <div class="about__copy-columns">
+              <p class="reveal">
+                Realizo trabajos de diseño gráfico, edición de video,
+                implementación de inteligencia artificial y motion graphics. Me
+                interesa explorar la conexión entre creatividad, comunicación y
+                marketing, desarrollando soluciones visuales que no solo tengan
+                impacto estético, sino que también respondan a objetivos concretos.
+              </p>
+              <p class="reveal">
+                Mi recorrido académico en Diseño Multimedial y Ciencias de la
+                Comunicación me permitió desarrollar una mirada integral sobre la
+                comunicación, combinando herramientas creativas, recursos
+                tecnológicos y pensamiento estratégico.
+              </p>
+            </div>
+
+            <blockquote class="about__pullquote reveal">
+              “Me interesa experimentar, aprender y transformar ideas en
+              experiencias visuales y comunicacionales.”
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- Bloque inferior editorial: Mapa de trayectoria y capacidades -->
+        <div class="about__matrix">
+          <!-- Experiencia -->
+          <article class="matrix-block matrix-block--wide reveal">
+            <div class="matrix-block__header">
+              <span class="matrix-block__num">A</span>
+              <h3 class="matrix-block__title">EXPERIENCIA &amp; COLABORACIONES</h3>
+            </div>
+            <div class="matrix-split">
+              <div class="matrix-group">
+                <span class="matrix-group__label">Agencias &amp; Comunicación Institucional</span>
+                <ul class="editorial-list">
+                  <li><span>Pluxi</span></li>
+                  <li><span>OHA Macabi</span></li>
+                  <li><span>Puey</span></li>
+                </ul>
+              </div>
+              <div class="matrix-group">
+                <span class="matrix-group__label">Proyectos Freelance</span>
+                <ul class="editorial-list">
+                  <li><span>Capitano Agency</span></li>
+                  <li><span>Faith Studio</span></li>
+                  <li><span>Tecnología M</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Formación -->
+          <article class="matrix-block reveal">
+            <div class="matrix-block__header">
+              <span class="matrix-block__num">B</span>
+              <h3 class="matrix-block__title">FORMACIÓN</h3>
+            </div>
+            <ul class="edu-list">
+              <li class="edu-list__item">
+                <span class="edu-list__place">Escuela Da Vinci</span>
+                <span class="edu-list__detail">Diseño Multimedial</span>
+              </li>
+              <li class="edu-list__item">
+                <span class="edu-list__place">UBA</span>
+                <span class="edu-list__detail">Ciencias de la Comunicación — 60% de la carrera cursada (2020–2023)</span>
+              </li>
+              <li class="edu-list__item">
+                <span class="edu-list__place">ORT</span>
+                <span class="edu-list__detail">Bachiller en Gestión de las Organizaciones</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Habilidades y enfoque -->
+          <article class="matrix-block matrix-block--accent reveal">
+            <div class="matrix-block__header">
+              <span class="matrix-block__num">C</span>
+              <h3 class="matrix-block__title">HABILIDADES &amp; ENFOQUE</h3>
+            </div>
+            <div class="skills-cloud" aria-label="Habilidades y disciplinas">
+              <span class="skill-chip">Diseño Gráfico</span>
+              <span class="skill-chip">Edición de Video</span>
+              <span class="skill-chip">Motion Graphics</span>
+              <span class="skill-chip">Implementación de IA</span>
+              <span class="skill-chip">Diseño Multimedial</span>
+              <span class="skill-chip">Publicidad</span>
+              <span class="skill-chip">Marketing</span>
+              <span class="skill-chip">Comunicación Institucional</span>
+              <span class="skill-chip">Pensamiento Estratégico</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SELECTED WORKS — Portada con las 7 Marcas (Solo Nombre + Logo)
+    ========================================================== -->
+    <section class="works" id="work" aria-labelledby="worksTitle">
+      <div class="container">
+        <header class="section-head section-head--dark reveal">
+          <div class="section-head__eyebrow">
+            <span class="section-index">02</span>
+            <span class="section-tag">SELECTED WORKS</span>
+          </div>
+          <div class="works__head-row">
+            <h2 class="section-head__title" id="worksTitle">
+              SELECTED<br />WORKS<span class="accent-dot">.</span>
+            </h2>
+            <p class="works__count" aria-label="Siete marcas seleccionadas">(07)</p>
+          </div>
+        </header>
+
+        <!--
+          IMPORTANTE:
+          Cada marca muestra ÚNICAMENTE su nombre y su logo (placeholder reemplazable).
+          Para colocar el logo oficial de una marca, reemplazar el <svg> dentro de
+          .brand-card__logo-slot por <img src="assets/logos/nombre-logo.svg" alt="NOMBRE" />
+        -->
+        <div class="brands-grid" role="list">
+          <!-- 1. MACABI -->
+          <button
+            type="button"
+            class="brand-card brand-card--span-7 reveal"
+            role="listitem"
+            data-brand="MACABI"
+            data-cursor="EXPLORAR ↗"
+          >
+            <div class="brand-card__surface">
+              <div class="brand-card__logo-wrap">
+                <div class="brand-card__logo-slot" aria-hidden="true">
+                  <svg class="logo-placeholder" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="1" y="1" width="178" height="62" rx="2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.45" />
+                    <path d="M12 1V12H1M168 1V12H179M12 63V52H1M168 63V52H179" stroke="currentColor" stroke-width="1.4" />
+                    <circle cx="90" cy="32" r="10" stroke="currentColor" stroke-width="1.2" opacity="0.7" />
+                    <line x1="74" y1="32" x2="106" y2="32" stroke="currentColor" stroke-width="1" opacity="0.5" />
+                    <line x1="90" y1="16" x2="90" y2="48" stroke="currentColor" stroke-width="1" opacity="0.5" />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="brand-card__name">MACABI</h3>
+            </div>
+          </button>
+
+          <!-- 2. PLUXI -->
+          <button
+            type="button"
+            class="brand-card brand-card--span-5 reveal"
+            role="listitem"
+            data-brand="PLUXI"
+            data-cursor="EXPLORAR ↗"
+          >
+            <div class="brand-card__surface">
+              <div class="brand-card__logo-wrap">
+                <div class="brand-card__logo-slot" aria-hidden="true">
+                  <svg class="logo-placeholder" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="1" y="1" width="178" height="62" rx="2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.45" />
+                    <path d="M12 1V12H1M168 1V12H179M12 63V52H1M168 63V52H179" stroke="currentColor" stroke-width="1.4" />
+                    <rect x="78" y="20" width="24" height="24" stroke="currentColor" stroke-width="1.2" opacity="0.7" />
+                    <line x1="78" y1="20" x2="102" y2="44" stroke="currentColor" stroke-width="1" opacity="0.45" />
+                    <line x1="102" y1="20" x2="78" y2="44" stroke="currentColor" stroke-width="1" opacity="0.45" />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="brand-card__name">PLUXI</h3>
+            </div>
+          </button>
+
+          <!-- 3. PUEY -->
+          <button
+            type="button"
+            class="brand-card brand-card--span-4 reveal"
+            role="listitem"
+            data-brand="PUEY"
+            data-cursor="EXPLORAR ↗"
+          >
+            <div class="brand-card__surface">
+              <div class="brand-card__logo-wrap">
+                <div class="brand-card__logo-slot" aria-hidden="true">
+                  <svg class="logo-placeholder" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="1" y="1" width="178" height="62" rx="2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.45" />
+                    <path d="M12 1V12H1M168 1V12H179M12 63V52H1M168 63V52H179" stroke="currentColor" stroke-width="1.4" />
+                    <polygon points="90,18 104,44 76,44" stroke="currentColor" stroke-width="1.2" opacity="0.7" />
+                    <circle cx="90" cy="35" r="2.5" fill="currentColor" opacity="0.7" />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="brand-card__name">PUEY</h3>
+            </div>
+          </button>
+
+          <!-- 4. TECNOLOGÍA M -->
+          <button
+            type="button"
+            class="brand-card brand-card--span-4 reveal"
+            role="listitem"
+            data-brand="TECNOLOGÍA M"
+            data-cursor="EXPLORAR ↗"
+          >
+            <div class="brand-card__surface">
+              <div class="brand-card__logo-wrap">
+                <div class="brand-card__logo-slot" aria-hidden="true">
+                  <svg class="logo-placeholder" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="1" y="1" width="178" height="62" rx="2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.45" />
+                    <path d="M12 1V12H1M168 1V12H179M12 63V52H1M168 63V52H179" stroke="currentColor" stroke-width="1.4" />
+                    <rect x="74" y="22" width="32" height="20" rx="10" stroke="currentColor" stroke-width="1.2" opacity="0.7" />
+                    <circle cx="90" cy="32" r="4" stroke="currentColor" stroke-width="1.2" opacity="0.7" />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="brand-card__name">TECNOLOGÍA M</h3>
+            </div>
+          </button>
+
+          <!-- 5. FAITH STUDIO -->
+          <button
+            type="button"
+            class="brand-card brand-card--span-4 reveal"
+            role="listitem"
+            data-brand="FAITH STUDIO"
+            data-cursor="EXPLORAR ↗"
+          >
+            <div class="brand-card__surface">
+              <div class="brand-card__logo-wrap">
+                <div class="brand-card__logo-slot" aria-hidden="true">
+                  <svg class="logo-placeholder" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="1" y="1" width="178" height="62" rx="2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.45" />
+                    <path d="M12 1V12H1M168 1V12H179M12 63V52H1M168 63V52H179" stroke="currentColor" stroke-width="1.4" />
+                    <polygon points="90,17 105,32 90,47 75,32" stroke="currentColor" stroke-width="1.2" opacity="0.7" />
+                    <circle cx="90" cy="32" r="2.5" fill="currentColor" opacity="0.7" />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="brand-card__name">FAITH STUDIO</h3>
+            </div>
+          </button>
+
+          <!-- 6. ESCUELA DA VINCI -->
+          <button
+            type="button"
+            class="brand-card brand-card--span-5 reveal"
+            role="listitem"
+            data-brand="ESCUELA DA VINCI"
+            data-cursor="EXPLORAR ↗"
+          >
+            <div class="brand-card__surface">
+              <div class="brand-card__logo-wrap">
+                <div class="brand-card__logo-slot" aria-hidden="true">
+                  <svg class="logo-placeholder" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="1" y="1" width="178" height="62" rx="2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.45" />
+                    <path d="M12 1V12H1M168 1V12H179M12 63V52H1M168 63V52H179" stroke="currentColor" stroke-width="1.4" />
+                    <circle cx="83" cy="32" r="10" stroke="currentColor" stroke-width="1.2" opacity="0.7" />
+                    <circle cx="97" cy="32" r="10" stroke="currentColor" stroke-width="1.2" opacity="0.7" />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="brand-card__name">ESCUELA DA VINCI</h3>
+            </div>
+          </button>
+
+          <!-- 7. CAPITANO AGENCY -->
+          <button
+            type="button"
+            class="brand-card brand-card--span-7 reveal"
+            role="listitem"
+            data-brand="CAPITANO AGENCY"
+            data-cursor="EXPLORAR ↗"
+          >
+            <div class="brand-card__surface">
+              <div class="brand-card__logo-wrap">
+                <div class="brand-card__logo-slot" aria-hidden="true">
+                  <svg class="logo-placeholder" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="1" y="1" width="178" height="62" rx="2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.45" />
+                    <path d="M12 1V12H1M168 1V12H179M12 63V52H1M168 63V52H179" stroke="currentColor" stroke-width="1.4" />
+                    <rect x="72" y="24" width="36" height="16" stroke="currentColor" stroke-width="1.2" opacity="0.7" />
+                    <line x1="84" y1="24" x2="84" y2="40" stroke="currentColor" stroke-width="1.2" opacity="0.6" />
+                    <line x1="96" y1="24" x2="96" y2="40" stroke="currentColor" stroke-width="1.2" opacity="0.6" />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="brand-card__name">CAPITANO AGENCY</h3>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACT — Cierre Editorial
+    ========================================================== -->
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="container">
+        <div class="contact__top reveal">
+          <div class="section-head__eyebrow">
+            <span class="section-index">03</span>
+            <span class="section-tag">CONTACT</span>
+          </div>
+          <p class="contact__location">BUENOS AIRES, ARGENTINA</p>
+        </div>
+
+        <div class="contact__hero reveal">
+          <h2 class="contact__title" id="contactTitle">
+            ¿TENÉS UN PROYECTO EN MENTE<span class="accent-dot">?</span>
+          </h2>
+          <p class="contact__subtitle">
+            Disponible para proyectos de diseño multimedial, dirección visual,
+            edición, motion graphics e implementación de inteligencia artificial.
+          </p>
+        </div>
+
+        <div class="contact__grid reveal">
+          <div class="contact__channel">
+            <span class="contact__label">CONTACTO DIRECTO</span>
+            <button type="button" class="contact__placeholder-btn" id="contactTrigger">
+              <span>PRÓXIMAMENTE — CONFIGURAR EMAIL</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <div class="contact__channel">
+            <span class="contact__label">REDES &amp; PORTFOLIOS</span>
+            <div class="contact__links">
+              <a href="#contact" class="contact__link" data-coming="LINKEDIN">LINKEDIN ↗</a>
+              <a href="#contact" class="contact__link" data-coming="BEHANCE">BEHANCE ↗</a>
+              <a href="#contact" class="contact__link" data-coming="INSTAGRAM">INSTAGRAM ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span class="site-footer__brand">RAMIRO SUPPH®</span>
+      <span class="site-footer__meta">DISEÑADOR MULTIMEDIAL — BUENOS AIRES, ARGENTINA</span>
+      <a href="#top" class="site-footer__top">VOLVER ARRIBA ↑</a>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL DE NAVEGACIÓN INICIAL (FASE 1 -> PRÓXIMAMENTE FASE 2)
+  ========================================================== -->
+  <div class="brand-modal" id="brandModal" role="dialog" aria-modal="true" aria-labelledby="modalBrandName" aria-hidden="true">
+    <div class="brand-modal__backdrop" data-close-modal></div>
+    <div class="brand-modal__panel">
+      <div class="brand-modal__top">
+        <span class="brand-modal__badge">SELECTED WORK // FASE 2</span>
+        <button type="button" class="brand-modal__close" data-close-modal aria-label="Cerrar ventana">
+          CERRAR ✕
+        </button>
+      </div>
+      <div class="brand-modal__body">
+        <div class="brand-modal__logo" id="modalBrandLogo" aria-hidden="true"></div>
+        <h3 class="brand-modal__title" id="modalBrandName">MARCA</h3>
+        <p class="brand-modal__text">
+          La página interna de este proyecto se desarrollará en la próxima fase
+          del portfolio junto con sus piezas, videos y el logo oficial de la marca.
+        </p>
+      </div>
+      <div class="brand-modal__footer">
+        <button type="button" class="btn-editorial btn-editorial--light" data-close-modal>
+          <span>VOLVER A SELECTED WORKS</span>
+          <span aria-hidden="true">←</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación sutil para enlaces aún sin configurar -->
+  <div class="toast" id="siteToast" role="status" aria-live="polite"></div>
+
+  <script src="scripts/main.js"></script>
 </body>
 </html>
