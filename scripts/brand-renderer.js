@@ -157,7 +157,7 @@ function renderHeroPresentation(brand, disciplines) {
 
   const topMeta = `
     <div class="proj-hero__meta">
-      <span class="proj-badge">TRABAJO SELECCIONADO // ${escapeHtml(brand.index)}</span>
+      <span class="proj-badge">PROYECTO DESTACADO // ${escapeHtml(brand.index)}</span>
       <span class="proj-route">/proyectos/${escapeHtml(brand.slug)}</span>
     </div>
   `;
@@ -474,7 +474,7 @@ export function renderBrandPageHtml(brand, adjacent) {
       <section class="proj-switcher" id="projSwitcher" aria-label="Navegar a otra marca">
         <div class="proj-section-label">
           <span>04 // SIGUIENTE MARCA</span>
-          <span>TRABAJOS SELECCIONADOS (07)</span>
+          <span>PROYECTOS DESTACADOS (07)</span>
         </div>
 
         <div class="proj-switcher__grid">
