@@ -1266,9 +1266,38 @@ a {
   color: var(--ink-dark);
 }
 
-.exp-item__sub {
-  font-size: 0.84rem;
-  color: var(--ink-muted);
+.exp-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+
+.exp-link-icon {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line-dark);
+  background-color: transparent;
+  color: var(--ink-dark);
+  display: inline-grid;
+  place-items: center;
+  transition:
+    background-color 0.25s var(--ease-expo),
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s var(--ease-expo);
+}
+
+.exp-link-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.exp-link-icon:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink-light);
+  transform: translateY(-2px);
 }
 
 .exp-item__body {
