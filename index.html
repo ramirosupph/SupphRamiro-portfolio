@@ -296,16 +296,32 @@
             </div>
             <ul class="edu-list">
               <li class="edu-list__item">
-                <span class="edu-list__place">Escuela Da Vinci</span>
-                <span class="edu-list__detail">Diseño Multimedial</span>
+                <!-- Para activar el logo oficial de Escuela Da Vinci: reemplazá .edu-logo--placeholder por <img src="/assets/education/escuela-da-vinci.png" alt="Logo Escuela Da Vinci" /> -->
+                <div class="edu-logo edu-logo--placeholder" aria-hidden="true" title="Espacio listo para logo oficial de Escuela Da Vinci">
+                  <span class="edu-logo__mono">DV</span>
+                </div>
+                <div class="edu-list__content">
+                  <span class="edu-list__place">Escuela Da Vinci</span>
+                  <span class="edu-list__detail">Diseño Multimedial</span>
+                </div>
               </li>
               <li class="edu-list__item">
-                <span class="edu-list__place">UBA</span>
-                <span class="edu-list__detail">Ciencias de la Comunicación — 60% de la carrera cursada (2020–2023)</span>
+                <div class="edu-logo">
+                  <img src="/assets/education/uba.svg" alt="Escudo Universidad de Buenos Aires (UBA)" loading="lazy" />
+                </div>
+                <div class="edu-list__content">
+                  <span class="edu-list__place">UBA</span>
+                  <span class="edu-list__detail">Ciencias de la Comunicación — 60% de la carrera cursada (2020–2023)</span>
+                </div>
               </li>
               <li class="edu-list__item">
-                <span class="edu-list__place">ORT</span>
-                <span class="edu-list__detail">Bachiller en Gestión de las Organizaciones</span>
+                <div class="edu-logo edu-logo--invert">
+                  <img src="/assets/education/ort.png" alt="Logo ORT Argentina" loading="lazy" />
+                </div>
+                <div class="edu-list__content">
+                  <span class="edu-list__place">ORT</span>
+                  <span class="edu-list__detail">Bachiller en Gestión de las Organizaciones</span>
+                </div>
               </li>
             </ul>
           </article>
@@ -620,10 +636,13 @@
 
         <nav class="project-header__nav" aria-label="Navegación interna del proyecto">
           <button type="button" class="project-nav-btn is-active" data-project-jump="projOverview">
-            RESUMEN
+            INICIO
           </button>
-          <button type="button" class="project-nav-btn" data-project-jump="projShowcase">
-            ESPACIO VISUAL
+          <button type="button" class="project-nav-btn" data-project-jump="projWorks">
+            TRABAJOS
+          </button>
+          <button type="button" class="project-nav-btn" data-project-jump="projGallery">
+            GALERÍA
           </button>
           <button type="button" class="project-nav-btn" data-project-jump="projSwitcher">
             MARCAS
@@ -676,103 +695,33 @@
         </div>
       </header>
 
-      <!-- Contenedor scrolleable de la capa del proyecto -->
+      <!-- Contenedor scrolleable de la capa del proyecto (renderizado por marca) -->
       <div class="project-scroller" id="projectScroller" tabindex="-1">
-        <div class="project-content" id="projectContent">
-          <!-- Sección 1: Portada del proyecto -->
-          <section class="proj-hero" id="projOverview">
-            <div class="proj-hero__meta">
-              <span class="proj-badge" id="projectBadge">SELECTED WORK // 01</span>
-              <span class="proj-route" id="projectRoutePath">/work/macabi</span>
-            </div>
-
-            <div class="proj-hero__grid">
-              <div class="proj-hero__identity">
-                <div class="proj-hero__logo" id="projectLogoSlot" aria-hidden="true"></div>
-                <h2 class="proj-hero__title" id="projectTitle">MACABI</h2>
-                <p class="proj-hero__context" id="projectContext">Comunicación Institucional</p>
-              </div>
-
-              <div class="proj-hero__aside">
-                <div class="proj-meta-card">
-                  <span class="proj-meta-card__label">NAVEGACIÓN SPA ACTIVA</span>
-                  <p class="proj-meta-card__desc">
-                    Esta vista opera como una capa inmersiva sobre la portada principal,
-                    con URL directa compartible e historial integrado del navegador.
-                  </p>
-                  <div class="proj-shortcuts" aria-label="Atajos de teclado">
-                    <span><kbd>←</kbd> <kbd>→</kbd> Cambiar marca</span>
-                    <span><kbd>ESC</kbd> Volver a portada</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Sección 2: Lienzo visual modular (preparado para piezas reales) -->
-          <section class="proj-showcase" id="projShowcase" aria-label="Espacio visual del proyecto">
-            <div class="proj-section-label">
-              <span>02 // ARQUITECTURA DE PIEZAS</span>
-              <span>ESPACIO LISTO PARA CONTENIDO OFICIAL</span>
-            </div>
-
-            <div class="proj-canvas-hero">
-              <div class="proj-canvas__corners" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
-              </div>
-              <span class="proj-canvas__tag">FRAME PRINCIPAL // 16:9</span>
-              <p class="proj-canvas__caption" id="projectHeroSlotCaption">
-                Espacio reservado para pieza destacada o reel de MACABI
-              </p>
-            </div>
-
-            <div class="proj-canvas-duo">
-              <div class="proj-canvas-tile proj-canvas-tile--wide">
-                <span class="proj-canvas__tag">MÓDULO 01 // DISEÑO &amp; DIRECCIÓN</span>
-                <p class="proj-canvas__caption">Grilla editorial preparada para piezas gráficas, motion o IA</p>
-              </div>
-              <div class="proj-canvas-tile">
-                <span class="proj-canvas__tag">MÓDULO 02 // DETALLE</span>
-                <p class="proj-canvas__caption">Aplicación visual y sistema</p>
-              </div>
-            </div>
-          </section>
-
-          <!-- Sección 3: Navegación entre las 7 marcas sin salir de la capa -->
-          <section class="proj-switcher" id="projSwitcher" aria-label="Navegar a otra marca">
-            <div class="proj-section-label">
-              <span>03 // CONTINUAR EXPLORANDO</span>
-              <span>SELECTED WORKS (07)</span>
-            </div>
-
-            <div class="proj-switcher__grid">
-              <button type="button" class="proj-switch-card" id="switchPrevCard">
-                <span class="proj-switch-card__dir">← ANTERIOR</span>
-                <span class="proj-switch-card__name" id="switchPrevName">CAPITANO AGENCY</span>
-              </button>
-
-              <button type="button" class="proj-switch-card proj-switch-card--next" id="switchNextCard">
-                <span class="proj-switch-card__dir">SIGUIENTE →</span>
-                <span class="proj-switch-card__name" id="switchNextName">PLUXI</span>
-              </button>
-            </div>
-
-            <div class="proj-switcher__return">
-              <button type="button" class="btn-editorial btn-editorial--light" data-close-project>
-                <span>VOLVER A LA PORTADA</span>
-                <span aria-hidden="true">↑</span>
-              </button>
-            </div>
-          </section>
-        </div>
+        <div class="project-content" id="projectContent"></div>
       </div>
     </article>
+
+    <!-- Lightbox de vista previa para imágenes y placeholders de video -->
+    <div class="media-lightbox" id="mediaLightbox" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="media-lightbox__backdrop" data-close-lightbox></div>
+      <div class="media-lightbox__dialog">
+        <div class="media-lightbox__head">
+          <div class="media-lightbox__meta">
+            <span class="media-lightbox__sub" id="lightboxSub">MARCA</span>
+            <h3 class="media-lightbox__title" id="lightboxTitle">PIEZA</h3>
+          </div>
+          <button type="button" class="media-lightbox__close" data-close-lightbox aria-label="Cerrar vista previa">
+            CERRAR ✕
+          </button>
+        </div>
+        <div class="media-lightbox__body" id="lightboxBody"></div>
+      </div>
+    </div>
   </div>
 
   <!-- Notificación sutil para enlaces aún sin configurar o enlace copiado -->
   <div class="toast" id="siteToast" role="status" aria-live="polite"></div>
 
-  <script src="/scripts/projects-data.js"></script>
   <script type="module" src="/scripts/main.js"></script>
 </body>
 </html>

@@ -1,15 +1,17 @@
 /* ==========================================================================
-   RAMIRO SUPPH® — Fase 1 + Fase 2 (Navegación SPA Inmersiva + Motion)
+   RAMIRO SUPPH® — Fase 1 + Fase 2 (SPA Motion) + Fase 3 (Proyectos por Marca)
    ========================================================================== */
+
+import { BRANDS, getBrandBySlug, getAdjacentBrands } from '/content/index.js';
+import { renderBrandPageHtml, renderBrandLogo } from '/scripts/brand-renderer.js';
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-const PROJECTS = Array.isArray(window.SUPPH_PROJECTS) ? window.SUPPH_PROJECTS : [];
 const BASE_TITLE = 'RAMIRO SUPPH® — Diseñador Multimedial';
 
 /* --------------------------------------------------------------------------
-   Carga opcional y resiliente de Motion (con fallback nativo Web Animations)
+   Carga resiliente de Motion (con fallback nativo Web Animations)
 --------------------------------------------------------------------------- */
 let motionLib = null;
 import('https://cdn.jsdelivr.net/npm/motion@12.0.0/+esm')
@@ -19,7 +21,6 @@ import('https://cdn.jsdelivr.net/npm/motion@12.0.0/+esm')
     }
   })
   .catch(() => {
-    // Fallback automático a Web Animations API si no hay acceso al CDN
     motionLib = null;
   });
 
@@ -37,32 +38,22 @@ function runAnim(element, keyframes, options = {}) {
       });
       return controls.finished.catch(() => {});
     } catch {
-      // Continúa al fallback nativo
+      // Fallback nativo
     }
   }
 
-  // Fallback nativo Web Animations API
-  const frames = {};
-  Object.keys(keyframes).forEach((key) => {
-    frames[key] = keyframes[key];
-  });
-
-  const cubic = Array.isArray(easing)
-    ? `cubic-bezier(${easing.join(',')})`
-    : easing;
+  const cubic = Array.isArray(easing) ? `cubic-bezier(${easing.join(',')})` : easing;
 
   if (typeof element.animate === 'function') {
-    const anim = element.animate(frames, {
+    const anim = element.animate(keyframes, {
       duration: Math.max(10, durationSec * 1000),
       easing: cubic,
       fill: 'forwards',
     });
     return anim.finished
       .then(() => {
-        // Sincronizar estado final en estilos inline y liberar animación
         Object.entries(keyframes).forEach(([prop, vals]) => {
-          const finalVal = Array.isArray(vals) ? vals[vals.length - 1] : vals;
-          element.style[prop] = finalVal;
+          element.style[prop] = Array.isArray(vals) ? vals[vals.length - 1] : vals;
         });
         anim.cancel();
       })
@@ -74,6 +65,17 @@ function runAnim(element, keyframes, options = {}) {
   });
   return Promise.resolve();
 }
+
+/* --------------------------------------------------------------------------
+   0. Sincronizar logos oficiales en la portada si ya están cargados en content/
+--------------------------------------------------------------------------- */
+BRANDS.forEach((brand) => {
+  if (!brand.logo) return;
+  const cardSlot = document.querySelector(`.brand-card[data-slug="${brand.slug}"] .brand-card__logo-slot`);
+  if (cardSlot) {
+    cardSlot.innerHTML = renderBrandLogo(brand);
+  }
+});
 
 /* --------------------------------------------------------------------------
    1. Reloj en vivo de Buenos Aires (UTC-3 / ART)
@@ -144,7 +146,6 @@ window.addEventListener('scroll', updateHeaderState, { passive: true });
 window.addEventListener('resize', updateHeaderState);
 updateHeaderState();
 
-// Efecto sutil de transición al navegar hacia una sección desde el header o hero
 function triggerSectionTransition(sectionId) {
   const target = document.getElementById(sectionId);
   if (!target || prefersReducedMotion) return;
@@ -232,7 +233,6 @@ if (!prefersReducedMotion && 'IntersectionObserver' in window) {
     revealObserver.observe(el);
   });
 
-  // Garantiza que ningún bloque quede oculto si el usuario salta rápido por ancla
   const revealPassedElements = () => {
     const viewportBottom = window.innerHeight + 60;
     revealElements.forEach((el) => {
@@ -341,7 +341,7 @@ comingLinks.forEach((link) => {
 });
 
 /* --------------------------------------------------------------------------
-   7. FASE 2 — SPA Router, Capa Inmersiva, Transiciones y Teclado
+   7. FASE 2 & 3 — SPA Router, Capa Inmersiva, Renderizado por Marca y Lightbox
 --------------------------------------------------------------------------- */
 const projectStage = document.getElementById('projectStage');
 const projectBackdrop = document.getElementById('projectBackdrop');
@@ -351,49 +351,30 @@ const projectContent = document.getElementById('projectContent');
 
 const projectHeaderCrumb = document.getElementById('projectHeaderCrumb');
 const projectHeaderIndex = document.getElementById('projectHeaderIndex');
-const projectBadge = document.getElementById('projectBadge');
-const projectRoutePath = document.getElementById('projectRoutePath');
-const projectLogoSlot = document.getElementById('projectLogoSlot');
-const projectTitle = document.getElementById('projectTitle');
-const projectContext = document.getElementById('projectContext');
-const projectHeroSlotCaption = document.getElementById('projectHeroSlotCaption');
-
 const projectCopyLink = document.getElementById('projectCopyLink');
 const projectPrevBtn = document.getElementById('projectPrevBtn');
 const projectNextBtn = document.getElementById('projectNextBtn');
-const switchPrevCard = document.getElementById('switchPrevCard');
-const switchNextCard = document.getElementById('switchNextCard');
-const switchPrevName = document.getElementById('switchPrevName');
-const switchNextName = document.getElementById('switchNextName');
-const closeProjectTriggers = document.querySelectorAll('[data-close-project]');
 const projectJumpBtns = document.querySelectorAll('[data-project-jump]');
 
+// Lightbox de medios
+const mediaLightbox = document.getElementById('mediaLightbox');
+const lightboxSub = document.getElementById('lightboxSub');
+const lightboxTitle = document.getElementById('lightboxTitle');
+const lightboxBody = document.getElementById('lightboxBody');
+
 let isProjectOpen = false;
+let isLightboxOpen = false;
 let isAnimating = false;
 let currentSlug = null;
 let lastFocusedElement = null;
 
-function getProjectBySlug(slug) {
-  return PROJECTS.find((item) => item.slug === slug) || null;
-}
-
-function getAdjacentProjects(slug) {
-  const idx = PROJECTS.findIndex((item) => item.slug === slug);
-  if (idx === -1) return { prev: PROJECTS[0], next: PROJECTS[0] };
-  const prev = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
-  const next = PROJECTS[(idx + 1) % PROJECTS.length];
-  return { prev, next };
-}
-
 function getSlugFromLocation() {
-  // 1) Soporta rutas limpias /work/<slug>
   const pathMatch = window.location.pathname.match(/^\/work\/([^/]+)\/?$/i);
-  if (pathMatch && getProjectBySlug(pathMatch[1].toLowerCase())) {
+  if (pathMatch && getBrandBySlug(pathMatch[1].toLowerCase())) {
     return pathMatch[1].toLowerCase();
   }
-  // 2) Fallback opcional #/work/<slug>
   const hashMatch = window.location.hash.match(/^#\/work\/([^/]+)\/?$/i);
-  if (hashMatch && getProjectBySlug(hashMatch[1].toLowerCase())) {
+  if (hashMatch && getBrandBySlug(hashMatch[1].toLowerCase())) {
     return hashMatch[1].toLowerCase();
   }
   return null;
@@ -406,59 +387,138 @@ function buildProjectUrl(slug) {
   return `/work/${slug}`;
 }
 
-function populateProjectView(project) {
-  const totalStr = String(PROJECTS.length).padStart(2, '0');
-  const { prev, next } = getAdjacentProjects(project.slug);
-
-  if (projectHeaderCrumb) projectHeaderCrumb.textContent = project.name;
-  if (projectHeaderIndex) projectHeaderIndex.textContent = `${project.index} / ${totalStr}`;
-  if (projectBadge) projectBadge.textContent = `SELECTED WORK // ${project.index}`;
-  if (projectRoutePath) projectRoutePath.textContent = `/work/${project.slug}`;
-  if (projectLogoSlot) projectLogoSlot.innerHTML = project.logoSvg;
-  if (projectTitle) projectTitle.textContent = project.name;
-  if (projectContext) projectContext.textContent = project.context;
-  if (projectHeroSlotCaption) {
-    projectHeroSlotCaption.textContent = `Espacio reservado para pieza destacada o reel de ${project.name}`;
-  }
-
-  if (switchPrevName) switchPrevName.textContent = prev.name;
-  if (switchNextName) switchNextName.textContent = next.name;
-  if (switchPrevCard) switchPrevCard.dataset.targetSlug = prev.slug;
-  if (switchNextCard) switchNextCard.dataset.targetSlug = next.slug;
-  if (projectPrevBtn) projectPrevBtn.dataset.targetSlug = prev.slug;
-  if (projectNextBtn) projectNextBtn.dataset.targetSlug = next.slug;
-
-  document.title = `${project.name} — ${BASE_TITLE}`;
-  updateProjectInternalNav('projOverview');
-}
-
 function updateProjectInternalNav(activeId) {
   projectJumpBtns.forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.projectJump === activeId);
   });
 }
 
+function renderBrandIntoStage(brand) {
+  const totalStr = String(BRANDS.length).padStart(2, '0');
+  const adjacent = getAdjacentBrands(brand.slug);
+
+  if (projectWindow) {
+    projectWindow.dataset.brandLayout = brand.layout || 'editorial-split';
+  }
+  if (projectHeaderCrumb) projectHeaderCrumb.textContent = brand.name;
+  if (projectHeaderIndex) projectHeaderIndex.textContent = `${brand.index} / ${totalStr}`;
+  if (projectPrevBtn) projectPrevBtn.dataset.targetSlug = adjacent.prev.slug;
+  if (projectNextBtn) projectNextBtn.dataset.targetSlug = adjacent.next.slug;
+
+  if (projectContent) {
+    projectContent.innerHTML = renderBrandPageHtml(brand, adjacent);
+  }
+
+  document.title = `${brand.name} — ${BASE_TITLE}`;
+  updateProjectInternalNav('projOverview');
+}
+
+function applyDisciplineFilter(discipline) {
+  if (!projectContent) return;
+
+  projectContent.querySelectorAll('[data-filter-discipline]').forEach((btn) => {
+    const active = btn.dataset.filterDiscipline === discipline;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+
+  projectContent.querySelectorAll('.work-case').forEach((card) => {
+    const match = discipline === 'ALL' || card.dataset.discipline === discipline;
+    card.classList.toggle('is-hidden', !match);
+  });
+
+  projectContent.querySelectorAll('.work-index-pill').forEach((pill) => {
+    const match = discipline === 'ALL' || pill.dataset.discipline === discipline;
+    pill.classList.toggle('is-hidden', !match);
+  });
+}
+
+function jumpToWorkInsideBrand(workId) {
+  if (!projectContent || !projectScroller) return;
+  const target = document.getElementById(`work-${workId}`);
+  if (!target) return;
+
+  if (target.classList.contains('is-hidden')) {
+    applyDisciplineFilter('ALL');
+  }
+
+  const top = Math.max(0, target.offsetTop - 24);
+  projectScroller.scrollTo({
+    top,
+    behavior: prefersReducedMotion ? 'auto' : 'smooth',
+  });
+  updateProjectInternalNav('projWorks');
+}
+
+/* --- Lightbox para imágenes y placeholders de video --- */
+function openMediaLightbox(trigger) {
+  if (!mediaLightbox || !lightboxBody || !lightboxTitle || !lightboxSub) return;
+
+  const mode = trigger.dataset.mediaPreview;
+  const title = trigger.dataset.mediaTitle || 'Pieza visual';
+  const sub = trigger.dataset.mediaSub || '';
+  const src = trigger.dataset.mediaSrc || '';
+  const hint = trigger.dataset.mediaHint || '';
+  const ratio = trigger.dataset.mediaRatio || '16:9';
+
+  lightboxTitle.textContent = title;
+  lightboxSub.textContent = sub;
+
+  if (mode === 'image' && src) {
+    lightboxBody.innerHTML = `<img src="${src}" alt="${title}" />`;
+  } else if (mode === 'video') {
+    lightboxBody.innerHTML = `
+      <div class="lightbox-placeholder-box">
+        <span class="media-tag">REPRODUCTOR PREPARADO // ${ratio}</span>
+        <p>Este espacio reproducirá automáticamente tu video en formato ${ratio} apenas agregues el archivo o el link de Vimeo/YouTube en el archivo de esta marca.</p>
+        ${hint ? `<code>${hint}</code>` : ''}
+      </div>
+    `;
+  } else {
+    lightboxBody.innerHTML = `
+      <div class="lightbox-placeholder-box">
+        <span class="media-tag">ESPACIO DE IMAGEN // ${ratio}</span>
+        <p>Cuando tengas la pieza final, guardala en la carpeta de la marca y pegá su ruta en <code>content/brands/${currentSlug}.js</code>.</p>
+        ${hint ? `<code>${hint}</code>` : ''}
+      </div>
+    `;
+  }
+
+  isLightboxOpen = true;
+  mediaLightbox.classList.add('is-open');
+  mediaLightbox.setAttribute('aria-hidden', 'false');
+}
+
+function closeMediaLightbox() {
+  if (!mediaLightbox || !isLightboxOpen) return;
+  isLightboxOpen = false;
+  mediaLightbox.classList.remove('is-open');
+  mediaLightbox.setAttribute('aria-hidden', 'true');
+  if (lightboxBody) lightboxBody.innerHTML = '';
+}
+
+document.querySelectorAll('[data-close-lightbox]').forEach((el) => {
+  el.addEventListener('click', closeMediaLightbox);
+});
+
+/* --- Apertura, transición entre marcas y cierre SPA --- */
 async function openProject(slug, options = {}) {
   const {
     pushHistory = true,
-    direction = 0, // -1 (prev), 0 (open), 1 (next)
+    direction = 0,
     immediate = false,
     triggerElement = null,
   } = options;
 
-  const project = getProjectBySlug(slug);
-  if (!project || !projectStage || !projectWindow || !projectBackdrop) return;
+  const brand = getBrandBySlug(slug);
+  if (!brand || !projectStage || !projectWindow || !projectBackdrop) return;
   if (isAnimating) return;
 
-  // Cerrar menú móvil si estuviera abierto
-  if (mobileMenu?.classList.contains('is-open')) {
-    setMobileMenu(false);
-  }
-
-  // Ocultar expansión del cursor personalizado al entrar a la capa
+  if (isLightboxOpen) closeMediaLightbox();
+  if (mobileMenu?.classList.contains('is-open')) setMobileMenu(false);
   cursor?.classList.remove('is-expanded');
 
-  // Caso A: Ya hay un proyecto abierto -> transición direccional entre marcas
+  // Transición direccional entre marcas ya dentro de la capa
   if (isProjectOpen && currentSlug !== slug) {
     isAnimating = true;
     const shiftOut = direction >= 0 ? '-28px' : '28px';
@@ -474,7 +534,7 @@ async function openProject(slug, options = {}) {
     );
 
     currentSlug = slug;
-    populateProjectView(project);
+    renderBrandIntoStage(brand);
     if (projectScroller) projectScroller.scrollTop = 0;
 
     if (pushHistory) {
@@ -494,7 +554,6 @@ async function openProject(slug, options = {}) {
     return;
   }
 
-  // Caso B: Apertura desde la portada (nueva capa sobre la landing)
   if (isProjectOpen && currentSlug === slug) return;
 
   isAnimating = true;
@@ -502,14 +561,13 @@ async function openProject(slug, options = {}) {
   currentSlug = slug;
   lastFocusedElement = triggerElement || document.activeElement;
 
-  populateProjectView(project);
+  renderBrandIntoStage(brand);
   if (projectScroller) projectScroller.scrollTop = 0;
 
   if (pushHistory) {
     window.history.pushState({ view: 'project', slug }, '', buildProjectUrl(slug));
   }
 
-  // Aplicar profundidad a la portada que queda detrás
   document.body.classList.add('is-locked');
   landingShell?.classList.add('is-receded');
   header?.classList.add('is-receded');
@@ -551,6 +609,7 @@ async function closeProject(options = {}) {
   const { pushHistory = true } = options;
   if (!isProjectOpen || isAnimating || !projectStage || !projectWindow || !projectBackdrop) return;
 
+  if (isLightboxOpen) closeMediaLightbox();
   isAnimating = true;
 
   if (pushHistory) {
@@ -558,7 +617,6 @@ async function closeProject(options = {}) {
     window.history.pushState({ view: 'home' }, '', homeUrl);
   }
 
-  // Restaurar nitidez y escala de la portada en paralelo con la salida
   landingShell?.classList.remove('is-receded');
   header?.classList.remove('is-receded');
 
@@ -589,13 +647,46 @@ async function closeProject(options = {}) {
   document.title = BASE_TITLE;
   updateHeaderState();
 
-  // Devolver foco a la marca que disparó la apertura
   if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
     lastFocusedElement.focus({ preventScroll: true });
   }
   lastFocusedElement = null;
   isAnimating = false;
 }
+
+/* --- Delegación de clics dentro de #projectStage (funciona con contenido dinámico) --- */
+projectStage?.addEventListener('click', (e) => {
+  const closeTrigger = e.target.closest('[data-close-project]');
+  if (closeTrigger) {
+    closeProject({ pushHistory: true });
+    return;
+  }
+
+  const filterBtn = e.target.closest('[data-filter-discipline]');
+  if (filterBtn) {
+    applyDisciplineFilter(filterBtn.dataset.filterDiscipline);
+    return;
+  }
+
+  const jumpWorkBtn = e.target.closest('[data-jump-work]');
+  if (jumpWorkBtn) {
+    jumpToWorkInsideBrand(jumpWorkBtn.dataset.jumpWork);
+    return;
+  }
+
+  const switchBrandBtn = e.target.closest('[data-switch-brand]');
+  if (switchBrandBtn) {
+    const targetSlug = switchBrandBtn.dataset.switchBrand;
+    const dir = Number(switchBrandBtn.dataset.switchDir) || 1;
+    openProject(targetSlug, { pushHistory: true, direction: dir });
+    return;
+  }
+
+  const mediaTrigger = e.target.closest('[data-media-preview]');
+  if (mediaTrigger) {
+    openMediaLightbox(mediaTrigger);
+  }
+});
 
 /* --- Eventos de las 7 marcas en la portada --- */
 brandCards.forEach((card) => {
@@ -607,25 +698,18 @@ brandCards.forEach((card) => {
   });
 });
 
-/* --- Controles de cierre y cambio de marca dentro de la capa --- */
-closeProjectTriggers.forEach((trigger) => {
-  trigger.addEventListener('click', () => closeProject({ pushHistory: true }));
-});
-
 function goToAdjacent(direction) {
   if (!isProjectOpen || !currentSlug) return;
-  const { prev, next } = getAdjacentProjects(currentSlug);
+  const { prev, next } = getAdjacentBrands(currentSlug);
   const target = direction < 0 ? prev : next;
   openProject(target.slug, { pushHistory: true, direction });
 }
 
 projectPrevBtn?.addEventListener('click', () => goToAdjacent(-1));
 projectNextBtn?.addEventListener('click', () => goToAdjacent(1));
-switchPrevCard?.addEventListener('click', () => goToAdjacent(-1));
-switchNextCard?.addEventListener('click', () => goToAdjacent(1));
 
-/* --- Navegación interna por secciones dentro de la capa del proyecto --- */
-const internalSectionIds = ['projOverview', 'projShowcase', 'projSwitcher'];
+/* --- Navegación interna por secciones en el header propio del proyecto --- */
+const internalSectionIds = ['projOverview', 'projWorks', 'projGallery', 'projSwitcher'];
 
 projectJumpBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -674,7 +758,7 @@ projectCopyLink?.addEventListener('click', async () => {
   }
 });
 
-/* --- Navegación mediante teclado + Focus Trap dentro de la capa --- */
+/* --- Navegación por teclado + Focus Trap --- */
 function getFocusableInsideStage() {
   if (!projectWindow) return [];
   return Array.from(
@@ -686,6 +770,11 @@ function getFocusableInsideStage() {
 
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
+    if (isLightboxOpen) {
+      e.preventDefault();
+      closeMediaLightbox();
+      return;
+    }
     if (isProjectOpen) {
       e.preventDefault();
       closeProject({ pushHistory: true });
@@ -697,7 +786,7 @@ window.addEventListener('keydown', (e) => {
     return;
   }
 
-  if (!isProjectOpen) return;
+  if (!isProjectOpen || isLightboxOpen) return;
 
   if (e.key === 'ArrowRight') {
     e.preventDefault();
