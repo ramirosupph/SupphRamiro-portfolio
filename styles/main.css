@@ -1260,6 +1260,12 @@ a {
   color: var(--ink-dark);
 }
 
+.exp-item__kind {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+}
+
 .exp-item__sub {
   font-size: 0.84rem;
   color: var(--ink-muted);
