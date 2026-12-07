@@ -1854,18 +1854,7 @@ a {
   transition: transform 0.3s var(--ease-expo);
 }
 
-.contact__action-link:hover .contact__action-icon {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  transition: transform 0.3s var(--ease-expo);
-}
-
-.contact__action-link:hover .contact__action-icon {
-  transform: scale(1.08);
-}
-
-.contact__action-arrow {
+.contact__action-link:hover .contact__action-arrow {
   transform: translate(2px, -2px);
 }
 
