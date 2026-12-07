@@ -338,8 +338,6 @@ if (isFinePointer && !prefersReducedMotion && cursor) {
    6. Notificación sutil (Toast)
 --------------------------------------------------------------------------- */
 const toast = document.getElementById('siteToast');
-const contactTrigger = document.getElementById('contactTrigger');
-const comingLinks = document.querySelectorAll('[data-coming]');
 let toastTimeout = null;
 
 function showToast(message) {
@@ -351,20 +349,6 @@ function showToast(message) {
     toast.classList.remove('is-visible');
   }, 3000);
 }
-
-if (contactTrigger) {
-  contactTrigger.addEventListener('click', () => {
-    showToast('Espacio listo para vincular tu correo profesional.');
-  });
-}
-
-comingLinks.forEach((link) => {
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    const network = link.dataset.coming || 'enlace';
-    showToast(`Enlace de ${network} listo para configurar con tu perfil.`);
-  });
-});
 
 /* --------------------------------------------------------------------------
    7. FASE 2 & 3 — SPA Router, Capa Inmersiva, Renderizado por Marca y Lightbox
