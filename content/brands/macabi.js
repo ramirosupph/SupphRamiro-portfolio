@@ -23,13 +23,12 @@ export default {
     </svg>
   `,
   heroMedia: {
-    type: 'image', // 'image' | 'video'
-    src: null,     // Ej: '/assets/brands/macabi/hero.jpg'
+    type: 'image',
+    src: null,
     ratio: '16/10',
     label: 'PORTADA INSTITUCIONAL // MACABI',
-    hint: '/assets/brands/macabi/hero.jpg',
+    hint: '/assets/brands/macabi/portada.jpg',
   },
-  // Solo se muestran en pantalla las disciplinas presentes en este array
   trabajos: [
     {
       id: 'macabi-grafica',
@@ -60,13 +59,13 @@ export default {
       id: 'macabi-social',
       numero: '02',
       nombre: 'Contenidos para Redes Institucionales',
-      disciplina: 'Social media',
+      disciplina: 'Redes sociales',
       contexto:
         'Espacio preparado para contextualizar la grilla visual y los formatos de publicación diseñados para los canales digitales.',
       objetivo:
-        'Construir piezas dinámicas que conecten con la comunidad y mantengan una identidad reconocible en el feed.',
+        'Construir piezas dinámicas que conecten con la comunidad y mantengan una identidad reconocible en cada publicación.',
       conceptoCreativo:
-        'Espacio reservado para presentar el enfoque editorial y visual pensado para el ritmo de redes sociales.',
+        'Espacio reservado para presentar el enfoque editorial y visual pensado para el ritmo de las redes sociales.',
       desarrollo:
         'Espacio para documentar la evolución de carruseles, placas y recursos gráficos reutilizables.',
       piezasFinales: [
@@ -75,17 +74,17 @@ export default {
         'Formatos para historias',
       ],
       galeria: [
-        { src: null, ratio: '4/5', label: 'FEED // 4:5', hint: '/assets/brands/macabi/social-01.jpg' },
-        { src: null, ratio: '4/5', label: 'CARRUSEL // SLIDE 02', hint: '/assets/brands/macabi/social-02.jpg' },
+        { src: null, ratio: '4/5', label: 'PUBLICACIÓN // 4:5', hint: '/assets/brands/macabi/redes-01.jpg' },
+        { src: null, ratio: '4/5', label: 'CARRUSEL // LÁMINA 02', hint: '/assets/brands/macabi/redes-02.jpg' },
       ],
       videos: [
         {
-          src: null,       // Ej: '/assets/brands/macabi/reel-social.mp4'
-          embedUrl: null,  // O link de Vimeo / YouTube embed
+          src: null,
+          embedUrl: null,
           poster: null,
           ratio: '9/16',
-          titulo: 'Reel institucional — Formato vertical',
-          hint: '/assets/brands/macabi/reel-social.mp4',
+          titulo: 'Video institucional — Formato vertical',
+          hint: '/assets/brands/macabi/video-vertical.mp4',
         },
       ],
     },
@@ -107,7 +106,7 @@ export default {
         'Cortes breves para difusión digital',
       ],
       galeria: [
-        { src: null, ratio: '16/9', label: 'STILL DE EDICIÓN 01', hint: '/assets/brands/macabi/video-still-01.jpg' },
+        { src: null, ratio: '16/9', label: 'CAPTURA DE EDICIÓN 01', hint: '/assets/brands/macabi/captura-01.jpg' },
       ],
       videos: [
         {

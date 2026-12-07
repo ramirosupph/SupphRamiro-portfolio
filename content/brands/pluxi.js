@@ -1,6 +1,6 @@
 /* ==========================================================================
    MARCA 02 — PLUXI
-   Arquetipo visual: kinetic-studio (Agencia dinámica, ritmo de campaña y motion)
+   Arquetipo visual: kinetic-studio (Agencia dinámica, ritmo de campaña y animación)
    ========================================================================== */
 
 export default {
@@ -10,7 +10,7 @@ export default {
   layout: 'kinetic-studio',
   context: 'Experiencia en Agencia — Pluxi',
   intro:
-    'Producción creativa multidisciplinaria dentro de Pluxi, combinando diseño gráfico, publicidad digital y motion graphics para responder a dinámicas de agencia con foco en impacto visual y estrategia.',
+    'Producción creativa multidisciplinaria dentro de Pluxi, combinando diseño gráfico, publicidad digital y animación gráfica para responder a dinámicas de agencia con foco en impacto visual y estrategia.',
   logo: null, // Ej: '/assets/brands/pluxi/logo.svg'
   logoSvg: `
     <svg class="logo-placeholder" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -25,8 +25,8 @@ export default {
     type: 'video',
     src: null,
     ratio: '16/9',
-    label: 'SHOWCASE DE AGENCIA // PLUXI',
-    hint: '/assets/brands/pluxi/hero-reel.mp4',
+    label: 'PRESENTACIÓN DE AGENCIA // PLUXI',
+    hint: '/assets/brands/pluxi/video-portada.mp4',
   },
   trabajos: [
     {
@@ -35,30 +35,30 @@ export default {
       nombre: 'Campaña Creativa Digital',
       disciplina: 'Campañas publicitarias',
       contexto:
-        'Espacio listo para detallar el brief y el punto de partida de una campaña desarrollada en el entorno de agencia.',
+        'Espacio listo para detallar el encargo y el punto de partida de una campaña desarrollada en el entorno de agencia.',
       objetivo:
         'Captar atención inmediata en entornos digitales traduciendo la propuesta de valor en piezas directas y memorables.',
       conceptoCreativo:
         'Espacio reservado para explicar la idea rectora, el tono visual y los recursos gráficos elegidos.',
       desarrollo:
-        'Espacio preparado para mostrar el bajado de campaña a distintos formatos estáticos y en movimiento.',
+        'Espacio preparado para mostrar la bajada de campaña a distintos formatos estáticos y en movimiento.',
       piezasFinales: [
-        'Key visual de campaña',
-        'Set de piezas para pauta digital',
+        'Imagen clave de campaña',
+        'Serie de piezas para pauta digital',
         'Adaptaciones multiformato',
       ],
       galeria: [
-        { src: null, ratio: '16/9', label: 'KEY VISUAL // CAMPAÑA', hint: '/assets/brands/pluxi/campana-01.jpg' },
-        { src: null, ratio: '1/1', label: 'AD CUADRADO // 1:1', hint: '/assets/brands/pluxi/campana-02.jpg' },
+        { src: null, ratio: '16/9', label: 'IMAGEN CLAVE // CAMPAÑA', hint: '/assets/brands/pluxi/campana-01.jpg' },
+        { src: null, ratio: '1/1', label: 'ANUNCIO CUADRADO // 1:1', hint: '/assets/brands/pluxi/campana-02.jpg' },
         { src: null, ratio: '1/1', label: 'VARIACIÓN CREATIVA', hint: '/assets/brands/pluxi/campana-03.jpg' },
       ],
       videos: [],
     },
     {
-      id: 'pluxi-motion',
+      id: 'pluxi-animacion',
       numero: '02',
-      nombre: 'Piezas de Motion Graphics',
-      disciplina: 'Motion graphics',
+      nombre: 'Piezas de Animación Gráfica',
+      disciplina: 'Animación gráfica',
       contexto:
         'Espacio reservado para contextualizar animaciones tipográficas, gráficos en movimiento y piezas dinámicas.',
       objetivo:
@@ -66,14 +66,14 @@ export default {
       conceptoCreativo:
         'Espacio para definir la dirección de movimiento, tiempos y energía visual de la serie.',
       desarrollo:
-        'Espacio para documentar storyframes, composición en movimiento y versiones finales.',
+        'Espacio para documentar bocetos visuales, composición en movimiento y versiones finales.',
       piezasFinales: [
         'Animaciones de producto y marca',
-        'Loops dinámicos para campañas',
+        'Bucles animados para campañas',
       ],
       galeria: [
-        { src: null, ratio: '16/9', label: 'STYLEFRAME 01', hint: '/assets/brands/pluxi/motion-01.jpg' },
-        { src: null, ratio: '16/9', label: 'STYLEFRAME 02', hint: '/assets/brands/pluxi/motion-02.jpg' },
+        { src: null, ratio: '16/9', label: 'CUADRO DE ESTILO 01', hint: '/assets/brands/pluxi/animacion-01.jpg' },
+        { src: null, ratio: '16/9', label: 'CUADRO DE ESTILO 02', hint: '/assets/brands/pluxi/animacion-02.jpg' },
       ],
       videos: [
         {
@@ -81,16 +81,16 @@ export default {
           embedUrl: null,
           poster: null,
           ratio: '16/9',
-          titulo: 'Motion Graphics — Pieza destacada',
-          hint: '/assets/brands/pluxi/motion-reel.mp4',
+          titulo: 'Animación gráfica — Pieza destacada',
+          hint: '/assets/brands/pluxi/animacion-principal.mp4',
         },
         {
           src: null,
           embedUrl: null,
           poster: null,
           ratio: '9/16',
-          titulo: 'Versión vertical para stories / reels',
-          hint: '/assets/brands/pluxi/motion-vertical.mp4',
+          titulo: 'Versión vertical para historias y videos cortos',
+          hint: '/assets/brands/pluxi/animacion-vertical.mp4',
         },
       ],
     },
@@ -104,7 +104,7 @@ export default {
       objetivo:
         'Alinear diseño y mensaje comercial para lograr lectura instantánea en los primeros segundos.',
       conceptoCreativo:
-        'Espacio para explicar la jerarquía visual, contraste y claridad de llamados a la acción.',
+        'Espacio para explicar la jerarquía visual, contraste y claridad de los llamados a la acción.',
       desarrollo:
         'Espacio para mostrar variantes visuales y organización modular de anuncios.',
       piezasFinales: [
@@ -112,8 +112,8 @@ export default {
         'Formatos verticales para pauta',
       ],
       galeria: [
-        { src: null, ratio: '4/5', label: 'AD FEED // 4:5', hint: '/assets/brands/pluxi/ads-01.jpg' },
-        { src: null, ratio: '4/5', label: 'AD VARIACIÓN B', hint: '/assets/brands/pluxi/ads-02.jpg' },
+        { src: null, ratio: '4/5', label: 'ANUNCIO // 4:5', hint: '/assets/brands/pluxi/anuncio-01.jpg' },
+        { src: null, ratio: '4/5', label: 'ANUNCIO VARIACIÓN B', hint: '/assets/brands/pluxi/anuncio-02.jpg' },
       ],
       videos: [],
     },

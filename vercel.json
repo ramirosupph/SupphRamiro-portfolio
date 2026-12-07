@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/proyectos/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/proyectos/:slug/",
+      "destination": "/index.html"
+    },
+    {
       "source": "/work/:slug",
       "destination": "/index.html"
     },

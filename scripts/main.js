@@ -91,13 +91,13 @@ function updateBuenosAiresClock() {
       minute: '2-digit',
       hour12: false,
     });
-    const formatted = `${formatter.format(new Date())} ART`;
+    const formatted = `${formatter.format(new Date())} HS`;
     clockNodes.forEach((node) => {
       node.textContent = formatted;
     });
   } catch {
     clockNodes.forEach((node) => {
-      node.textContent = 'ART';
+      node.textContent = 'HS';
     });
   }
 }
@@ -354,7 +354,7 @@ function showToast(message) {
 
 if (contactTrigger) {
   contactTrigger.addEventListener('click', () => {
-    showToast('Espacio listo para vincular tu email profesional.');
+    showToast('Espacio listo para vincular tu correo profesional.');
   });
 }
 
@@ -396,11 +396,11 @@ let currentSlug = null;
 let lastFocusedElement = null;
 
 function getSlugFromLocation() {
-  const pathMatch = window.location.pathname.match(/^\/work\/([^/]+)\/?$/i);
+  const pathMatch = window.location.pathname.match(/^\/(?:proyectos|work)\/([^/]+)\/?$/i);
   if (pathMatch && getBrandBySlug(pathMatch[1].toLowerCase())) {
     return pathMatch[1].toLowerCase();
   }
-  const hashMatch = window.location.hash.match(/^#\/work\/([^/]+)\/?$/i);
+  const hashMatch = window.location.hash.match(/^#\/(?:proyectos|work)\/([^/]+)\/?$/i);
   if (hashMatch && getBrandBySlug(hashMatch[1].toLowerCase())) {
     return hashMatch[1].toLowerCase();
   }
@@ -409,9 +409,9 @@ function getSlugFromLocation() {
 
 function buildProjectUrl(slug) {
   if (window.location.protocol === 'file:') {
-    return `#/work/${slug}`;
+    return `#/proyectos/${slug}`;
   }
-  return `/work/${slug}`;
+  return `/proyectos/${slug}`;
 }
 
 function updateProjectInternalNav(activeId) {
@@ -566,7 +566,7 @@ function openMediaLightbox(trigger) {
     lightboxBody.innerHTML = `
       <div class="lightbox-placeholder-box">
         <span class="media-tag">REPRODUCTOR PREPARADO // ${ratio}</span>
-        <p>Este espacio reproducirá automáticamente tu video en formato ${ratio} apenas agregues el archivo o el link de Vimeo/YouTube en el archivo de esta marca.</p>
+        <p>Este espacio reproducirá automáticamente tu video en formato ${ratio} apenas agregues el archivo o el enlace de Vimeo/YouTube en el archivo de esta marca.</p>
         ${hint ? `<code>${hint}</code>` : ''}
       </div>
     `;
@@ -856,9 +856,9 @@ projectCopyLink?.addEventListener('click', async () => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       await navigator.clipboard.writeText(shareUrl);
     }
-    showToast(`Enlace directo copiado: /work/${currentSlug}`);
+    showToast(`Enlace directo copiado: /proyectos/${currentSlug}`);
   } catch {
-    showToast(`URL directa: /work/${currentSlug}`);
+    showToast(`Dirección directa: /proyectos/${currentSlug}`);
   }
 });
 

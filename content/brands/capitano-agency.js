@@ -8,9 +8,9 @@ export default {
   index: '07',
   name: 'CAPITANO AGENCY',
   layout: 'campaign-poster',
-  context: 'Proyecto Freelance — Capitano Agency',
+  context: 'Proyecto Independiente — Capitano Agency',
   intro:
-    'Participación freelance junto a Capitano Agency en piezas de comunicación publicitaria, contenidos para redes y producción audiovisual con impronta visual contundente.',
+    'Participación independiente junto a Capitano Agency en piezas de comunicación publicitaria, contenidos para redes y producción audiovisual con impronta visual contundente.',
   logo: null, // Ej: '/assets/brands/capitano-agency/logo.svg'
   logoSvg: `
     <svg class="logo-placeholder" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -25,14 +25,14 @@ export default {
     type: 'image',
     src: null,
     ratio: '16/9',
-    label: 'KEY VISUAL // CAPITANO AGENCY',
-    hint: '/assets/brands/capitano-agency/hero.jpg',
+    label: 'IMAGEN CLAVE // CAPITANO AGENCY',
+    hint: '/assets/brands/capitano-agency/portada.jpg',
   },
   trabajos: [
     {
       id: 'capitano-campana',
       numero: '01',
-      nombre: 'Campaña Publicitaria & Dirección Visual',
+      nombre: 'Campaña Publicitaria y Dirección Visual',
       disciplina: 'Campañas publicitarias',
       contexto:
         'Espacio reservado para presentar el contexto de la campaña realizada junto a Capitano Agency.',
@@ -47,16 +47,16 @@ export default {
         'Bajada gráfica y digital',
       ],
       galeria: [
-        { src: null, ratio: '16/9', label: 'POSTER / KEY VISUAL', hint: '/assets/brands/capitano-agency/campana-01.jpg' },
+        { src: null, ratio: '16/9', label: 'AFICHE / IMAGEN CLAVE', hint: '/assets/brands/capitano-agency/campana-01.jpg' },
         { src: null, ratio: '4/5', label: 'ADAPTACIÓN DIGITAL', hint: '/assets/brands/capitano-agency/campana-02.jpg' },
       ],
       videos: [],
     },
     {
-      id: 'capitano-social',
+      id: 'capitano-redes',
       numero: '02',
-      nombre: 'Piezas Dinámicas para Social Media',
-      disciplina: 'Social media',
+      nombre: 'Piezas Dinámicas para Redes Sociales',
+      disciplina: 'Redes sociales',
       contexto:
         'Espacio listo para detallar la producción de contenidos visuales para redes sociales.',
       objetivo:
@@ -70,8 +70,8 @@ export default {
         'Formatos verticales en movimiento',
       ],
       galeria: [
-        { src: null, ratio: '4/5', label: 'PIEZA SOCIAL 01', hint: '/assets/brands/capitano-agency/social-01.jpg' },
-        { src: null, ratio: '4/5', label: 'PIEZA SOCIAL 02', hint: '/assets/brands/capitano-agency/social-02.jpg' },
+        { src: null, ratio: '4/5', label: 'PIEZA DE REDES 01', hint: '/assets/brands/capitano-agency/redes-01.jpg' },
+        { src: null, ratio: '4/5', label: 'PIEZA DE REDES 02', hint: '/assets/brands/capitano-agency/redes-02.jpg' },
       ],
       videos: [
         {
@@ -80,7 +80,7 @@ export default {
           poster: null,
           ratio: '9/16',
           titulo: 'Video vertical — Campaña en redes',
-          hint: '/assets/brands/capitano-agency/reel.mp4',
+          hint: '/assets/brands/capitano-agency/video-redes.mp4',
         },
       ],
     },

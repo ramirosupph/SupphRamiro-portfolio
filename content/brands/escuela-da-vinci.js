@@ -10,7 +10,7 @@ export default {
   layout: 'lab-archive',
   context: 'Formación en Diseño Multimedial — Escuela Da Vinci',
   intro:
-    'Selección de exploraciones y proyectos desarrollados durante la formación en Diseño Multimedial en Escuela Da Vinci: un laboratorio creativo donde convergen diseño gráfico, branding, edición y motion.',
+    'Selección de exploraciones y proyectos desarrollados durante la formación en Diseño Multimedial en Escuela Da Vinci: un laboratorio creativo donde convergen diseño gráfico, identidad visual, edición y animación.',
   logo: null, // Ej: '/assets/brands/escuela-da-vinci/logo.svg'
   logoSvg: `
     <svg class="logo-placeholder" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -25,14 +25,14 @@ export default {
     src: null,
     ratio: '16/10',
     label: 'ARCHIVO MULTIMEDIAL // DA VINCI',
-    hint: '/assets/brands/escuela-da-vinci/hero.jpg',
+    hint: '/assets/brands/escuela-da-vinci/portada.jpg',
   },
   trabajos: [
     {
-      id: 'davinci-branding',
+      id: 'davinci-identidad',
       numero: '01',
       nombre: 'Proyecto Integral de Identidad',
-      disciplina: 'Branding e identidad visual',
+      disciplina: 'Identidad visual y marca',
       contexto:
         'Espacio reservado para describir la consigna académica y el marco conceptual del proyecto.',
       objetivo:
@@ -46,17 +46,17 @@ export default {
         'Aplicaciones editoriales y digitales',
       ],
       galeria: [
-        { src: null, ratio: '16/10', label: 'LÁMINA 01 // CONCEPTO', hint: '/assets/brands/escuela-da-vinci/branding-01.jpg' },
-        { src: null, ratio: '1/1', label: 'LÁMINA 02 // SISTEMA', hint: '/assets/brands/escuela-da-vinci/branding-02.jpg' },
-        { src: null, ratio: '1/1', label: 'LÁMINA 03 // DETALLE', hint: '/assets/brands/escuela-da-vinci/branding-03.jpg' },
+        { src: null, ratio: '16/10', label: 'LÁMINA 01 // CONCEPTO', hint: '/assets/brands/escuela-da-vinci/identidad-01.jpg' },
+        { src: null, ratio: '1/1', label: 'LÁMINA 02 // SISTEMA', hint: '/assets/brands/escuela-da-vinci/identidad-02.jpg' },
+        { src: null, ratio: '1/1', label: 'LÁMINA 03 // DETALLE', hint: '/assets/brands/escuela-da-vinci/identidad-03.jpg' },
       ],
       videos: [],
     },
     {
-      id: 'davinci-motion',
+      id: 'davinci-animacion',
       numero: '02',
-      nombre: 'Laboratorio de Motion & Audiovisual',
-      disciplina: 'Motion graphics',
+      nombre: 'Laboratorio de Animación y Audiovisual',
+      disciplina: 'Animación gráfica',
       contexto:
         'Espacio listo para presentar las piezas experimentales de animación y lenguaje audiovisual.',
       objetivo:
@@ -64,13 +64,13 @@ export default {
       conceptoCreativo:
         'Espacio reservado para contar la búsqueda estética y las referencias visuales del ejercicio.',
       desarrollo:
-        'Espacio preparado para compartir frames clave y la pieza audiovisual final.',
+        'Espacio preparado para compartir cuadros clave y la pieza audiovisual final.',
       piezasFinales: [
-        'Pieza experimental de motion graphics',
-        'Frames de desarrollo visual',
+        'Pieza experimental de animación gráfica',
+        'Cuadros de desarrollo visual',
       ],
       galeria: [
-        { src: null, ratio: '16/9', label: 'FRAME EXPERIMENTAL 01', hint: '/assets/brands/escuela-da-vinci/motion-01.jpg' },
+        { src: null, ratio: '16/9', label: 'CUADRO EXPERIMENTAL 01', hint: '/assets/brands/escuela-da-vinci/animacion-01.jpg' },
       ],
       videos: [
         {
@@ -78,8 +78,8 @@ export default {
           embedUrl: null,
           poster: null,
           ratio: '16/9',
-          titulo: 'Pieza experimental — Motion Graphics',
-          hint: '/assets/brands/escuela-da-vinci/motion-lab.mp4',
+          titulo: 'Pieza experimental — Animación gráfica',
+          hint: '/assets/brands/escuela-da-vinci/laboratorio-animacion.mp4',
         },
       ],
     },
@@ -97,7 +97,7 @@ export default {
       desarrollo:
         'Espacio preparado para mostrar las piezas finales en alta calidad.',
       piezasFinales: [
-        'Serie de piezas gráficas / afiches',
+        'Serie de piezas gráficas y afiches',
       ],
       galeria: [
         { src: null, ratio: '4/5', label: 'AFICHE / PIEZA 01', hint: '/assets/brands/escuela-da-vinci/grafica-01.jpg' },

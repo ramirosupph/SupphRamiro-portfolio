@@ -25,14 +25,14 @@ export default {
     src: null,
     ratio: '16/9',
     label: 'PRESENTACIÓN EDITORIAL // PUEY',
-    hint: '/assets/brands/puey/hero.jpg',
+    hint: '/assets/brands/puey/portada.jpg',
   },
   trabajos: [
     {
-      id: 'puey-branding',
+      id: 'puey-identidad',
       numero: '01',
       nombre: 'Identidad y Aplicaciones Visuales',
-      disciplina: 'Branding e identidad visual',
+      disciplina: 'Identidad visual y marca',
       contexto:
         'Espacio preparado para presentar el marco del proyecto y el universo visual trabajado junto a Puey.',
       objetivo:
@@ -46,16 +46,16 @@ export default {
         'Composiciones visuales de marca',
       ],
       galeria: [
-        { src: null, ratio: '16/10', label: 'APLICACIÓN DE MARCA 01', hint: '/assets/brands/puey/branding-01.jpg' },
-        { src: null, ratio: '16/10', label: 'APLICACIÓN DE MARCA 02', hint: '/assets/brands/puey/branding-02.jpg' },
+        { src: null, ratio: '16/10', label: 'APLICACIÓN DE MARCA 01', hint: '/assets/brands/puey/identidad-01.jpg' },
+        { src: null, ratio: '16/10', label: 'APLICACIÓN DE MARCA 02', hint: '/assets/brands/puey/identidad-02.jpg' },
       ],
       videos: [],
     },
     {
-      id: 'puey-social',
+      id: 'puey-redes',
       numero: '02',
-      nombre: 'Dirección Visual para Social Media',
-      disciplina: 'Social media',
+      nombre: 'Dirección Visual para Redes Sociales',
+      disciplina: 'Redes sociales',
       contexto:
         'Espacio listo para incorporar el contexto de los contenidos diseñados para redes sociales.',
       objetivo:
@@ -65,13 +65,13 @@ export default {
       desarrollo:
         'Espacio preparado para mostrar la grilla de piezas estáticas y audiovisuales.',
       piezasFinales: [
-        'Piezas de feed y carruseles',
+        'Piezas de publicación y carruseles',
         'Contenidos breves en video',
       ],
       galeria: [
-        { src: null, ratio: '4/5', label: 'POST EDITORIAL 01', hint: '/assets/brands/puey/social-01.jpg' },
-        { src: null, ratio: '4/5', label: 'POST EDITORIAL 02', hint: '/assets/brands/puey/social-02.jpg' },
-        { src: null, ratio: '4/5', label: 'POST EDITORIAL 03', hint: '/assets/brands/puey/social-03.jpg' },
+        { src: null, ratio: '4/5', label: 'PUBLICACIÓN EDITORIAL 01', hint: '/assets/brands/puey/redes-01.jpg' },
+        { src: null, ratio: '4/5', label: 'PUBLICACIÓN EDITORIAL 02', hint: '/assets/brands/puey/redes-02.jpg' },
+        { src: null, ratio: '4/5', label: 'PUBLICACIÓN EDITORIAL 03', hint: '/assets/brands/puey/redes-03.jpg' },
       ],
       videos: [
         {
@@ -79,8 +79,8 @@ export default {
           embedUrl: null,
           poster: null,
           ratio: '9/16',
-          titulo: 'Pieza audiovisual vertical — Social Media',
-          hint: '/assets/brands/puey/social-reel.mp4',
+          titulo: 'Pieza audiovisual vertical — Redes sociales',
+          hint: '/assets/brands/puey/video-redes.mp4',
         },
       ],
     },

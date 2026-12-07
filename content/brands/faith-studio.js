@@ -1,6 +1,6 @@
 /* ==========================================================================
    MARCA 05 — FAITH STUDIO
-   Arquetipo visual: cinematic-reel (Protagonismo audiovisual widescreen)
+   Arquetipo visual: cinematic-reel (Protagonismo audiovisual panorámico)
    ========================================================================== */
 
 export default {
@@ -8,9 +8,9 @@ export default {
   index: '05',
   name: 'FAITH STUDIO',
   layout: 'cinematic-reel',
-  context: 'Proyecto Freelance — Faith Studio',
+  context: 'Proyecto Independiente — Faith Studio',
   intro:
-    'Colaboración freelance con foco en estética de estudio, edición audiovisual y motion graphics, cuidando el ritmo visual y la atmósfera de cada pieza.',
+    'Colaboración independiente con foco en estética de estudio, edición audiovisual y animación gráfica, cuidando el ritmo visual y la atmósfera de cada pieza.',
   logo: null, // Ej: '/assets/brands/faith-studio/logo.svg'
   logoSvg: `
     <svg class="logo-placeholder" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -24,14 +24,14 @@ export default {
     type: 'video',
     src: null,
     ratio: '21/9',
-    label: 'REEL CINEMATOGRÁFICO // FAITH STUDIO',
-    hint: '/assets/brands/faith-studio/hero-reel.mp4',
+    label: 'VIDEO PANORÁMICO // FAITH STUDIO',
+    hint: '/assets/brands/faith-studio/video-portada.mp4',
   },
   trabajos: [
     {
       id: 'faith-edicion',
       numero: '01',
-      nombre: 'Edición Audiovisual & Ritmo',
+      nombre: 'Edición Audiovisual y Ritmo',
       disciplina: 'Edición audiovisual',
       contexto:
         'Espacio reservado para presentar el contexto del proyecto audiovisual desarrollado para Faith Studio.',
@@ -43,11 +43,11 @@ export default {
         'Espacio preparado para mostrar secuencias destacadas, capturas y el corte final.',
       piezasFinales: [
         'Corte principal en formato panorámico',
-        'Stills seleccionados de montaje',
+        'Capturas seleccionadas de montaje',
       ],
       galeria: [
-        { src: null, ratio: '16/9', label: 'FRAME 01 // SECUENCIA', hint: '/assets/brands/faith-studio/frame-01.jpg' },
-        { src: null, ratio: '16/9', label: 'FRAME 02 // ATMÓSFERA', hint: '/assets/brands/faith-studio/frame-02.jpg' },
+        { src: null, ratio: '16/9', label: 'FOTOGRAMA 01 // SECUENCIA', hint: '/assets/brands/faith-studio/fotograma-01.jpg' },
+        { src: null, ratio: '16/9', label: 'FOTOGRAMA 02 // ATMÓSFERA', hint: '/assets/brands/faith-studio/fotograma-02.jpg' },
       ],
       videos: [
         {
@@ -61,10 +61,10 @@ export default {
       ],
     },
     {
-      id: 'faith-motion',
+      id: 'faith-animacion',
       numero: '02',
-      nombre: 'Motion Graphics & Identidad en Movimiento',
-      disciplina: 'Motion graphics',
+      nombre: 'Animación Gráfica e Identidad en Movimiento',
+      disciplina: 'Animación gráfica',
       contexto:
         'Espacio preparado para detallar las animaciones y elementos gráficos en movimiento desarrollados.',
       objetivo:
@@ -72,13 +72,13 @@ export default {
       conceptoCreativo:
         'Espacio reservado para explicar el sistema de movimiento y estilo tipográfico animado.',
       desarrollo:
-        'Espacio listo para documentar keyframes, pruebas de ritmo y piezas finales.',
+        'Espacio listo para documentar cuadros clave, pruebas de ritmo y piezas finales.',
       piezasFinales: [
         'Títulos y placas animadas',
-        'Transiciones y recursos motion',
+        'Transiciones y recursos animados',
       ],
       galeria: [
-        { src: null, ratio: '4/5', label: 'STYLEFRAME VERTICAL', hint: '/assets/brands/faith-studio/motion-01.jpg' },
+        { src: null, ratio: '4/5', label: 'CUADRO DE ESTILO VERTICAL', hint: '/assets/brands/faith-studio/animacion-01.jpg' },
       ],
       videos: [
         {
@@ -87,7 +87,7 @@ export default {
           poster: null,
           ratio: '9/16',
           titulo: 'Animación vertical — Estudio',
-          hint: '/assets/brands/faith-studio/motion-vertical.mp4',
+          hint: '/assets/brands/faith-studio/animacion-vertical.mp4',
         },
       ],
     },

@@ -157,8 +157,8 @@ function renderHeroPresentation(brand, disciplines) {
 
   const topMeta = `
     <div class="proj-hero__meta">
-      <span class="proj-badge">SELECTED WORK // ${escapeHtml(brand.index)}</span>
-      <span class="proj-route">/work/${escapeHtml(brand.slug)}</span>
+      <span class="proj-badge">TRABAJO SELECCIONADO // ${escapeHtml(brand.index)}</span>
+      <span class="proj-route">/proyectos/${escapeHtml(brand.slug)}</span>
     </div>
   `;
 
@@ -290,8 +290,8 @@ function renderWorkArticle(brand, work, index, totalWorks) {
     ? `
       <div class="work-media-block">
         <div class="work-media-head">
-          <span>VIDEOS &amp; MOTION</span>
-          <span>${String(work.videos.length).padStart(2, '0')} REELS</span>
+          <span>VIDEOS Y ANIMACIÓN</span>
+          <span>${String(work.videos.length).padStart(2, '0')} VIDEOS</span>
         </div>
         <div class="work-videos ${work.videos.length === 1 ? 'work-videos--single' : 'work-videos--multi'}">
           ${work.videos.map((vid) => renderMediaFigure(vid, brand.name, work.nombre, 'video')).join('')}
@@ -457,7 +457,7 @@ export function renderBrandPageHtml(brand, adjacent) {
 
       <section class="proj-works-section" id="projWorks" aria-label="Proyectos de ${escapeHtml(brand.name)}">
         <div class="proj-section-label">
-          <span>02 // PROYECTOS &amp; DISCIPLINAS</span>
+          <span>02 // PROYECTOS Y DISCIPLINAS</span>
           <span>${String(works.length).padStart(2, '0')} TRABAJOS</span>
         </div>
 
@@ -474,7 +474,7 @@ export function renderBrandPageHtml(brand, adjacent) {
       <section class="proj-switcher" id="projSwitcher" aria-label="Navegar a otra marca">
         <div class="proj-section-label">
           <span>04 // SIGUIENTE MARCA</span>
-          <span>SELECTED WORKS (07)</span>
+          <span>TRABAJOS SELECCIONADOS (07)</span>
         </div>
 
         <div class="proj-switcher__grid">
@@ -491,7 +491,7 @@ export function renderBrandPageHtml(brand, adjacent) {
 
         <div class="proj-switcher__return">
           <button type="button" class="btn-editorial btn-editorial--light" data-close-project>
-            <span>VOLVER AL PORTFOLIO</span>
+            <span>VOLVER AL PORTAFOLIO</span>
             <span aria-hidden="true">↑</span>
           </button>
         </div>

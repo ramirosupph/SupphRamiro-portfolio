@@ -8,9 +8,9 @@ export default {
   index: '04',
   name: 'TECNOLOGÍA M',
   layout: 'tech-blueprint',
-  context: 'Proyecto Freelance — Tecnología M',
+  context: 'Proyecto Independiente — Tecnología M',
   intro:
-    'Colaboración freelance orientada a comunicar propuestas tecnológicas mediante diseño gráfico preciso, publicidad digital y recursos visuales contemporáneos.',
+    'Colaboración independiente orientada a comunicar propuestas tecnológicas mediante diseño gráfico preciso, publicidad digital y recursos visuales contemporáneos.',
   logo: null, // Ej: '/assets/brands/tecnologia-m/logo.svg'
   logoSvg: `
     <svg class="logo-placeholder" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -25,7 +25,7 @@ export default {
     src: null,
     ratio: '16/9',
     label: 'SISTEMA VISUAL // TECNOLOGÍA M',
-    hint: '/assets/brands/tecnologia-m/hero.jpg',
+    hint: '/assets/brands/tecnologia-m/portada.jpg',
   },
   trabajos: [
     {
@@ -46,7 +46,7 @@ export default {
         'Recursos visuales para comunicación digital',
       ],
       galeria: [
-        { src: null, ratio: '16/9', label: 'MODULO VISUAL 01', hint: '/assets/brands/tecnologia-m/grafica-01.jpg' },
+        { src: null, ratio: '16/9', label: 'MÓDULO VISUAL 01', hint: '/assets/brands/tecnologia-m/grafica-01.jpg' },
         { src: null, ratio: '1/1', label: 'DETALLE DE PRODUCTO', hint: '/assets/brands/tecnologia-m/grafica-02.jpg' },
       ],
       videos: [],
@@ -69,8 +69,8 @@ export default {
         'Piezas animadas de formato breve',
       ],
       galeria: [
-        { src: null, ratio: '4/5', label: 'ANUNCIO DIGITAL 01', hint: '/assets/brands/tecnologia-m/ad-01.jpg' },
-        { src: null, ratio: '4/5', label: 'ANUNCIO DIGITAL 02', hint: '/assets/brands/tecnologia-m/ad-02.jpg' },
+        { src: null, ratio: '4/5', label: 'ANUNCIO DIGITAL 01', hint: '/assets/brands/tecnologia-m/anuncio-01.jpg' },
+        { src: null, ratio: '4/5', label: 'ANUNCIO DIGITAL 02', hint: '/assets/brands/tecnologia-m/anuncio-02.jpg' },
       ],
       videos: [
         {
@@ -79,7 +79,7 @@ export default {
           poster: null,
           ratio: '16/9',
           titulo: 'Video promocional digital',
-          hint: '/assets/brands/tecnologia-m/promo.mp4',
+          hint: '/assets/brands/tecnologia-m/video-promo.mp4',
         },
       ],
     },
