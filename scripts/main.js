@@ -110,16 +110,33 @@ window.setInterval(updateBuenosAiresClock, 15000);
 --------------------------------------------------------------------------- */
 const header = document.getElementById('siteHeader');
 const landingShell = document.getElementById('landingShell');
+const scrollProgress = document.getElementById('scrollProgress');
+const heroRoleTag = document.querySelector('.hero__role-tag');
 const worksSection = document.getElementById('work');
 const navLinks = document.querySelectorAll('.site-nav__link');
 const sections = ['about', 'work', 'contact']
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 
+let scrollRafPending = false;
+
 function updateHeaderState() {
   if (!header) return;
   const scrollY = window.scrollY;
   header.classList.toggle('is-scrolled', scrollY > 24);
+
+  // Barra sutil de progreso de lectura (transform scaleX, 60fps)
+  if (scrollProgress) {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
+    scrollProgress.style.transform = `scaleX(${progress.toFixed(4)})`;
+  }
+
+  // Profundidad sutil en el tag de rol del Hero (solo desktop con movimiento habilitado)
+  if (heroRoleTag && isFinePointer && !prefersReducedMotion && scrollY < window.innerHeight) {
+    const shift = Math.min(scrollY * 0.08, 36);
+    heroRoleTag.style.transform = `translate3d(0, calc(-0.18em - ${shift.toFixed(1)}px), 0)`;
+  }
 
   if (worksSection) {
     const rect = worksSection.getBoundingClientRect();
@@ -142,7 +159,16 @@ function updateHeaderState() {
   });
 }
 
-window.addEventListener('scroll', updateHeaderState, { passive: true });
+function onWindowScroll() {
+  if (scrollRafPending) return;
+  scrollRafPending = true;
+  window.requestAnimationFrame(() => {
+    updateHeaderState();
+    scrollRafPending = false;
+  });
+}
+
+window.addEventListener('scroll', onWindowScroll, { passive: true });
 window.addEventListener('resize', updateHeaderState);
 updateHeaderState();
 
@@ -351,6 +377,7 @@ const projectContent = document.getElementById('projectContent');
 
 const projectHeaderCrumb = document.getElementById('projectHeaderCrumb');
 const projectHeaderIndex = document.getElementById('projectHeaderIndex');
+const projectProgress = document.getElementById('projectProgress');
 const projectCopyLink = document.getElementById('projectCopyLink');
 const projectPrevBtn = document.getElementById('projectPrevBtn');
 const projectNextBtn = document.getElementById('projectNextBtn');
@@ -393,6 +420,62 @@ function updateProjectInternalNav(activeId) {
   });
 }
 
+let projectRevealObserver = null;
+
+function observeProjectReveals() {
+  if (!projectContent) return;
+  if (projectRevealObserver) {
+    projectRevealObserver.disconnect();
+    projectRevealObserver = null;
+  }
+
+  const targets = projectContent.querySelectorAll('.proj-reveal');
+  if (!targets.length) return;
+
+  if (prefersReducedMotion || !('IntersectionObserver' in window) || !projectScroller) {
+    targets.forEach((el) => el.classList.add('is-in'));
+    return;
+  }
+
+  projectRevealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        observer.unobserve(entry.target);
+      });
+    },
+    {
+      root: projectScroller,
+      threshold: 0.08,
+      rootMargin: '0px 0px -24px 0px',
+    }
+  );
+
+  targets.forEach((el) => projectRevealObserver.observe(el));
+}
+
+function updateProjectScrollUi() {
+  if (!projectScroller || !isProjectOpen) return;
+
+  // Barra de progreso de lectura dentro del proyecto
+  if (projectProgress) {
+    const maxScroll = projectScroller.scrollHeight - projectScroller.clientHeight;
+    const ratio = maxScroll > 0 ? Math.min(Math.max(projectScroller.scrollTop / maxScroll, 0), 1) : 0;
+    projectProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  }
+
+  // Revelado de respaldo por si se salta rápido con botón del header
+  if (projectContent) {
+    const scrollerRect = projectScroller.getBoundingClientRect();
+    projectContent.querySelectorAll('.proj-reveal:not(.is-in)').forEach((el) => {
+      if (el.getBoundingClientRect().top <= scrollerRect.bottom + 80) {
+        el.classList.add('is-in');
+      }
+    });
+  }
+}
+
 function renderBrandIntoStage(brand) {
   const totalStr = String(BRANDS.length).padStart(2, '0');
   const adjacent = getAdjacentBrands(brand.slug);
@@ -404,6 +487,7 @@ function renderBrandIntoStage(brand) {
   if (projectHeaderIndex) projectHeaderIndex.textContent = `${brand.index} / ${totalStr}`;
   if (projectPrevBtn) projectPrevBtn.dataset.targetSlug = adjacent.prev.slug;
   if (projectNextBtn) projectNextBtn.dataset.targetSlug = adjacent.next.slug;
+  if (projectProgress) projectProgress.style.transform = 'scaleX(0)';
 
   if (projectContent) {
     projectContent.innerHTML = renderBrandPageHtml(brand, adjacent);
@@ -411,6 +495,7 @@ function renderBrandIntoStage(brand) {
 
   document.title = `${brand.name} — ${BASE_TITLE}`;
   updateProjectInternalNav('projOverview');
+  observeProjectReveals();
 }
 
 function applyDisciplineFilter(discipline) {
@@ -425,12 +510,23 @@ function applyDisciplineFilter(discipline) {
   projectContent.querySelectorAll('.work-case').forEach((card) => {
     const match = discipline === 'ALL' || card.dataset.discipline === discipline;
     card.classList.toggle('is-hidden', !match);
+    if (match) {
+      card.classList.add('is-in');
+      card.querySelectorAll('.proj-reveal').forEach((el) => el.classList.add('is-in'));
+      if (!prefersReducedMotion) {
+        card.classList.remove('is-filter-enter');
+        void card.offsetWidth;
+        card.classList.add('is-filter-enter');
+      }
+    }
   });
 
   projectContent.querySelectorAll('.work-index-pill').forEach((pill) => {
     const match = discipline === 'ALL' || pill.dataset.discipline === discipline;
     pill.classList.toggle('is-hidden', !match);
   });
+
+  updateProjectScrollUi();
 }
 
 function jumpToWorkInsideBrand(workId) {
@@ -536,6 +632,7 @@ async function openProject(slug, options = {}) {
     currentSlug = slug;
     renderBrandIntoStage(brand);
     if (projectScroller) projectScroller.scrollTop = 0;
+    window.requestAnimationFrame(() => updateProjectScrollUi());
 
     if (pushHistory) {
       window.history.pushState({ view: 'project', slug }, '', buildProjectUrl(slug));
@@ -571,9 +668,12 @@ async function openProject(slug, options = {}) {
   document.body.classList.add('is-locked');
   landingShell?.classList.add('is-receded');
   header?.classList.add('is-receded');
+  if (landingShell && 'inert' in landingShell) landingShell.inert = true;
+  if (header && 'inert' in header) header.inert = true;
 
   projectStage.classList.add('is-mounted');
   projectStage.setAttribute('aria-hidden', 'false');
+  window.requestAnimationFrame(() => updateProjectScrollUi());
 
   if (immediate || prefersReducedMotion) {
     projectBackdrop.style.opacity = '1';
@@ -619,6 +719,8 @@ async function closeProject(options = {}) {
 
   landingShell?.classList.remove('is-receded');
   header?.classList.remove('is-receded');
+  if (landingShell && 'inert' in landingShell) landingShell.inert = false;
+  if (header && 'inert' in header) header.inert = false;
 
   if (!prefersReducedMotion) {
     await Promise.all([
@@ -730,6 +832,8 @@ projectScroller?.addEventListener(
   'scroll',
   () => {
     if (!isProjectOpen) return;
+    updateProjectScrollUi();
+
     const scrollPos = projectScroller.scrollTop + 140;
     let active = internalSectionIds[0];
 

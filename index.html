@@ -8,6 +8,47 @@
     name="description"
     content="Portfolio profesional de RAMIRO SUPPH®, Diseñador Multimedial en Buenos Aires, Argentina. Diseño gráfico, edición de video, inteligencia artificial y motion graphics."
   />
+  <meta name="author" content="RAMIRO SUPPH" />
+  <meta name="theme-color" content="#0c0c0c" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="RAMIRO SUPPH®" />
+  <meta property="og:title" content="RAMIRO SUPPH® — Diseñador Multimedial" />
+  <meta
+    property="og:description"
+    content="Creatividad, comunicación y marketing en intersección. Diseño gráfico, edición de video, motion graphics e inteligencia artificial desde Buenos Aires, Argentina."
+  />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RAMIRO SUPPH® — Diseñador Multimedial" />
+  <meta
+    name="twitter:description"
+    content="Portfolio profesional de RAMIRO SUPPH®, Diseñador Multimedial en Buenos Aires, Argentina."
+  />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+
+  <!-- Datos estructurados SEO (solo información verificada del brief) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ramiro Supph",
+      "jobTitle": "Diseñador Multimedial",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Buenos Aires",
+        "addressCountry": "AR"
+      },
+      "knowsAbout": [
+        "Diseño Gráfico",
+        "Edición de Video",
+        "Motion Graphics",
+        "Inteligencia Artificial",
+        "Comunicación",
+        "Marketing"
+      ]
+    }
+  </script>
 
   <!-- Tipografías: Poppins (Bold/ExtraBold/Black) + Inter (+ Montserrat alternativa). Prohibido Roboto. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,6 +61,12 @@
   <link rel="stylesheet" href="/styles/main.css" />
 </head>
 <body>
+  <!-- Enlace de accesibilidad para navegación con teclado -->
+  <a href="#top" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Barra sutil de progreso de lectura -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <!-- Textura sutil editorial (grano analógico) -->
   <div class="grain-overlay" aria-hidden="true"></div>
 
@@ -307,7 +354,7 @@
               </li>
               <li class="edu-list__item">
                 <div class="edu-logo">
-                  <img src="/assets/education/uba.svg" alt="Escudo Universidad de Buenos Aires (UBA)" loading="lazy" />
+                  <img src="/assets/education/uba.svg" alt="Escudo Universidad de Buenos Aires (UBA)" loading="lazy" decoding="async" />
                 </div>
                 <div class="edu-list__content">
                   <span class="edu-list__place">UBA</span>
@@ -316,7 +363,7 @@
               </li>
               <li class="edu-list__item">
                 <div class="edu-logo edu-logo--invert">
-                  <img src="/assets/education/ort.png" alt="Logo ORT Argentina" loading="lazy" />
+                  <img src="/assets/education/ort.png" alt="Logo ORT Argentina" loading="lazy" decoding="async" />
                 </div>
                 <div class="edu-list__content">
                   <span class="edu-list__place">ORT</span>
@@ -620,6 +667,7 @@
     <article class="project-window" id="projectWindow">
       <!-- Header propio del proyecto -->
       <header class="project-header" id="projectHeader">
+        <div class="project-progress" id="projectProgress" aria-hidden="true"></div>
         <div class="project-header__left">
           <button
             type="button"

@@ -79,7 +79,7 @@ function renderMediaFigure(media, brandName, workName, kind = 'image') {
     }
 
     return `
-      <figure class="media-card media-card--video media-card--placeholder ${ratioClass}">
+      <figure class="media-card media-card--video media-card--placeholder proj-reveal ${ratioClass}">
         <button
           type="button"
           class="media-placeholder-btn"
@@ -104,7 +104,7 @@ function renderMediaFigure(media, brandName, workName, kind = 'image') {
   // Imagen real o placeholder editorial elegante
   if (media.src) {
     return `
-      <figure class="media-card media-card--image ${ratioClass}">
+      <figure class="media-card media-card--image proj-reveal ${ratioClass}">
         <button
           type="button"
           class="media-img-trigger"
@@ -113,7 +113,7 @@ function renderMediaFigure(media, brandName, workName, kind = 'image') {
           data-media-title="${label}"
           data-media-sub="${escapeHtml(brandName)} · ${escapeHtml(workName)}"
         >
-          <img src="${escapeHtml(media.src)}" alt="${label}" loading="lazy" />
+          <img src="${escapeHtml(media.src)}" alt="${label}" loading="lazy" decoding="async" />
         </button>
         <figcaption class="media-card__caption">
           <span>${label}</span>
@@ -124,7 +124,7 @@ function renderMediaFigure(media, brandName, workName, kind = 'image') {
   }
 
   return `
-    <figure class="media-card media-card--image media-card--placeholder ${ratioClass}">
+    <figure class="media-card media-card--image media-card--placeholder proj-reveal ${ratioClass}">
       <button
         type="button"
         class="media-placeholder-btn"
@@ -316,7 +316,7 @@ function renderWorkArticle(brand, work, index, totalWorks) {
 
   return `
     <article
-      class="work-case"
+      class="work-case proj-reveal"
       id="work-${escapeHtml(work.id)}"
       data-work-id="${escapeHtml(work.id)}"
       data-discipline="${escapeHtml(work.disciplina)}"

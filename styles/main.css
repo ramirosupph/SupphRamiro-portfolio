@@ -3378,6 +3378,15 @@ a {
   .brand-experience[data-layout='kinetic-studio'] .work-case__story {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .contact-sheet-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-sheet-grid .media-placeholder-btn {
+    aspect-ratio: auto;
+    min-height: 210px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -3405,5 +3414,283 @@ a {
   .ratio-21-9 .media-img-trigger,
   .ratio-21-9 .media-placeholder-btn {
     aspect-ratio: 16 / 9;
+  }
+}
+
+
+/* ==========================================================================
+   FASE 4 — PULIDO VISUAL, ACCESIBILIDAD, TÁCTIL Y RENDIMIENTO FINAL
+   ========================================================================== */
+
+/* Skip-to-content accesible para teclado */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1500;
+  padding: 0.7rem 1.15rem;
+  background-color: var(--accent);
+  color: var(--ink-light);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: translateY(-160%);
+  transition: transform 0.25s var(--ease-expo);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--ink-light);
+  outline-offset: 2px;
+}
+
+/* Indicador de foco accesible de alto contraste */
+:is(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Barras sutiles de progreso de lectura (GPU scaleX, cero reflow) */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 650;
+  pointer-events: none;
+}
+
+.project-header {
+  position: relative;
+}
+
+.project-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* Optimización de rendimiento del grano editorial */
+.grain-overlay {
+  contain: strict;
+}
+
+@media (max-width: 680px) {
+  .grain-overlay {
+    display: none;
+  }
+}
+
+/* Revelado sutil + micro-zoom para trabajos y medios dentro de cada marca */
+.proj-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.985);
+  transition:
+    opacity 0.65s var(--ease-expo),
+    transform 0.7s var(--ease-expo);
+}
+
+.proj-reveal.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Animación suave al cambiar de filtro de disciplina */
+.work-case.is-filter-enter {
+  animation: filterReveal 0.45s var(--ease-expo);
+}
+
+@keyframes filterReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Micro-pulido en esquinas de placeholders de imagen/video al pasar el cursor */
+.media-placeholder-btn:hover .media-corners span:nth-child(1) { transform: translate(-3px, -3px); }
+.media-placeholder-btn:hover .media-corners span:nth-child(2) { transform: translate(3px, -3px); }
+.media-placeholder-btn:hover .media-corners span:nth-child(3) { transform: translate(-3px, 3px); }
+.media-placeholder-btn:hover .media-corners span:nth-child(4) { transform: translate(3px, 3px); }
+
+.media-corners span {
+  transition: transform 0.35s var(--ease-expo);
+}
+
+/* Zoom sutil en imágenes reales de galería */
+.media-img-trigger:hover img {
+  transform: scale(1.04);
+}
+
+/* Respuesta táctil de pulsación en botones */
+.btn-editorial:active,
+.filter-pill:active,
+.work-index-pill:active,
+.project-close-btn:active,
+.project-icon-btn:active,
+.proj-switch-card:active {
+  transform: scale(0.98);
+}
+
+/* Notebook compacto (1280×720 / 1280×800): asegurar Hero entero above-the-fold */
+@media (min-width: 961px) and (max-height: 820px) {
+  .hero {
+    padding-top: calc(var(--header-h) + 1.25rem);
+    padding-bottom: 2rem;
+  }
+
+  .hero .container {
+    gap: 1.75rem;
+  }
+
+  .hero__title {
+    font-size: clamp(3.2rem, 9.6vw, 7.8rem);
+  }
+
+  .hero__bottom {
+    padding-top: 1.25rem;
+  }
+}
+
+/* ==========================================================================
+   DISPOSITIVOS TÁCTILES — Reemplazar hover por feedback táctil claro
+   ========================================================================== */
+@media (hover: none), (pointer: coarse) {
+  /* Indicador discreto de interactividad en las 7 marcas solo en touch */
+  .brand-card__surface::after {
+    content: '↗';
+    position: absolute;
+    top: 1.35rem;
+    right: 1.45rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--accent);
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  /* Evitar estados hover "pegados" y dar respuesta táctil inmediata */
+  .brand-card:hover::before {
+    transform: translateY(101%);
+  }
+
+  .brand-card:hover::after {
+    transform: scaleX(0);
+  }
+
+  .brand-card:hover .brand-card__name {
+    color: var(--ink-light);
+    transform: none;
+  }
+
+  .brand-card:hover .brand-card__logo-slot {
+    color: rgba(244, 242, 236, 0.72);
+    transform: none;
+  }
+
+  .brand-card:active {
+    transform: scale(0.985);
+    border-color: var(--bg-paper);
+  }
+
+  .brand-card:active::before {
+    transform: translateY(0);
+  }
+
+  .brand-card:active::after {
+    transform: scaleX(1);
+  }
+
+  .brand-card:active .brand-card__name {
+    color: var(--ink-dark);
+  }
+
+  .brand-card:active .brand-card__logo-slot {
+    color: var(--accent);
+  }
+
+  .media-placeholder-btn:hover {
+    transform: none;
+    border-color: var(--pw-line);
+  }
+
+  .media-placeholder-btn:active {
+    transform: scale(0.99);
+    border-color: var(--pw-accent);
+  }
+
+  .proj-switch-card:hover {
+    transform: none;
+  }
+
+  .proj-switch-card:active {
+    transform: scale(0.985);
+    border-color: var(--pw-accent);
+  }
+
+  /* Áreas táctiles cómodas (>= 44px) */
+  .menu-toggle,
+  .project-close-btn,
+  .project-icon-btn,
+  .filter-pill,
+  .work-index-pill {
+    min-height: 44px;
+  }
+}
+
+/* Celulares estándar y angostos (<= 440px): dejar respirar el nombre de marca en el header */
+@media (max-width: 440px) {
+  .project-header {
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+  }
+
+  .project-header__count {
+    display: none;
+  }
+}
+
+/* Celulares muy angostos (<= 390px) */
+@media (max-width: 390px) {
+  .hero__title {
+    font-size: clamp(2.65rem, 14.5vw, 3.4rem);
+  }
+
+  .section-head__title {
+    font-size: clamp(1.85rem, 9.2vw, 2.5rem);
+  }
+
+  .proj-hero__title {
+    font-size: clamp(1.95rem, 10.5vw, 2.75rem);
+  }
+}
+
+/* Reducción de movimiento completa */
+@media (prefers-reduced-motion: reduce) {
+  .proj-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .section-pulse,
+  .work-case.is-filter-enter {
+    animation: none;
   }
 }
