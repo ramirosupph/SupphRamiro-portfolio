@@ -1,298 +1,744 @@
 /* ==========================================================================
-   RAMIRO SUPPH® — Interacciones, Navegación y Microanimaciones (Fase 1)
+   RAMIRO SUPPH® — Fase 1 + Fase 2 (Navegación SPA Inmersiva + Motion)
    ========================================================================== */
 
-(() => {
-  'use strict';
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const PROJECTS = Array.isArray(window.SUPPH_PROJECTS) ? window.SUPPH_PROJECTS : [];
+const BASE_TITLE = 'RAMIRO SUPPH® — Diseñador Multimedial';
 
-  /* ------------------------------------------------------------------------
-     1. Reloj en vivo de Buenos Aires (UTC-3 / ART)
-  ------------------------------------------------------------------------- */
-  const clockNodes = document.querySelectorAll('[data-clock]');
+/* --------------------------------------------------------------------------
+   Carga opcional y resiliente de Motion (con fallback nativo Web Animations)
+--------------------------------------------------------------------------- */
+let motionLib = null;
+import('https://cdn.jsdelivr.net/npm/motion@12.0.0/+esm')
+  .then((mod) => {
+    if (mod && typeof mod.animate === 'function') {
+      motionLib = mod;
+    }
+  })
+  .catch(() => {
+    // Fallback automático a Web Animations API si no hay acceso al CDN
+    motionLib = null;
+  });
 
-  function updateBuenosAiresClock() {
-    if (!clockNodes.length) return;
+function runAnim(element, keyframes, options = {}) {
+  if (!element) return Promise.resolve();
+
+  const durationSec = prefersReducedMotion ? 0.01 : (options.duration ?? 0.5);
+  const easing = options.easing ?? [0.16, 1, 0.3, 1];
+
+  if (motionLib && !prefersReducedMotion) {
     try {
-      const formatter = new Intl.DateTimeFormat('es-AR', {
-        timeZone: 'America/Argentina/Buenos_Aires',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
+      const controls = motionLib.animate(element, keyframes, {
+        duration: durationSec,
+        ease: easing,
       });
-      const formatted = `${formatter.format(new Date())} ART`;
-      clockNodes.forEach((node) => {
-        node.textContent = formatted;
-      });
+      return controls.finished.catch(() => {});
     } catch {
-      clockNodes.forEach((node) => {
-        node.textContent = 'ART';
-      });
+      // Continúa al fallback nativo
     }
   }
 
-  updateBuenosAiresClock();
-  window.setInterval(updateBuenosAiresClock, 15000);
+  // Fallback nativo Web Animations API
+  const frames = {};
+  Object.keys(keyframes).forEach((key) => {
+    frames[key] = keyframes[key];
+  });
 
-  /* ------------------------------------------------------------------------
-     2. Header dinámico (scroll + cambio automático de contraste en Selected Works)
-  ------------------------------------------------------------------------- */
-  const header = document.getElementById('siteHeader');
-  const worksSection = document.getElementById('work');
-  const navLinks = document.querySelectorAll('.site-nav__link');
-  const sections = ['about', 'work', 'contact']
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
+  const cubic = Array.isArray(easing)
+    ? `cubic-bezier(${easing.join(',')})`
+    : easing;
 
-  function updateHeaderState() {
-    if (!header) return;
-    const scrollY = window.scrollY;
-    header.classList.toggle('is-scrolled', scrollY > 24);
-
-    if (worksSection) {
-      const rect = worksSection.getBoundingClientRect();
-      const headerMid = (header.offsetHeight || 76) * 0.5;
-      const inDarkZone = rect.top <= headerMid && rect.bottom > headerMid;
-      header.classList.toggle('is-dark-zone', inDarkZone);
-    }
-
-    // Estado activo en la navegación
-    let currentId = '';
-    const triggerOffset = (header.offsetHeight || 76) + 120;
-    sections.forEach((section) => {
-      const rect = section.getBoundingClientRect();
-      if (rect.top <= triggerOffset && rect.bottom > triggerOffset) {
-        currentId = section.id;
-      }
+  if (typeof element.animate === 'function') {
+    const anim = element.animate(frames, {
+      duration: Math.max(10, durationSec * 1000),
+      easing: cubic,
+      fill: 'forwards',
     });
-
-    navLinks.forEach((link) => {
-      link.classList.toggle('is-active', link.dataset.nav === currentId);
-    });
-  }
-
-  window.addEventListener('scroll', updateHeaderState, { passive: true });
-  window.addEventListener('resize', updateHeaderState);
-  updateHeaderState();
-
-  /* ------------------------------------------------------------------------
-     3. Menú Mobile Fullscreen
-  ------------------------------------------------------------------------- */
-  const menuToggle = document.getElementById('menuToggle');
-  const mobileMenu = document.getElementById('mobileMenu');
-  const mobileLinks = document.querySelectorAll('.mobile-menu__link');
-
-  function setMobileMenu(open) {
-    if (!menuToggle || !mobileMenu) return;
-    menuToggle.classList.toggle('is-open', open);
-    mobileMenu.classList.toggle('is-open', open);
-    header?.classList.toggle('is-menu-open', open);
-    menuToggle.setAttribute('aria-expanded', String(open));
-    mobileMenu.setAttribute('aria-hidden', String(!open));
-    document.body.classList.toggle('is-locked', open);
-
-    const label = menuToggle.querySelector('.menu-toggle__label');
-    if (label) {
-      label.textContent = open ? 'CERRAR' : 'MENÚ';
-    }
-  }
-
-  if (menuToggle && mobileMenu) {
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mobileMenu.classList.contains('is-open');
-      setMobileMenu(!isOpen);
-    });
-
-    mobileLinks.forEach((link) => {
-      link.addEventListener('click', () => setMobileMenu(false));
-    });
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 680 && mobileMenu.classList.contains('is-open')) {
-        setMobileMenu(false);
-      }
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     4. Coreografía de revelado al scroll (IntersectionObserver)
-  ------------------------------------------------------------------------- */
-  const revealElements = document.querySelectorAll('.reveal');
-
-  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-in');
-          observer.unobserve(entry.target);
+    return anim.finished
+      .then(() => {
+        // Sincronizar estado final en estilos inline y liberar animación
+        Object.entries(keyframes).forEach(([prop, vals]) => {
+          const finalVal = Array.isArray(vals) ? vals[vals.length - 1] : vals;
+          element.style[prop] = finalVal;
         });
-      },
-      {
-        threshold: 0.12,
-        rootMargin: '0px 0px -40px 0px',
-      }
-    );
-
-    revealElements.forEach((el, index) => {
-      // Pequeño stagger para tarjetas dentro de grillas
-      if (el.classList.contains('brand-card')) {
-        const cardIndex = Array.from(el.parentElement?.children || []).indexOf(el);
-        el.style.transitionDelay = `${Math.min(cardIndex * 55, 280)}ms`;
-      } else if (el.classList.contains('matrix-block')) {
-        el.style.transitionDelay = `${(index % 3) * 65}ms`;
-      }
-      revealObserver.observe(el);
-    });
-  } else {
-    revealElements.forEach((el) => el.classList.add('is-in'));
+        anim.cancel();
+      })
+      .catch(() => {});
   }
 
-  /* ------------------------------------------------------------------------
-     5. Cursor Editorial Personalizado + Micro-interacción en las 7 marcas
-  ------------------------------------------------------------------------- */
-  const cursor = document.querySelector('.custom-cursor');
-  const cursorLabel = cursor?.querySelector('.custom-cursor__label');
-  const brandCards = document.querySelectorAll('.brand-card');
+  Object.entries(keyframes).forEach(([prop, vals]) => {
+    element.style[prop] = Array.isArray(vals) ? vals[vals.length - 1] : vals;
+  });
+  return Promise.resolve();
+}
 
-  if (isFinePointer && !prefersReducedMotion && cursor) {
-    let mouseX = -100;
-    let mouseY = -100;
-    let currentX = -100;
-    let currentY = -100;
-    let rafId = null;
+/* --------------------------------------------------------------------------
+   1. Reloj en vivo de Buenos Aires (UTC-3 / ART)
+--------------------------------------------------------------------------- */
+const clockNodes = document.querySelectorAll('[data-clock]');
 
-    const animateCursor = () => {
-      currentX += (mouseX - currentX) * 0.22;
-      currentY += (mouseY - currentY) * 0.22;
-      cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
-      rafId = window.requestAnimationFrame(animateCursor);
-    };
-
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      if (!cursor.classList.contains('is-visible')) {
-        cursor.classList.add('is-visible');
-      }
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(animateCursor);
-      }
+function updateBuenosAiresClock() {
+  if (!clockNodes.length) return;
+  try {
+    const formatter = new Intl.DateTimeFormat('es-AR', {
+      timeZone: 'America/Argentina/Buenos_Aires',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
     });
-
-    document.addEventListener('mouseleave', () => {
-      cursor.classList.remove('is-visible');
+    const formatted = `${formatter.format(new Date())} ART`;
+    clockNodes.forEach((node) => {
+      node.textContent = formatted;
     });
-
-    // Expansión del cursor sobre las tarjetas de marcas
-    brandCards.forEach((card) => {
-      card.addEventListener('mouseenter', () => {
-        if (cursorLabel) {
-          cursorLabel.textContent = card.dataset.cursor || 'VER ↗';
-        }
-        cursor.classList.add('is-expanded');
-      });
-
-      card.addEventListener('mouseleave', () => {
-        cursor.classList.remove('is-expanded');
-        card.style.transform = '';
-      });
-
-      // Sutil desplazamiento magnético al mover el mouse sobre la marca
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const relX = (e.clientX - rect.left) / rect.width - 0.5;
-        const relY = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `translate3d(${relX * 6}px, ${relY * 6}px, 0)`;
-      });
+  } catch {
+    clockNodes.forEach((node) => {
+      node.textContent = 'ART';
     });
   }
+}
 
-  /* ------------------------------------------------------------------------
-     6. Navegación inicial de Selected Works (Modal Fase 1 -> Fase 2)
-  ------------------------------------------------------------------------- */
-  const brandModal = document.getElementById('brandModal');
-  const modalBrandName = document.getElementById('modalBrandName');
-  const modalBrandLogo = document.getElementById('modalBrandLogo');
-  const modalCloseTriggers = document.querySelectorAll('[data-close-modal]');
-  let lastFocusedTrigger = null;
+updateBuenosAiresClock();
+window.setInterval(updateBuenosAiresClock, 15000);
 
-  function openBrandModal(card) {
-    if (!brandModal || !modalBrandName || !modalBrandLogo) return;
-    lastFocusedTrigger = card;
+/* --------------------------------------------------------------------------
+   2. Header dinámico + Transiciones suaves entre secciones de la landing
+--------------------------------------------------------------------------- */
+const header = document.getElementById('siteHeader');
+const landingShell = document.getElementById('landingShell');
+const worksSection = document.getElementById('work');
+const navLinks = document.querySelectorAll('.site-nav__link');
+const sections = ['about', 'work', 'contact']
+  .map((id) => document.getElementById(id))
+  .filter(Boolean);
 
-    const brandName = card.dataset.brand || '';
-    const logoSlot = card.querySelector('.brand-card__logo-slot');
+function updateHeaderState() {
+  if (!header) return;
+  const scrollY = window.scrollY;
+  header.classList.toggle('is-scrolled', scrollY > 24);
 
-    modalBrandName.textContent = brandName;
-    modalBrandLogo.innerHTML = logoSlot ? logoSlot.innerHTML : '';
-
-    brandModal.classList.add('is-open');
-    brandModal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('is-locked');
-
-    const closeBtn = brandModal.querySelector('.brand-modal__close');
-    if (closeBtn) closeBtn.focus();
+  if (worksSection) {
+    const rect = worksSection.getBoundingClientRect();
+    const headerMid = (header.offsetHeight || 76) * 0.5;
+    const inDarkZone = rect.top <= headerMid && rect.bottom > headerMid;
+    header.classList.toggle('is-dark-zone', inDarkZone);
   }
 
-  function closeBrandModal() {
-    if (!brandModal) return;
-    brandModal.classList.remove('is-open');
-    brandModal.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('is-locked');
-
-    if (lastFocusedTrigger) {
-      lastFocusedTrigger.focus();
-      lastFocusedTrigger = null;
+  let currentId = '';
+  const triggerOffset = (header.offsetHeight || 76) + 120;
+  sections.forEach((section) => {
+    const rect = section.getBoundingClientRect();
+    if (rect.top <= triggerOffset && rect.bottom > triggerOffset) {
+      currentId = section.id;
     }
+  });
+
+  navLinks.forEach((link) => {
+    link.classList.toggle('is-active', link.dataset.nav === currentId);
+  });
+}
+
+window.addEventListener('scroll', updateHeaderState, { passive: true });
+window.addEventListener('resize', updateHeaderState);
+updateHeaderState();
+
+// Efecto sutil de transición al navegar hacia una sección desde el header o hero
+function triggerSectionTransition(sectionId) {
+  const target = document.getElementById(sectionId);
+  if (!target || prefersReducedMotion) return;
+  target.classList.remove('section-pulse');
+  void target.offsetWidth;
+  target.classList.add('section-pulse');
+  window.setTimeout(() => target.classList.remove('section-pulse'), 800);
+}
+
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener('click', () => {
+    const id = anchor.getAttribute('href')?.slice(1);
+    if (id && ['about', 'work', 'contact'].includes(id)) {
+      triggerSectionTransition(id);
+    }
+  });
+});
+
+/* --------------------------------------------------------------------------
+   3. Menú Mobile Fullscreen
+--------------------------------------------------------------------------- */
+const menuToggle = document.getElementById('menuToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileLinks = document.querySelectorAll('.mobile-menu__link');
+
+function setMobileMenu(open) {
+  if (!menuToggle || !mobileMenu) return;
+  menuToggle.classList.toggle('is-open', open);
+  mobileMenu.classList.toggle('is-open', open);
+  header?.classList.toggle('is-menu-open', open);
+  menuToggle.setAttribute('aria-expanded', String(open));
+  mobileMenu.setAttribute('aria-hidden', String(!open));
+  document.body.classList.toggle('is-locked', open || isProjectOpen);
+
+  const label = menuToggle.querySelector('.menu-toggle__label');
+  if (label) {
+    label.textContent = open ? 'CERRAR' : 'MENÚ';
   }
+}
+
+if (menuToggle && mobileMenu) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.contains('is-open');
+    setMobileMenu(!isOpen);
+  });
+
+  mobileLinks.forEach((link) => {
+    link.addEventListener('click', () => setMobileMenu(false));
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 680 && mobileMenu.classList.contains('is-open')) {
+      setMobileMenu(false);
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   4. Coreografía de revelado al scroll (IntersectionObserver)
+--------------------------------------------------------------------------- */
+const revealElements = document.querySelectorAll('.reveal');
+
+if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        observer.unobserve(entry.target);
+      });
+    },
+    {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px',
+    }
+  );
+
+  revealElements.forEach((el, index) => {
+    if (el.classList.contains('brand-card')) {
+      const cardIndex = Array.from(el.parentElement?.children || []).indexOf(el);
+      el.style.transitionDelay = `${Math.min(cardIndex * 55, 280)}ms`;
+    } else if (el.classList.contains('matrix-block')) {
+      el.style.transitionDelay = `${(index % 3) * 65}ms`;
+    }
+    revealObserver.observe(el);
+  });
+
+  // Garantiza que ningún bloque quede oculto si el usuario salta rápido por ancla
+  const revealPassedElements = () => {
+    const viewportBottom = window.innerHeight + 60;
+    revealElements.forEach((el) => {
+      if (!el.classList.contains('is-in') && el.getBoundingClientRect().top <= viewportBottom) {
+        el.classList.add('is-in');
+        revealObserver.unobserve(el);
+      }
+    });
+  };
+  window.addEventListener('scroll', revealPassedElements, { passive: true });
+  revealPassedElements();
+} else {
+  revealElements.forEach((el) => el.classList.add('is-in'));
+}
+
+/* --------------------------------------------------------------------------
+   5. Cursor Editorial Personalizado + Micro-interacción en las 7 marcas
+--------------------------------------------------------------------------- */
+const cursor = document.querySelector('.custom-cursor');
+const cursorLabel = cursor?.querySelector('.custom-cursor__label');
+const brandCards = document.querySelectorAll('.brand-card');
+
+if (isFinePointer && !prefersReducedMotion && cursor) {
+  let mouseX = -100;
+  let mouseY = -100;
+  let currentX = -100;
+  let currentY = -100;
+  let rafId = null;
+
+  const animateCursor = () => {
+    currentX += (mouseX - currentX) * 0.22;
+    currentY += (mouseY - currentY) * 0.22;
+    cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+    rafId = window.requestAnimationFrame(animateCursor);
+  };
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    if (!cursor.classList.contains('is-visible')) {
+      cursor.classList.add('is-visible');
+    }
+    if (!rafId) {
+      rafId = window.requestAnimationFrame(animateCursor);
+    }
+  });
+
+  document.addEventListener('mouseleave', () => {
+    cursor.classList.remove('is-visible');
+  });
 
   brandCards.forEach((card) => {
-    card.addEventListener('click', () => openBrandModal(card));
-  });
+    card.addEventListener('mouseenter', () => {
+      if (isProjectOpen) return;
+      if (cursorLabel) {
+        cursorLabel.textContent = card.dataset.cursor || 'ABRIR ↗';
+      }
+      cursor.classList.add('is-expanded');
+    });
 
-  modalCloseTriggers.forEach((trigger) => {
-    trigger.addEventListener('click', closeBrandModal);
-  });
+    card.addEventListener('mouseleave', () => {
+      cursor.classList.remove('is-expanded');
+      card.style.transform = '';
+    });
 
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (brandModal?.classList.contains('is-open')) closeBrandModal();
-      if (mobileMenu?.classList.contains('is-open')) setMobileMenu(false);
+    card.addEventListener('mousemove', (e) => {
+      if (isProjectOpen) return;
+      const rect = card.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width - 0.5;
+      const relY = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `translate3d(${relX * 6}px, ${relY * 6}px, 0)`;
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   6. Notificación sutil (Toast)
+--------------------------------------------------------------------------- */
+const toast = document.getElementById('siteToast');
+const contactTrigger = document.getElementById('contactTrigger');
+const comingLinks = document.querySelectorAll('[data-coming]');
+let toastTimeout = null;
+
+function showToast(message) {
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('is-visible');
+  window.clearTimeout(toastTimeout);
+  toastTimeout = window.setTimeout(() => {
+    toast.classList.remove('is-visible');
+  }, 3000);
+}
+
+if (contactTrigger) {
+  contactTrigger.addEventListener('click', () => {
+    showToast('Espacio listo para vincular tu email profesional.');
+  });
+}
+
+comingLinks.forEach((link) => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const network = link.dataset.coming || 'enlace';
+    showToast(`Enlace de ${network} listo para configurar con tu perfil.`);
+  });
+});
+
+/* --------------------------------------------------------------------------
+   7. FASE 2 — SPA Router, Capa Inmersiva, Transiciones y Teclado
+--------------------------------------------------------------------------- */
+const projectStage = document.getElementById('projectStage');
+const projectBackdrop = document.getElementById('projectBackdrop');
+const projectWindow = document.getElementById('projectWindow');
+const projectScroller = document.getElementById('projectScroller');
+const projectContent = document.getElementById('projectContent');
+
+const projectHeaderCrumb = document.getElementById('projectHeaderCrumb');
+const projectHeaderIndex = document.getElementById('projectHeaderIndex');
+const projectBadge = document.getElementById('projectBadge');
+const projectRoutePath = document.getElementById('projectRoutePath');
+const projectLogoSlot = document.getElementById('projectLogoSlot');
+const projectTitle = document.getElementById('projectTitle');
+const projectContext = document.getElementById('projectContext');
+const projectHeroSlotCaption = document.getElementById('projectHeroSlotCaption');
+
+const projectCopyLink = document.getElementById('projectCopyLink');
+const projectPrevBtn = document.getElementById('projectPrevBtn');
+const projectNextBtn = document.getElementById('projectNextBtn');
+const switchPrevCard = document.getElementById('switchPrevCard');
+const switchNextCard = document.getElementById('switchNextCard');
+const switchPrevName = document.getElementById('switchPrevName');
+const switchNextName = document.getElementById('switchNextName');
+const closeProjectTriggers = document.querySelectorAll('[data-close-project]');
+const projectJumpBtns = document.querySelectorAll('[data-project-jump]');
+
+let isProjectOpen = false;
+let isAnimating = false;
+let currentSlug = null;
+let lastFocusedElement = null;
+
+function getProjectBySlug(slug) {
+  return PROJECTS.find((item) => item.slug === slug) || null;
+}
+
+function getAdjacentProjects(slug) {
+  const idx = PROJECTS.findIndex((item) => item.slug === slug);
+  if (idx === -1) return { prev: PROJECTS[0], next: PROJECTS[0] };
+  const prev = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
+  const next = PROJECTS[(idx + 1) % PROJECTS.length];
+  return { prev, next };
+}
+
+function getSlugFromLocation() {
+  // 1) Soporta rutas limpias /work/<slug>
+  const pathMatch = window.location.pathname.match(/^\/work\/([^/]+)\/?$/i);
+  if (pathMatch && getProjectBySlug(pathMatch[1].toLowerCase())) {
+    return pathMatch[1].toLowerCase();
+  }
+  // 2) Fallback opcional #/work/<slug>
+  const hashMatch = window.location.hash.match(/^#\/work\/([^/]+)\/?$/i);
+  if (hashMatch && getProjectBySlug(hashMatch[1].toLowerCase())) {
+    return hashMatch[1].toLowerCase();
+  }
+  return null;
+}
+
+function buildProjectUrl(slug) {
+  if (window.location.protocol === 'file:') {
+    return `#/work/${slug}`;
+  }
+  return `/work/${slug}`;
+}
+
+function populateProjectView(project) {
+  const totalStr = String(PROJECTS.length).padStart(2, '0');
+  const { prev, next } = getAdjacentProjects(project.slug);
+
+  if (projectHeaderCrumb) projectHeaderCrumb.textContent = project.name;
+  if (projectHeaderIndex) projectHeaderIndex.textContent = `${project.index} / ${totalStr}`;
+  if (projectBadge) projectBadge.textContent = `SELECTED WORK // ${project.index}`;
+  if (projectRoutePath) projectRoutePath.textContent = `/work/${project.slug}`;
+  if (projectLogoSlot) projectLogoSlot.innerHTML = project.logoSvg;
+  if (projectTitle) projectTitle.textContent = project.name;
+  if (projectContext) projectContext.textContent = project.context;
+  if (projectHeroSlotCaption) {
+    projectHeroSlotCaption.textContent = `Espacio reservado para pieza destacada o reel de ${project.name}`;
+  }
+
+  if (switchPrevName) switchPrevName.textContent = prev.name;
+  if (switchNextName) switchNextName.textContent = next.name;
+  if (switchPrevCard) switchPrevCard.dataset.targetSlug = prev.slug;
+  if (switchNextCard) switchNextCard.dataset.targetSlug = next.slug;
+  if (projectPrevBtn) projectPrevBtn.dataset.targetSlug = prev.slug;
+  if (projectNextBtn) projectNextBtn.dataset.targetSlug = next.slug;
+
+  document.title = `${project.name} — ${BASE_TITLE}`;
+  updateProjectInternalNav('projOverview');
+}
+
+function updateProjectInternalNav(activeId) {
+  projectJumpBtns.forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.projectJump === activeId);
+  });
+}
+
+async function openProject(slug, options = {}) {
+  const {
+    pushHistory = true,
+    direction = 0, // -1 (prev), 0 (open), 1 (next)
+    immediate = false,
+    triggerElement = null,
+  } = options;
+
+  const project = getProjectBySlug(slug);
+  if (!project || !projectStage || !projectWindow || !projectBackdrop) return;
+  if (isAnimating) return;
+
+  // Cerrar menú móvil si estuviera abierto
+  if (mobileMenu?.classList.contains('is-open')) {
+    setMobileMenu(false);
+  }
+
+  // Ocultar expansión del cursor personalizado al entrar a la capa
+  cursor?.classList.remove('is-expanded');
+
+  // Caso A: Ya hay un proyecto abierto -> transición direccional entre marcas
+  if (isProjectOpen && currentSlug !== slug) {
+    isAnimating = true;
+    const shiftOut = direction >= 0 ? '-28px' : '28px';
+    const shiftIn = direction >= 0 ? '28px' : '-28px';
+
+    await runAnim(
+      projectContent,
+      {
+        opacity: [1, 0],
+        transform: ['translate3d(0, 0, 0)', `translate3d(${shiftOut}, 0, 0)`],
+      },
+      { duration: 0.22, easing: [0.4, 0, 1, 1] }
+    );
+
+    currentSlug = slug;
+    populateProjectView(project);
+    if (projectScroller) projectScroller.scrollTop = 0;
+
+    if (pushHistory) {
+      window.history.pushState({ view: 'project', slug }, '', buildProjectUrl(slug));
     }
+
+    await runAnim(
+      projectContent,
+      {
+        opacity: [0, 1],
+        transform: [`translate3d(${shiftIn}, 0, 0)`, 'translate3d(0, 0, 0)'],
+      },
+      { duration: 0.42, easing: [0.16, 1, 0.3, 1] }
+    );
+
+    isAnimating = false;
+    return;
+  }
+
+  // Caso B: Apertura desde la portada (nueva capa sobre la landing)
+  if (isProjectOpen && currentSlug === slug) return;
+
+  isAnimating = true;
+  isProjectOpen = true;
+  currentSlug = slug;
+  lastFocusedElement = triggerElement || document.activeElement;
+
+  populateProjectView(project);
+  if (projectScroller) projectScroller.scrollTop = 0;
+
+  if (pushHistory) {
+    window.history.pushState({ view: 'project', slug }, '', buildProjectUrl(slug));
+  }
+
+  // Aplicar profundidad a la portada que queda detrás
+  document.body.classList.add('is-locked');
+  landingShell?.classList.add('is-receded');
+  header?.classList.add('is-receded');
+
+  projectStage.classList.add('is-mounted');
+  projectStage.setAttribute('aria-hidden', 'false');
+
+  if (immediate || prefersReducedMotion) {
+    projectBackdrop.style.opacity = '1';
+    projectWindow.style.opacity = '1';
+    projectWindow.style.transform = 'translate3d(0, 0, 0) scale(1)';
+  } else {
+    projectBackdrop.style.opacity = '0';
+    projectWindow.style.opacity = '0';
+    projectWindow.style.transform = 'translate3d(0, 52px, 0) scale(0.96)';
+
+    await Promise.all([
+      runAnim(
+        projectBackdrop,
+        { opacity: [0, 1] },
+        { duration: 0.42, easing: [0.22, 1, 0.36, 1] }
+      ),
+      runAnim(
+        projectWindow,
+        {
+          opacity: [0, 1],
+          transform: ['translate3d(0, 52px, 0) scale(0.96)', 'translate3d(0, 0, 0) scale(1)'],
+        },
+        { duration: 0.56, easing: [0.16, 1, 0.3, 1] }
+      ),
+    ]);
+  }
+
+  projectScroller?.focus({ preventScroll: true });
+  isAnimating = false;
+}
+
+async function closeProject(options = {}) {
+  const { pushHistory = true } = options;
+  if (!isProjectOpen || isAnimating || !projectStage || !projectWindow || !projectBackdrop) return;
+
+  isAnimating = true;
+
+  if (pushHistory) {
+    const homeUrl = window.location.protocol === 'file:' ? '#' : '/';
+    window.history.pushState({ view: 'home' }, '', homeUrl);
+  }
+
+  // Restaurar nitidez y escala de la portada en paralelo con la salida
+  landingShell?.classList.remove('is-receded');
+  header?.classList.remove('is-receded');
+
+  if (!prefersReducedMotion) {
+    await Promise.all([
+      runAnim(
+        projectBackdrop,
+        { opacity: [1, 0] },
+        { duration: 0.32, easing: [0.4, 0, 1, 1] }
+      ),
+      runAnim(
+        projectWindow,
+        {
+          opacity: [1, 0],
+          transform: ['translate3d(0, 0, 0) scale(1)', 'translate3d(0, 38px, 0) scale(0.965)'],
+        },
+        { duration: 0.36, easing: [0.4, 0, 0.2, 1] }
+      ),
+    ]);
+  }
+
+  projectStage.classList.remove('is-mounted');
+  projectStage.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('is-locked');
+
+  isProjectOpen = false;
+  currentSlug = null;
+  document.title = BASE_TITLE;
+  updateHeaderState();
+
+  // Devolver foco a la marca que disparó la apertura
+  if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+    lastFocusedElement.focus({ preventScroll: true });
+  }
+  lastFocusedElement = null;
+  isAnimating = false;
+}
+
+/* --- Eventos de las 7 marcas en la portada --- */
+brandCards.forEach((card) => {
+  card.addEventListener('click', () => {
+    const slug = card.dataset.slug;
+    if (!slug) return;
+    card.style.transform = '';
+    openProject(slug, { pushHistory: true, triggerElement: card });
   });
+});
 
-  /* ------------------------------------------------------------------------
-     7. Notificación sutil para enlaces de contacto configurables
-  ------------------------------------------------------------------------- */
-  const toast = document.getElementById('siteToast');
-  const contactTrigger = document.getElementById('contactTrigger');
-  const comingLinks = document.querySelectorAll('[data-coming]');
-  let toastTimeout = null;
+/* --- Controles de cierre y cambio de marca dentro de la capa --- */
+closeProjectTriggers.forEach((trigger) => {
+  trigger.addEventListener('click', () => closeProject({ pushHistory: true }));
+});
 
-  function showToast(message) {
-    if (!toast) return;
-    toast.textContent = message;
-    toast.classList.add('is-visible');
-    window.clearTimeout(toastTimeout);
-    toastTimeout = window.setTimeout(() => {
-      toast.classList.remove('is-visible');
-    }, 3200);
-  }
+function goToAdjacent(direction) {
+  if (!isProjectOpen || !currentSlug) return;
+  const { prev, next } = getAdjacentProjects(currentSlug);
+  const target = direction < 0 ? prev : next;
+  openProject(target.slug, { pushHistory: true, direction });
+}
 
-  if (contactTrigger) {
-    contactTrigger.addEventListener('click', () => {
-      showToast('Espacio listo para vincular tu email profesional.');
+projectPrevBtn?.addEventListener('click', () => goToAdjacent(-1));
+projectNextBtn?.addEventListener('click', () => goToAdjacent(1));
+switchPrevCard?.addEventListener('click', () => goToAdjacent(-1));
+switchNextCard?.addEventListener('click', () => goToAdjacent(1));
+
+/* --- Navegación interna por secciones dentro de la capa del proyecto --- */
+const internalSectionIds = ['projOverview', 'projShowcase', 'projSwitcher'];
+
+projectJumpBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const targetId = btn.dataset.projectJump;
+    const sectionEl = targetId ? document.getElementById(targetId) : null;
+    if (!sectionEl || !projectScroller) return;
+
+    const offsetTop = sectionEl.offsetTop - 24;
+    projectScroller.scrollTo({
+      top: Math.max(0, offsetTop),
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
     });
-  }
+    updateProjectInternalNav(targetId);
+  });
+});
 
-  comingLinks.forEach((link) => {
-    link.addEventListener('click', (e) => {
+projectScroller?.addEventListener(
+  'scroll',
+  () => {
+    if (!isProjectOpen) return;
+    const scrollPos = projectScroller.scrollTop + 140;
+    let active = internalSectionIds[0];
+
+    internalSectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= scrollPos) {
+        active = id;
+      }
+    });
+
+    updateProjectInternalNav(active);
+  },
+  { passive: true }
+);
+
+/* --- Copiar enlace directo compartible --- */
+projectCopyLink?.addEventListener('click', async () => {
+  const shareUrl = window.location.href;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(shareUrl);
+    }
+    showToast(`Enlace directo copiado: /work/${currentSlug}`);
+  } catch {
+    showToast(`URL directa: /work/${currentSlug}`);
+  }
+});
+
+/* --- Navegación mediante teclado + Focus Trap dentro de la capa --- */
+function getFocusableInsideStage() {
+  if (!projectWindow) return [];
+  return Array.from(
+    projectWindow.querySelectorAll(
+      'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+    )
+  ).filter((el) => el.offsetParent !== null);
+}
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if (isProjectOpen) {
       e.preventDefault();
-      const network = link.dataset.coming || 'enlace';
-      showToast(`Enlace de ${network} listo para configurar con tu perfil.`);
-    });
-  });
-})();
+      closeProject({ pushHistory: true });
+      return;
+    }
+    if (mobileMenu?.classList.contains('is-open')) {
+      setMobileMenu(false);
+    }
+    return;
+  }
+
+  if (!isProjectOpen) return;
+
+  if (e.key === 'ArrowRight') {
+    e.preventDefault();
+    goToAdjacent(1);
+    return;
+  }
+
+  if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    goToAdjacent(-1);
+    return;
+  }
+
+  if (e.key === 'Tab') {
+    const focusables = getFocusableInsideStage();
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+/* --- Historial del navegador (botón Atrás / Adelante) --- */
+window.addEventListener('popstate', () => {
+  const slugFromUrl = getSlugFromLocation();
+  if (slugFromUrl) {
+    openProject(slugFromUrl, { pushHistory: false, direction: -1 });
+  } else if (isProjectOpen) {
+    closeProject({ pushHistory: false });
+  }
+});
+
+/* --- Arranque por enlace directo compartible (/work/<slug>) --- */
+const initialSlug = getSlugFromLocation();
+if (initialSlug) {
+  openProject(initialSlug, { pushHistory: false, immediate: true });
+}

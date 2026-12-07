@@ -17,7 +17,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="/styles/main.css" />
 </head>
 <body>
   <!-- Textura sutil editorial (grano analógico) -->
@@ -93,6 +93,7 @@
     </div>
   </div>
 
+  <div class="landing-shell" id="landingShell">
   <main id="top">
     <!-- =========================================================
          HERO — Identidad Visual Principal (Composición Asimétrica)
@@ -362,7 +363,8 @@
             class="brand-card brand-card--span-7 reveal"
             role="listitem"
             data-brand="MACABI"
-            data-cursor="EXPLORAR ↗"
+            data-slug="macabi"
+            data-cursor="ABRIR ↗"
           >
             <div class="brand-card__surface">
               <div class="brand-card__logo-wrap">
@@ -386,7 +388,8 @@
             class="brand-card brand-card--span-5 reveal"
             role="listitem"
             data-brand="PLUXI"
-            data-cursor="EXPLORAR ↗"
+            data-slug="pluxi"
+            data-cursor="ABRIR ↗"
           >
             <div class="brand-card__surface">
               <div class="brand-card__logo-wrap">
@@ -410,7 +413,8 @@
             class="brand-card brand-card--span-4 reveal"
             role="listitem"
             data-brand="PUEY"
-            data-cursor="EXPLORAR ↗"
+            data-slug="puey"
+            data-cursor="ABRIR ↗"
           >
             <div class="brand-card__surface">
               <div class="brand-card__logo-wrap">
@@ -433,7 +437,8 @@
             class="brand-card brand-card--span-4 reveal"
             role="listitem"
             data-brand="TECNOLOGÍA M"
-            data-cursor="EXPLORAR ↗"
+            data-slug="tecnologia-m"
+            data-cursor="ABRIR ↗"
           >
             <div class="brand-card__surface">
               <div class="brand-card__logo-wrap">
@@ -456,7 +461,8 @@
             class="brand-card brand-card--span-4 reveal"
             role="listitem"
             data-brand="FAITH STUDIO"
-            data-cursor="EXPLORAR ↗"
+            data-slug="faith-studio"
+            data-cursor="ABRIR ↗"
           >
             <div class="brand-card__surface">
               <div class="brand-card__logo-wrap">
@@ -479,7 +485,8 @@
             class="brand-card brand-card--span-5 reveal"
             role="listitem"
             data-brand="ESCUELA DA VINCI"
-            data-cursor="EXPLORAR ↗"
+            data-slug="escuela-da-vinci"
+            data-cursor="ABRIR ↗"
           >
             <div class="brand-card__surface">
               <div class="brand-card__logo-wrap">
@@ -502,7 +509,8 @@
             class="brand-card brand-card--span-7 reveal"
             role="listitem"
             data-brand="CAPITANO AGENCY"
-            data-cursor="EXPLORAR ↗"
+            data-slug="capitano-agency"
+            data-cursor="ABRIR ↗"
           >
             <div class="brand-card__surface">
               <div class="brand-card__logo-wrap">
@@ -578,39 +586,193 @@
       <a href="#top" class="site-footer__top">VOLVER ARRIBA ↑</a>
     </div>
   </footer>
+  </div><!-- /.landing-shell -->
 
   <!-- =========================================================
-       MODAL DE NAVEGACIÓN INICIAL (FASE 1 -> PRÓXIMAMENTE FASE 2)
+       CAPA INMERSIVA SPA — PROYECTO EN PRIMER PLANO (FASE 2)
   ========================================================== -->
-  <div class="brand-modal" id="brandModal" role="dialog" aria-modal="true" aria-labelledby="modalBrandName" aria-hidden="true">
-    <div class="brand-modal__backdrop" data-close-modal></div>
-    <div class="brand-modal__panel">
-      <div class="brand-modal__top">
-        <span class="brand-modal__badge">SELECTED WORK // FASE 2</span>
-        <button type="button" class="brand-modal__close" data-close-modal aria-label="Cerrar ventana">
-          CERRAR ✕
-        </button>
+  <div
+    class="project-stage"
+    id="projectStage"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="projectTitle"
+    aria-hidden="true"
+  >
+    <div class="project-stage__backdrop" id="projectBackdrop" data-close-project></div>
+
+    <article class="project-window" id="projectWindow">
+      <!-- Header propio del proyecto -->
+      <header class="project-header" id="projectHeader">
+        <div class="project-header__left">
+          <button
+            type="button"
+            class="project-header__brand"
+            data-close-project
+            aria-label="Volver a la portada de RAMIRO SUPPH"
+          >
+            RAMIRO SUPPH<sup>®</sup>
+          </button>
+          <span class="project-header__divider" aria-hidden="true">/</span>
+          <span class="project-header__crumb" id="projectHeaderCrumb">MARCA</span>
+          <span class="project-header__count" id="projectHeaderIndex">01 / 07</span>
+        </div>
+
+        <nav class="project-header__nav" aria-label="Navegación interna del proyecto">
+          <button type="button" class="project-nav-btn is-active" data-project-jump="projOverview">
+            RESUMEN
+          </button>
+          <button type="button" class="project-nav-btn" data-project-jump="projShowcase">
+            ESPACIO VISUAL
+          </button>
+          <button type="button" class="project-nav-btn" data-project-jump="projSwitcher">
+            MARCAS
+          </button>
+        </nav>
+
+        <div class="project-header__controls">
+          <button
+            type="button"
+            class="project-icon-btn"
+            id="projectCopyLink"
+            aria-label="Copiar enlace directo del proyecto"
+            title="Copiar enlace directo"
+          >
+            <span class="project-icon-btn__text">LINK</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+
+          <div class="project-arrows" role="group" aria-label="Cambiar de marca">
+            <button
+              type="button"
+              class="project-arrow-btn"
+              id="projectPrevBtn"
+              aria-label="Marca anterior (Flecha izquierda)"
+              title="Anterior (←)"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              class="project-arrow-btn"
+              id="projectNextBtn"
+              aria-label="Siguiente marca (Flecha derecha)"
+              title="Siguiente (→)"
+            >
+              →
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="project-close-btn"
+            id="projectCloseBtn"
+            data-close-project
+            aria-label="Cerrar proyecto y volver a la portada (Escape)"
+          >
+            <span>CERRAR</span>
+            <span class="project-close-btn__x" aria-hidden="true">✕</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Contenedor scrolleable de la capa del proyecto -->
+      <div class="project-scroller" id="projectScroller" tabindex="-1">
+        <div class="project-content" id="projectContent">
+          <!-- Sección 1: Portada del proyecto -->
+          <section class="proj-hero" id="projOverview">
+            <div class="proj-hero__meta">
+              <span class="proj-badge" id="projectBadge">SELECTED WORK // 01</span>
+              <span class="proj-route" id="projectRoutePath">/work/macabi</span>
+            </div>
+
+            <div class="proj-hero__grid">
+              <div class="proj-hero__identity">
+                <div class="proj-hero__logo" id="projectLogoSlot" aria-hidden="true"></div>
+                <h2 class="proj-hero__title" id="projectTitle">MACABI</h2>
+                <p class="proj-hero__context" id="projectContext">Comunicación Institucional</p>
+              </div>
+
+              <div class="proj-hero__aside">
+                <div class="proj-meta-card">
+                  <span class="proj-meta-card__label">NAVEGACIÓN SPA ACTIVA</span>
+                  <p class="proj-meta-card__desc">
+                    Esta vista opera como una capa inmersiva sobre la portada principal,
+                    con URL directa compartible e historial integrado del navegador.
+                  </p>
+                  <div class="proj-shortcuts" aria-label="Atajos de teclado">
+                    <span><kbd>←</kbd> <kbd>→</kbd> Cambiar marca</span>
+                    <span><kbd>ESC</kbd> Volver a portada</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Sección 2: Lienzo visual modular (preparado para piezas reales) -->
+          <section class="proj-showcase" id="projShowcase" aria-label="Espacio visual del proyecto">
+            <div class="proj-section-label">
+              <span>02 // ARQUITECTURA DE PIEZAS</span>
+              <span>ESPACIO LISTO PARA CONTENIDO OFICIAL</span>
+            </div>
+
+            <div class="proj-canvas-hero">
+              <div class="proj-canvas__corners" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <span class="proj-canvas__tag">FRAME PRINCIPAL // 16:9</span>
+              <p class="proj-canvas__caption" id="projectHeroSlotCaption">
+                Espacio reservado para pieza destacada o reel de MACABI
+              </p>
+            </div>
+
+            <div class="proj-canvas-duo">
+              <div class="proj-canvas-tile proj-canvas-tile--wide">
+                <span class="proj-canvas__tag">MÓDULO 01 // DISEÑO &amp; DIRECCIÓN</span>
+                <p class="proj-canvas__caption">Grilla editorial preparada para piezas gráficas, motion o IA</p>
+              </div>
+              <div class="proj-canvas-tile">
+                <span class="proj-canvas__tag">MÓDULO 02 // DETALLE</span>
+                <p class="proj-canvas__caption">Aplicación visual y sistema</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Sección 3: Navegación entre las 7 marcas sin salir de la capa -->
+          <section class="proj-switcher" id="projSwitcher" aria-label="Navegar a otra marca">
+            <div class="proj-section-label">
+              <span>03 // CONTINUAR EXPLORANDO</span>
+              <span>SELECTED WORKS (07)</span>
+            </div>
+
+            <div class="proj-switcher__grid">
+              <button type="button" class="proj-switch-card" id="switchPrevCard">
+                <span class="proj-switch-card__dir">← ANTERIOR</span>
+                <span class="proj-switch-card__name" id="switchPrevName">CAPITANO AGENCY</span>
+              </button>
+
+              <button type="button" class="proj-switch-card proj-switch-card--next" id="switchNextCard">
+                <span class="proj-switch-card__dir">SIGUIENTE →</span>
+                <span class="proj-switch-card__name" id="switchNextName">PLUXI</span>
+              </button>
+            </div>
+
+            <div class="proj-switcher__return">
+              <button type="button" class="btn-editorial btn-editorial--light" data-close-project>
+                <span>VOLVER A LA PORTADA</span>
+                <span aria-hidden="true">↑</span>
+              </button>
+            </div>
+          </section>
+        </div>
       </div>
-      <div class="brand-modal__body">
-        <div class="brand-modal__logo" id="modalBrandLogo" aria-hidden="true"></div>
-        <h3 class="brand-modal__title" id="modalBrandName">MARCA</h3>
-        <p class="brand-modal__text">
-          La página interna de este proyecto se desarrollará en la próxima fase
-          del portfolio junto con sus piezas, videos y el logo oficial de la marca.
-        </p>
-      </div>
-      <div class="brand-modal__footer">
-        <button type="button" class="btn-editorial btn-editorial--light" data-close-modal>
-          <span>VOLVER A SELECTED WORKS</span>
-          <span aria-hidden="true">←</span>
-        </button>
-      </div>
-    </div>
+    </article>
   </div>
 
-  <!-- Notificación sutil para enlaces aún sin configurar -->
+  <!-- Notificación sutil para enlaces aún sin configurar o enlace copiado -->
   <div class="toast" id="siteToast" role="status" aria-live="polite"></div>
 
-  <script src="scripts/main.js"></script>
+  <script src="/scripts/projects-data.js"></script>
+  <script type="module" src="/scripts/main.js"></script>
 </body>
 </html>
