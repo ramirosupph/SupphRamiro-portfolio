@@ -774,6 +774,23 @@ a {
   border-bottom-color: var(--line-light);
 }
 
+.section-head--compact {
+  padding-bottom: 1.25rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.section-head--compact .section-head__eyebrow {
+  margin-bottom: 0;
+}
+
+.section-tag--heading {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+
 .section-head__eyebrow {
   display: inline-flex;
   align-items: center;
