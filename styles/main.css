@@ -1253,6 +1253,109 @@ a {
   transform: translateY(-2px);
 }
 
+/* Herramientas profesionales por categoría (dentro del bloque A) */
+.tools-section {
+  margin-top: 0.35rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line-light);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.tools-section__eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.tool-group {
+  border: 1px solid var(--line-light);
+  background-color: rgba(244, 242, 236, 0.03);
+  padding: 1.15rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.tool-group:hover {
+  border-color: rgba(244, 242, 236, 0.32);
+  background-color: rgba(244, 242, 236, 0.05);
+}
+
+.tool-group__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(244, 242, 236, 0.1);
+}
+
+.tool-group__idx {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.7rem;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.tool-group__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.84rem;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--ink-light);
+}
+
+.tool-group__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tool-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.36rem 0.68rem;
+  border: 1px solid rgba(244, 242, 236, 0.16);
+  background-color: rgba(12, 12, 12, 0.55);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(244, 242, 236, 0.86);
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.tool-pill:hover {
+  border-color: var(--accent);
+  background-color: rgba(255, 59, 29, 0.14);
+  color: var(--ink-light);
+}
+
+@media (max-width: 1120px) {
+  .tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ==========================================================================
    SELECTED WORKS — Portada con las 7 Marcas (Solo Nombre + Logo)
    ========================================================================== */
