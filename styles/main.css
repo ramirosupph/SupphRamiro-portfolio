@@ -839,7 +839,8 @@ a {
    ABOUT ME — Composición Editorial Asimétrica
    ========================================================================== */
 .about {
-  padding-block: clamp(5rem, 10vw, 8.5rem);
+  padding-top: calc(var(--header-h) + clamp(2.5rem, 5vw, 4rem));
+  padding-bottom: clamp(5rem, 10vw, 8.5rem);
   background-color: var(--bg-paper);
 }
 
