@@ -166,7 +166,7 @@ a {
 }
 
 /* ==========================================================================
-   HEADER — Simple, elegante y dinámico
+   HEADER — Contraste invertido automático respecto al fondo
    ========================================================================== */
 .site-header {
   position: fixed;
@@ -175,28 +175,31 @@ a {
   right: 0;
   z-index: 500;
   height: var(--header-h);
+  background-color: rgba(12, 12, 12, 0.96);
+  color: var(--ink-light);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(244, 242, 236, 0.12);
   transition:
     background-color 0.35s ease,
     border-color 0.35s ease,
     color 0.35s ease,
     transform 0.4s var(--ease-expo),
     backdrop-filter 0.35s ease;
-  border-bottom: 1px solid transparent;
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(244, 242, 236, 0.86);
+  background-color: rgba(12, 12, 12, 0.94);
+  border-bottom-color: rgba(244, 242, 236, 0.14);
+}
+
+/* Sobre la sección oscura (#work): header claro con letras oscuras */
+.site-header.is-dark-zone {
+  background-color: rgba(244, 242, 236, 0.96);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom-color: var(--line-dark);
-}
-
-.site-header.is-dark-zone {
-  background-color: rgba(12, 12, 12, 0.84);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom-color: var(--line-light);
-  color: var(--ink-light);
+  color: var(--ink-dark);
 }
 
 .site-header.is-menu-open {
