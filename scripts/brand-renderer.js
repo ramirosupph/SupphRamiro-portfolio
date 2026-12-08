@@ -757,10 +757,99 @@ function renderAgencyCaseHtml(brand, adjacent) {
   `;
 }
 
+function renderBrandManualHtml(brand, adjacent) {
+  const plates = Array.isArray(brand.plates) ? brand.plates : [];
+
+  const manualBodyHtml = plates.length
+    ? `
+      <div class="manual-grid">
+        ${plates
+          .map((plate, i) => {
+            const isLead = i % 3 === 0;
+            return `
+              <figure class="manual-plate ${isLead ? 'manual-plate--lead' : 'manual-plate--pair'}">
+                <button
+                  type="button"
+                  class="agency-media__trigger"
+                  data-media-preview="image"
+                  data-media-src="${escapeHtml(plate.src)}"
+                  data-media-title="${escapeHtml(plate.alt)}"
+                  data-media-sub="${escapeHtml(brand.name)} · MANUAL DE MARCA"
+                >
+                  <img src="${escapeHtml(plate.src)}" alt="${escapeHtml(plate.alt)}" loading="lazy" decoding="async" />
+                </button>
+              </figure>
+            `;
+          })
+          .join('')}
+      </div>
+    `
+    : `
+      <div class="agency-empty-slot">
+        <p class="agency-empty-slot__title">Manual de marca preparado para incorporar las láminas originales</p>
+        <p class="agency-empty-slot__path">Carpeta asignada: <span>${escapeHtml(brand.carpeta || '/assets/brands/faith-studio/')}</span></p>
+      </div>
+    `;
+
+  return `
+    <div class="brand-experience brand-manual" data-layout="brand-manual">
+      <section class="manual-hero" id="projOverview">
+        <div class="agency-hero__top">
+          <span class="agency-kicker">PROYECTO DESTACADO // ${escapeHtml(brand.index)}</span>
+          <span class="agency-route">/proyectos/${escapeHtml(brand.slug)}</span>
+        </div>
+
+        <div class="manual-hero__body">
+          <p class="manual-hero__subtitle">${escapeHtml(brand.subtitle)}</p>
+          <h2 class="agency-hero__title" id="projectTitle">${escapeHtml(brand.name)}</h2>
+          <p class="manual-hero__intro">${escapeHtml(brand.intro)}</p>
+        </div>
+      </section>
+
+      <section class="manual-showcase" id="projGallery" aria-label="Manual de marca de ${escapeHtml(brand.name)}">
+        <div class="proj-section-label">
+          <span>MANUAL DE MARCA</span>
+          <span>${String(plates.length).padStart(2, '0')} LÁMINAS</span>
+        </div>
+        ${manualBodyHtml}
+      </section>
+
+      <section class="proj-switcher" id="projSwitcher" aria-label="Navegar a otra marca">
+        <div class="proj-section-label">
+          <span>SIGUIENTE MARCA</span>
+          <span>PROYECTOS DESTACADOS (07)</span>
+        </div>
+
+        <div class="proj-switcher__grid">
+          <button type="button" class="proj-switch-card" data-switch-brand="${escapeHtml(adjacent.prev.slug)}" data-switch-dir="-1">
+            <span class="proj-switch-card__dir">← ANTERIOR</span>
+            <span class="proj-switch-card__name">${escapeHtml(adjacent.prev.name)}</span>
+          </button>
+
+          <button type="button" class="proj-switch-card proj-switch-card--next" data-switch-brand="${escapeHtml(adjacent.next.slug)}" data-switch-dir="1">
+            <span class="proj-switch-card__dir">SIGUIENTE →</span>
+            <span class="proj-switch-card__name">${escapeHtml(adjacent.next.name)}</span>
+          </button>
+        </div>
+
+        <div class="proj-switcher__return">
+          <button type="button" class="btn-editorial btn-editorial--light" data-close-project>
+            <span>VOLVER AL PORTAFOLIO</span>
+            <span aria-hidden="true">↑</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
 export function renderBrandPageHtml(rawBrand, adjacent) {
   const brand = resolveBrandWithAutoMedia(rawBrand);
   if (brand.layout === 'agency-case' || brand.layout === 'institution-case') {
     return renderAgencyCaseHtml(brand, adjacent);
+  }
+  if (brand.layout === 'brand-manual') {
+    return renderBrandManualHtml(brand, adjacent);
   }
   const disciplines = getUniqueDisciplines(brand);
   const works = brand.trabajos || [];

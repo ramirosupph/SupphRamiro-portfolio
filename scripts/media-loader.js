@@ -277,10 +277,32 @@ function resolveStandardBrand(brand) {
   };
 }
 
+function resolveBrandManual(brand) {
+  const prefix = `/assets/brands/${brand.slug}/`;
+  const plates = [];
+  getAllBrandFolderKeys(brand.slug).forEach((folderKey) => {
+    getImagesInFolder(folderKey).forEach((src) => {
+      plates.push({
+        src,
+        alt: `${brand.name} — ${formatFileTitle(src)}`,
+      });
+    });
+  });
+
+  return {
+    ...brand,
+    plates,
+    carpeta: brand.carpeta || prefix,
+  };
+}
+
 export function resolveBrandWithAutoMedia(brand) {
   if (!brand) return brand;
   if (brand.layout === 'agency-case' || brand.layout === 'institution-case') {
     return resolveAgencyCaseBrand(brand);
+  }
+  if (brand.layout === 'brand-manual') {
+    return resolveBrandManual(brand);
   }
   return resolveStandardBrand(brand);
 }
