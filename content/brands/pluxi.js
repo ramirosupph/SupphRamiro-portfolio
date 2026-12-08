@@ -47,6 +47,7 @@ export default {
     {
       id: 'pampero',
       nombre: 'PAMPERO CATAMARCA',
+      logo: '/assets/logos/pampero.jpg',
       subtitulo: 'Cliente de Pluxi',
       descripcion:
         'Espacio reservado para presentar la línea visual y los contenidos gráficos desarrollados para Pampero Catamarca.',
@@ -80,6 +81,7 @@ export default {
     {
       id: 'rehau',
       nombre: 'REHAU',
+      logo: '/assets/logos/rehau.jpg',
       subtitulo: 'Cliente de Pluxi — Dos unidades de comunicación',
       descripcion:
         'Desarrollo de piezas gráficas diferenciadas según cada unidad de negocio y línea comunicacional de REHAU.',

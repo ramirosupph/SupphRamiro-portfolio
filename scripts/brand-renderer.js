@@ -709,13 +709,20 @@ function renderAgencyCaseHtml(brand, adjacent) {
           .map(
             (client, idx) => `
             <section class="agency-client" id="client-${escapeHtml(client.id)}" aria-labelledby="clientTitle-${escapeHtml(client.id)}">
-              <header class="agency-client__header">
-                <div class="agency-client__meta">
-                  <span class="agency-client__index">${String(idx + 1).padStart(2, '0')}</span>
-                  <span class="agency-client__sub">${escapeHtml(client.subtitulo || '')}</span>
+              <header class="agency-client__header ${client.logo ? 'agency-client__header--with-logo' : ''}">
+                <div class="agency-client__header-copy">
+                  <div class="agency-client__meta">
+                    <span class="agency-client__index">${String(idx + 1).padStart(2, '0')}</span>
+                    <span class="agency-client__sub">${escapeHtml(client.subtitulo || '')}</span>
+                  </div>
+                  <h3 class="agency-client__title" id="clientTitle-${escapeHtml(client.id)}">${escapeHtml(client.nombre)}</h3>
+                  ${client.descripcion ? `<p class="agency-client__desc">${escapeHtml(client.descripcion)}</p>` : ''}
                 </div>
-                <h3 class="agency-client__title" id="clientTitle-${escapeHtml(client.id)}">${escapeHtml(client.nombre)}</h3>
-                ${client.descripcion ? `<p class="agency-client__desc">${escapeHtml(client.descripcion)}</p>` : ''}
+                ${
+                  client.logo
+                    ? `<div class="agency-client__logo"><img src="${escapeHtml(client.logo)}" alt="Logo ${escapeHtml(client.nombre)}" loading="lazy" decoding="async" /></div>`
+                    : ''
+                }
               </header>
 
               <div class="agency-client__units">
