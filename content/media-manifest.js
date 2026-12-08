@@ -5,6 +5,9 @@
    ========================================================================== */
 
 export const MEDIA_MANIFEST = {
+    "/assets/brands/pluxi/pampero/carruseles/":  [
+                                                     "/assets/brands/pluxi/pampero/carruseles/estilo%20pasa%20por.jpg"
+                                                 ],
     "/assets/brands/pluxi/pampero/historias/":  [
                                                     "/assets/brands/pluxi/pampero/historias/h5%20(1).png",
                                                     "/assets/brands/pluxi/pampero/historias/H5%20FINDE%20LARGO.png",
