@@ -160,7 +160,6 @@ function renderHeroPresentation(brand, disciplines) {
 
   const topMeta = `
     <div class="proj-hero__meta">
-      <span class="proj-badge">PROYECTO DESTACADO // ${escapeHtml(brand.index)}</span>
       <span class="proj-route">/proyectos/${escapeHtml(brand.slug)}</span>
     </div>
   `;
@@ -650,7 +649,6 @@ function renderAgencyCaseHtml(brand, adjacent) {
       <!-- BLOQUE 1 — INTRODUCCIÓN A PLUXI -->
       <section class="agency-hero" id="projOverview">
         <div class="agency-hero__top">
-          <span class="agency-kicker">PROYECTO DESTACADO // ${escapeHtml(brand.index)}</span>
           <span class="agency-route">/proyectos/${escapeHtml(brand.slug)}</span>
         </div>
 
@@ -816,7 +814,6 @@ function renderBrandManualHtml(brand, adjacent) {
     <div class="brand-experience brand-manual" data-layout="brand-manual">
       <section class="manual-hero" id="projOverview">
         <div class="agency-hero__top">
-          <span class="agency-kicker">PROYECTO DESTACADO // ${escapeHtml(brand.index)}</span>
           <span class="agency-route">/proyectos/${escapeHtml(brand.slug)}</span>
         </div>
 
