@@ -1489,8 +1489,90 @@ a {
 
 .tool-row__head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.65rem;
+}
+
+.tool-row__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+  padding-block: 0.2rem;
+  color: var(--ink-light);
+  transition: color 0.25s ease;
+}
+
+.tool-row__toggle:hover .tool-group__title,
+.tool-row.is-open .tool-group__title {
+  color: var(--accent);
+}
+
+.tool-row__plus {
+  position: relative;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.tool-row__plus::before,
+.tool-row__plus::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background-color: var(--accent);
+  transition: transform 0.35s var(--ease-expo), opacity 0.25s ease;
+}
+
+.tool-row__plus::before {
+  width: 12px;
+  height: 1.5px;
+  transform: translate(-50%, -50%);
+}
+
+.tool-row__plus::after {
+  width: 1.5px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+}
+
+.tool-row.is-open .tool-row__plus::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  opacity: 0;
+}
+
+/* Desplegable suave de descripción por categoría */
+.tool-row__drawer {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.42s var(--ease-expo),
+    opacity 0.32s ease;
+}
+
+.tool-row.is-open .tool-row__drawer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.tool-row__drawer-inner {
+  overflow: hidden;
+}
+
+.tool-row__desc {
+  margin: 0.35rem 0 0.25rem;
+  padding: 0.9rem 1.15rem;
+  border-left: 2px solid var(--accent);
+  background-color: rgba(244, 242, 236, 0.04);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink-light-muted);
+  max-width: 78ch;
 }
 
 .tool-group__idx {
@@ -3991,5 +4073,223 @@ a {
   .section-pulse,
   .work-case.is-filter-enter {
     animation: none;
+  }
+}
+
+
+/* ==========================================================================
+   SOBRE MÍ — TRES ISLAS INTERACTIVAS (HABILIDADES, EDUCACIÓN, EXPERIENCIA)
+   ========================================================================== */
+.about-islands {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 1.8vw, 1.5rem);
+  align-items: start;
+}
+
+.island {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  transition:
+    transform 0.35s var(--ease-expo),
+    box-shadow 0.35s var(--ease-expo),
+    border-color 0.3s ease;
+}
+
+.island:not(.is-open):hover {
+  transform: translateY(-4px);
+}
+
+.island.is-open {
+  grid-column: 1 / -1;
+}
+
+/* Tratamiento visual diferenciado 1: HABILIDADES (Carbón) */
+.island--dark {
+  background-color: var(--ink-dark);
+  color: var(--ink-light);
+  border: 1px solid rgba(244, 242, 236, 0.16);
+  border-top: 3px solid var(--accent);
+  box-shadow: 0 10px 28px rgba(17, 17, 17, 0.08);
+}
+
+.island--dark:hover {
+  border-color: rgba(244, 242, 236, 0.32);
+  border-top-color: var(--accent);
+  box-shadow: 0 18px 36px rgba(17, 17, 17, 0.16);
+}
+
+/* Tratamiento visual diferenciado 2: EDUCACIÓN (Piedra cálida) */
+.island--stone {
+  background-color: var(--bg-paper-soft);
+  color: var(--ink-dark);
+  border: 1px solid rgba(17, 17, 17, 0.18);
+  border-top: 3px solid var(--ink-dark);
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.04);
+}
+
+.island--stone:hover {
+  border-color: rgba(17, 17, 17, 0.42);
+  box-shadow: 0 16px 32px rgba(17, 17, 17, 0.09);
+}
+
+/* Tratamiento visual diferenciado 3: EXPERIENCIA (Papel elevado + barra bermellón) */
+.island--paper {
+  background-color: #faf8f4;
+  color: var(--ink-dark);
+  border: 1px solid rgba(17, 17, 17, 0.2);
+  border-left: 4px solid var(--accent);
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.05);
+}
+
+.island--paper:hover {
+  border-color: rgba(17, 17, 17, 0.45);
+  border-left-color: var(--accent);
+  box-shadow: 0 16px 34px rgba(17, 17, 17, 0.1);
+}
+
+/* Botón disparador que cubre toda la tarjeta cerrada */
+.island__trigger {
+  width: 100%;
+  min-height: 92px;
+  padding: clamp(1.35rem, 2.3vw, 1.95rem) clamp(1.35rem, 2.3vw, 2rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.15rem;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  transition: background-color 0.25s ease;
+}
+
+.island__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.12rem, 1.55vw, 1.42rem);
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Indicador chevron animado */
+.island__chevron {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  display: inline-grid;
+  place-items: center;
+  opacity: 0.82;
+  transition:
+    background-color 0.3s var(--ease-expo),
+    border-color 0.3s ease,
+    color 0.3s ease,
+    opacity 0.25s ease,
+    transform 0.35s var(--ease-expo);
+}
+
+.island--dark .island__chevron {
+  border-color: rgba(244, 242, 236, 0.3);
+}
+
+.island--stone .island__chevron,
+.island--paper .island__chevron {
+  border-color: rgba(17, 17, 17, 0.26);
+}
+
+.island__chevron svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.42s var(--ease-expo);
+}
+
+.island__trigger:hover .island__chevron {
+  opacity: 1;
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(2px);
+}
+
+.island.is-open .island__chevron {
+  opacity: 1;
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink-light);
+}
+
+.island.is-open .island__trigger:hover .island__chevron {
+  color: var(--ink-light);
+  transform: translateY(-2px);
+}
+
+.island.is-open .island__chevron svg {
+  transform: rotate(180deg);
+}
+
+/* Panel desplegable fluido (CSS Grid 0fr -> 1fr sin saltos) */
+.island__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.48s var(--ease-expo),
+    opacity 0.36s ease;
+}
+
+.island.is-open .island__panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.island__panel-inner {
+  overflow: hidden;
+}
+
+.island__content {
+  padding: clamp(1.35rem, 2.4vw, 2rem) clamp(1.35rem, 2.3vw, 2rem) clamp(1.75rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--line-dark);
+}
+
+.island--dark .island__content {
+  border-top-color: var(--line-light);
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.island--paper .exp-item:first-child {
+  padding-top: 0.25rem;
+}
+
+/* Responsive Tablet y Mobile */
+@media (max-width: 960px) {
+  .about-islands {
+    grid-template-columns: 1fr;
+    gap: 1.05rem;
+  }
+
+  .island.is-open {
+    grid-column: auto;
+  }
+
+  .island__trigger {
+    min-height: 78px;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .island:not(.is-open):hover {
+    transform: none;
+  }
+
+  .island__trigger:hover .island__chevron {
+    transform: none;
+  }
+
+  .island:active {
+    transform: scale(0.99);
   }
 }

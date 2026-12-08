@@ -328,6 +328,40 @@ if (isFinePointer && !prefersReducedMotion && cursor) {
 }
 
 /* --------------------------------------------------------------------------
+   5.4. Islas interactivas en Sobre mí (HABILIDADES, EDUCACIÓN, EXPERIENCIA)
+--------------------------------------------------------------------------- */
+document.querySelectorAll('.island__trigger').forEach((triggerBtn) => {
+  triggerBtn.addEventListener('click', () => {
+    const island = triggerBtn.closest('.island');
+    const panelId = triggerBtn.getAttribute('aria-controls');
+    const panel = panelId ? document.getElementById(panelId) : null;
+    if (!island) return;
+
+    const willOpen = !island.classList.contains('is-open');
+    island.classList.toggle('is-open', willOpen);
+    triggerBtn.setAttribute('aria-expanded', String(willOpen));
+    panel?.setAttribute('aria-hidden', String(!willOpen));
+  });
+});
+
+/* --------------------------------------------------------------------------
+   5.5. Desplegables interactivos de Herramientas Profesionales
+--------------------------------------------------------------------------- */
+document.querySelectorAll('.tool-row__toggle').forEach((toggleBtn) => {
+  toggleBtn.addEventListener('click', () => {
+    const row = toggleBtn.closest('.tool-row');
+    const drawerId = toggleBtn.getAttribute('aria-controls');
+    const drawer = drawerId ? document.getElementById(drawerId) : null;
+    if (!row) return;
+
+    const willOpen = !row.classList.contains('is-open');
+    row.classList.toggle('is-open', willOpen);
+    toggleBtn.setAttribute('aria-expanded', String(willOpen));
+    drawer?.setAttribute('aria-hidden', String(!willOpen));
+  });
+});
+
+/* --------------------------------------------------------------------------
    6. Notificación sutil (Toast)
 --------------------------------------------------------------------------- */
 const toast = document.getElementById('siteToast');
