@@ -161,7 +161,6 @@
       <div class="container">
         <header class="section-head section-head--compact reveal">
           <div class="section-head__eyebrow">
-            <span class="section-index">01</span>
             <h1 class="section-tag section-tag--heading" id="aboutTitle">SOBRE MÍ</h1>
           </div>
         </header>
@@ -189,406 +188,385 @@
           <!-- Narrativa editorial -->
           <div class="about__narrative">
             <p class="about__statement reveal">
-              Soy diseñador multimedial con más de tres años de experiencia en
-              agencias de publicidad, comunicación comercial e institucional.
+              Soy Diseñador Multimedia con más de tres años de experiencia
+              trabajando en agencias de marketing digital y equipos de
+              comunicación.
             </p>
 
-            <div class="about__copy-columns">
-              <p class="reveal">
-                Realizo trabajos de diseño gráfico, edición de video,
-                implementación de inteligencia artificial y animación gráfica. Me
-                interesa explorar la conexión entre creatividad, comunicación y
-                estrategia comercial, desarrollando soluciones visuales que no
-                solo tengan impacto estético, sino que también respondan a
-                objetivos concretos.
-              </p>
-              <p class="about__copy-island reveal">
-                Mi recorrido académico en Diseño Multimedial y Ciencias de la
-                Comunicación me permitió desarrollar una mirada integral sobre la
-                comunicación, combinando herramientas creativas, recursos
-                tecnológicos y pensamiento estratégico.
-              </p>
-            </div>
+            <!-- Tres islas interactivas independientes: EXPERIENCIA LABORAL, FORMACIÓN, HABILIDADES -->
+            <div class="about-islands" aria-label="Perfil profesional interactivo">
+              <!-- ISLA 1: EXPERIENCIA LABORAL -->
+              <article class="island island--dark reveal" data-island="experiencia">
+                <button
+                  type="button"
+                  class="island__trigger"
+                  aria-expanded="false"
+                  aria-controls="islandPanelExperiencia"
+                >
+                  <span class="island__title">EXPERIENCIA LABORAL</span>
+                  <span class="island__chevron" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </span>
+                </button>
 
-            <blockquote class="about__pullquote reveal">
-              “Me interesa experimentar, aprender y transformar ideas en
-              experiencias visuales y comunicacionales.”
-            </blockquote>
-          </div>
-        </div>
+                <div class="island__panel" id="islandPanelExperiencia" aria-hidden="true">
+                  <div class="island__panel-inner">
+                    <div class="island__content">
+                      <ol class="exp-list">
+                        <!-- 1. Pluxi -->
+                        <li class="exp-item">
+                          <div class="exp-item__meta">
+                            <div class="exp-logo">
+                              <img src="/assets/experience/pluxi.png" alt="Logo Pluxi" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="exp-item__meta-text">
+                              <span class="exp-item__period">Oct. 2026 — Actualidad</span>
+                              <span class="exp-item__company">Pluxi</span>
+                              <span class="exp-item__kind">Agencia de marketing digital</span>
+                              <div class="exp-links" aria-label="Enlaces de Pluxi">
+                                <a href="https://www.instagram.com/pluxi.mkt/" target="_blank" rel="noopener noreferrer" class="exp-link-icon" aria-label="Instagram de Pluxi" title="Instagram">
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                                </a>
+                                <a href="https://pluxi.com.ar/" target="_blank" rel="noopener noreferrer" class="exp-link-icon" aria-label="Sitio web de Pluxi" title="Sitio web">
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14.5 14.5 0 0 1 0 19a14.5 14.5 0 0 1 0-19"/></svg>
+                                </a>
+                                <a href="https://www.linkedin.com/company/pluxi/posts/?feedView=all" target="_blank" rel="noopener noreferrer" class="exp-link-icon" aria-label="LinkedIn de Pluxi" title="LinkedIn">
+                                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A2 2 0 1 0 5.25 7.5A2 2 0 0 0 5.25 3.5ZM20.44 13.02C20.44 9.75 18.69 8.23 16.36 8.23C14.48 8.23 13.64 9.26 13.17 9.99V8.5H9.8C9.84 9.48 9.8 19.5 9.8 19.5H13.17V13.36C13.17 13.03 13.2 12.7 13.3 12.46C13.56 11.8 14.16 11.12 15.17 11.12C16.49 11.12 17.06 12.13 17.06 13.61V19.5H20.44V13.02Z"/></svg>
+                                </a>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="exp-item__body">
+                            <h4 class="exp-item__role">Diseñador Gráfico Freelance</h4>
+                            <p class="exp-item__desc">
+                              Diseño de piezas gráficas para los clientes de Pluxi en diversos formatos
+                              aplicados a plataformas de redes sociales y adaptación de piezas para
+                              clientes internacionales.
+                            </p>
+                            <p class="exp-item__desc">
+                              Generación de imágenes y contenido con inteligencia artificial para la
+                              obtención de mejores resultados. Utilización de Notion y Drive para la
+                              organización del contenido de los clientes y la comunicación interna del equipo.
+                            </p>
+                          </div>
+                        </li>
 
-        <!-- Tres islas interactivas independientes: HABILIDADES, EDUCACIÓN, EXPERIENCIA -->
-        <div class="about-islands" aria-label="Perfil profesional interactivo">
-          <!-- ISLA 1: HABILIDADES -->
-          <article class="island island--dark reveal" data-island="habilidades">
-            <button
-              type="button"
-              class="island__trigger"
-              aria-expanded="false"
-              aria-controls="islandPanelHabilidades"
-            >
-              <span class="island__title">HABILIDADES</span>
-              <span class="island__chevron" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-              </span>
-            </button>
+                        <!-- 2. Macabi Buenos Aires -->
+                        <li class="exp-item">
+                          <div class="exp-item__meta">
+                            <div class="exp-logo">
+                              <img src="/assets/experience/macabi.png" alt="Logo Macabi Buenos Aires" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="exp-item__meta-text">
+                              <span class="exp-item__period">Ene. 2025 — Nov. 2026</span>
+                              <span class="exp-item__company">Macabi Buenos Aires</span>
+                              <span class="exp-item__kind">Institución social, deportiva y cultural</span>
+                              <div class="exp-links" aria-label="Enlaces de Macabi Buenos Aires">
+                                <a href="https://www.instagram.com/macabibsas/" target="_blank" rel="noopener noreferrer" class="exp-link-icon" aria-label="Instagram de Macabi Buenos Aires" title="Instagram">
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                                </a>
+                                <a href="https://macabi.org.ar/" target="_blank" rel="noopener noreferrer" class="exp-link-icon" aria-label="Sitio web de Macabi Buenos Aires" title="Sitio web">
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14.5 14.5 0 0 1 0 19a14.5 14.5 0 0 1 0-19"/></svg>
+                                </a>
+                                <a href="https://www.linkedin.com/company/macabi-buenos-aires/posts/?feedView=all" target="_blank" rel="noopener noreferrer" class="exp-link-icon" aria-label="LinkedIn de Macabi Buenos Aires" title="LinkedIn">
+                                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A2 2 0 1 0 5.25 7.5A2 2 0 0 0 5.25 3.5ZM20.44 13.02C20.44 9.75 18.69 8.23 16.36 8.23C14.48 8.23 13.64 9.26 13.17 9.99V8.5H9.8C9.84 9.48 9.8 19.5 9.8 19.5H13.17V13.36C13.17 13.03 13.2 12.7 13.3 12.46C13.56 11.8 14.16 11.12 15.17 11.12C16.49 11.12 17.06 12.13 17.06 13.61V19.5H20.44V13.02Z"/></svg>
+                                </a>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="exp-item__body">
+                            <h4 class="exp-item__role">Diseñador Multimedia</h4>
+                            <p class="exp-item__desc">
+                              Parte del equipo de comunicación y marketing de la institución cultural,
+                              social y deportiva (+1.000 socios en CABA), planificando y ejecutando su
+                              comunicación visual en redes sociales y espacios físicos.
+                            </p>
+                            <p class="exp-item__desc">
+                              Desarrollo de campañas, publicaciones, carruseles, historias, cartelería y
+                              edición de video para la comunicación institucional y las áreas de Deportes
+                              y Cultura, incorporando herramientas de inteligencia artificial en la
+                              ideación y producción de recursos visuales.
+                            </p>
+                          </div>
+                        </li>
 
-            <div class="island__panel" id="islandPanelHabilidades" aria-hidden="true">
-              <div class="island__panel-inner">
-                <div class="island__content">
-                  <div class="skills-cloud" aria-label="Habilidades y disciplinas">
-                    <span class="skill-chip">DISEÑO GRÁFICO</span>
-                    <span class="skill-chip">DISEÑO MULTIMEDIA</span>
-                    <span class="skill-chip">CREACIÓN DE CONTENIDO CON IA</span>
-                    <span class="skill-chip">PENSAMIENTO ESTRATÉGICO</span>
-                    <span class="skill-chip">EDICIÓN DE VIDEO</span>
+                        <!-- 3. PUEY -->
+                        <li class="exp-item">
+                          <div class="exp-item__meta">
+                            <div class="exp-logo">
+                              <img src="/assets/experience/puey.png" alt="Logo PUEY" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="exp-item__meta-text">
+                              <span class="exp-item__period">Feb. 2023 — Ene. 2025</span>
+                              <span class="exp-item__company">PUEY</span>
+                              <span class="exp-item__kind">Agencia de Publicidad</span>
+                              <div class="exp-links" aria-label="Enlaces de PUEY">
+                                <a href="https://www.instagram.com/pueypublicidad/" target="_blank" rel="noopener noreferrer" class="exp-link-icon" aria-label="Instagram de PUEY" title="Instagram">
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                                </a>
+                                <a href="https://puey.com.ar/" target="_blank" rel="noopener noreferrer" class="exp-link-icon" aria-label="Sitio web de PUEY" title="Sitio web">
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14.5 14.5 0 0 1 0 19a14.5 14.5 0 0 1 0-19"/></svg>
+                                </a>
+                                <a href="https://www.linkedin.com/company/puey/" target="_blank" rel="noopener noreferrer" class="exp-link-icon" aria-label="LinkedIn de PUEY" title="LinkedIn">
+                                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A2 2 0 1 0 5.25 7.5A2 2 0 0 0 5.25 3.5ZM20.44 13.02C20.44 9.75 18.69 8.23 16.36 8.23C14.48 8.23 13.64 9.26 13.17 9.99V8.5H9.8C9.84 9.48 9.8 19.5 9.8 19.5H13.17V13.36C13.17 13.03 13.2 12.7 13.3 12.46C13.56 11.8 14.16 11.12 15.17 11.12C16.49 11.12 17.06 12.13 17.06 13.61V19.5H20.44V13.02Z"/></svg>
+                                </a>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="exp-item__body">
+                            <h4 class="exp-item__role">Diseñador Creativo</h4>
+                            <p class="exp-item__desc">
+                              Desarrollo de contenido gráfico y audiovisual en agencia de publicidad para
+                              múltiples cuentas en simultáneo, trabajando en proyectos para marcas y
+                              organizaciones como Hospital Italiano, Jeep y La Caja Seguros para el
+                              público argentino y latinoamericano.
+                            </p>
+                            <p class="exp-item__desc">
+                              Creación de publicaciones, historias, carruseles, animaciones y videos cortos
+                              adaptados a cada identidad visual, priorizando coherencia estética, claridad
+                              comunicacional y consistencia de marca.
+                            </p>
+                          </div>
+                        </li>
+                      </ol>
+                    </div>
                   </div>
+                </div>
+              </article>
 
-                  <div class="tools-section" aria-label="Herramientas profesionales por categoría">
-                    <span class="tools-section__eyebrow">HERRAMIENTAS PROFESIONALES</span>
-                    <div class="tools-rows">
-                      <div class="tool-row">
-                        <div class="tool-row__head">
-                          <button
-                            type="button"
-                            class="tool-row__toggle"
-                            aria-expanded="false"
-                            aria-controls="toolDescDiseno"
-                          >
-                            <span class="tool-group__title">Diseño Gráfico</span>
-                            <span class="tool-row__chevron" aria-hidden="true">
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="6 9 12 15 18 9" />
-                              </svg>
-                            </span>
-                          </button>
-                        </div>
-                        <div class="tool-row__list">
-                          <span class="tool-pill"><img src="/assets/tools/photoshop.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Photoshop</span></span>
-                          <span class="tool-pill"><img src="/assets/tools/illustrator.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Illustrator</span></span>
-                          <span class="tool-pill"><img src="/assets/tools/canva.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Canva</span></span>
-                        </div>
-                        <div class="tool-row__drawer" id="toolDescDiseno" aria-hidden="true">
-                          <div class="tool-row__drawer-inner">
-                            <p class="tool-row__desc">
-                              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
-                              tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
-                              quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-                              Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                              fugiat nulla pariatur, excepteur sint occaecat cupidatat non proident.
-                            </p>
+              <!-- ISLA 2: FORMACIÓN -->
+              <article class="island island--dark reveal" data-island="educacion">
+                <button
+                  type="button"
+                  class="island__trigger"
+                  aria-expanded="false"
+                  aria-controls="islandPanelEducacion"
+                >
+                  <span class="island__title">FORMACIÓN</span>
+                  <span class="island__chevron" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </span>
+                </button>
+
+                <div class="island__panel" id="islandPanelEducacion" aria-hidden="true">
+                  <div class="island__panel-inner">
+                    <div class="island__content">
+                      <ul class="edu-list">
+                        <li class="edu-list__item">
+                          <div class="edu-logo">
+                            <img src="/assets/education/escuela-da-vinci.png" alt="Logo Escuela Da Vinci" loading="lazy" decoding="async" />
                           </div>
-                        </div>
+                          <div class="edu-list__content">
+                            <span class="edu-list__place">Escuela Da Vinci</span>
+                            <span class="edu-list__detail">Diseño Multimedial — INICIO: Agosto 2023 - Cursada finalizada, Tesis en desarrollo</span>
+                          </div>
+                        </li>
+                        <li class="edu-list__item">
+                          <div class="edu-logo">
+                            <img src="/assets/education/uba.png" alt="Logo Universidad de Buenos Aires (UBA)" loading="lazy" decoding="async" />
+                          </div>
+                          <div class="edu-list__content">
+                            <span class="edu-list__place">UBA</span>
+                            <span class="edu-list__detail">Ciencias de la Comunicación — 60% de la carrera cursada (2020–2023)</span>
+                          </div>
+                        </li>
+                        <li class="edu-list__item">
+                          <div class="edu-logo">
+                            <img src="/assets/education/ort.png" alt="Logo ORT Argentina" loading="lazy" decoding="async" />
+                          </div>
+                          <div class="edu-list__content">
+                            <span class="edu-list__place">ORT</span>
+                            <span class="edu-list__detail">Bachiller en Gestión de las Organizaciones (2015 - 2019)</span>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ISLA 3: HABILIDADES -->
+              <article class="island island--dark reveal" data-island="habilidades">
+                <button
+                  type="button"
+                  class="island__trigger"
+                  aria-expanded="false"
+                  aria-controls="islandPanelHabilidades"
+                >
+                  <span class="island__title">HABILIDADES</span>
+                  <span class="island__chevron" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </span>
+                </button>
+
+                <div class="island__panel" id="islandPanelHabilidades" aria-hidden="true">
+                  <div class="island__panel-inner">
+                    <div class="island__content">
+                      <div class="skills-cloud" aria-label="Habilidades y disciplinas">
+                        <span class="skill-chip">DISEÑO GRÁFICO</span>
+                        <span class="skill-chip">DISEÑO MULTIMEDIA</span>
+                        <span class="skill-chip">CREACIÓN DE CONTENIDO CON IA</span>
+                        <span class="skill-chip">PENSAMIENTO ESTRATÉGICO</span>
+                        <span class="skill-chip">EDICIÓN DE VIDEO</span>
                       </div>
 
-                      <div class="tool-row">
-                        <div class="tool-row__head">
-                          <button
-                            type="button"
-                            class="tool-row__toggle"
-                            aria-expanded="false"
-                            aria-controls="toolDescVideo"
-                          >
-                            <span class="tool-group__title">Edición de Video y Animación Gráfica</span>
-                            <span class="tool-row__chevron" aria-hidden="true">
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="6 9 12 15 18 9" />
-                              </svg>
-                            </span>
-                          </button>
-                        </div>
-                        <div class="tool-row__list">
-                          <span class="tool-pill"><img src="/assets/tools/premiere.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Adobe Premiere Pro</span></span>
-                          <span class="tool-pill"><img src="/assets/tools/aftereffects.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>After Effects</span></span>
-                          <span class="tool-pill"><img src="/assets/tools/capcut.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>CapCut</span></span>
-                        </div>
-                        <div class="tool-row__drawer" id="toolDescVideo" aria-hidden="true">
-                          <div class="tool-row__drawer-inner">
-                            <p class="tool-row__desc">
-                              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure
-                              dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-                              pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui
-                              officia deserunt mollit anim id est laborum, pellentesque habitant morbi
-                              tristique senectus et netus et malesuada fames ac turpis egestas.
-                            </p>
+                      <div class="tools-section" aria-label="Herramientas profesionales por categoría">
+                        <span class="tools-section__eyebrow">HERRAMIENTAS PROFESIONALES</span>
+                        <div class="tools-rows">
+                          <div class="tool-row">
+                            <div class="tool-row__head">
+                              <button
+                                type="button"
+                                class="tool-row__toggle"
+                                aria-expanded="false"
+                                aria-controls="toolDescDiseno"
+                              >
+                                <span class="tool-group__title">Diseño Gráfico</span>
+                                <span class="tool-row__chevron" aria-hidden="true">
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9" />
+                                  </svg>
+                                </span>
+                              </button>
+                            </div>
+                            <div class="tool-row__list">
+                              <span class="tool-pill"><img src="/assets/tools/photoshop.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Photoshop</span></span>
+                              <span class="tool-pill"><img src="/assets/tools/illustrator.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Illustrator</span></span>
+                              <span class="tool-pill"><img src="/assets/tools/canva.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Canva</span></span>
+                            </div>
+                            <div class="tool-row__drawer" id="toolDescDiseno" aria-hidden="true">
+                              <div class="tool-row__drawer-inner">
+                                <p class="tool-row__desc">
+                                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+                                  tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+                                  quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                                  Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+                                  fugiat nulla pariatur, excepteur sint occaecat cupidatat non proident.
+                                </p>
+                              </div>
+                            </div>
                           </div>
-                        </div>
-                      </div>
 
-                      <div class="tool-row">
-                        <div class="tool-row__head">
-                          <button
-                            type="button"
-                            class="tool-row__toggle"
-                            aria-expanded="false"
-                            aria-controls="toolDescIA"
-                          >
-                            <span class="tool-group__title">Inteligencia Artificial</span>
-                            <span class="tool-row__chevron" aria-hidden="true">
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="6 9 12 15 18 9" />
-                              </svg>
-                            </span>
-                          </button>
-                        </div>
-                        <div class="tool-row__list">
-                          <span class="tool-pill"><img src="/assets/tools/chatgpt.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>ChatGPT</span></span>
-                          <span class="tool-pill"><img src="/assets/tools/claude.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Claude</span></span>
-                          <span class="tool-pill"><img src="/assets/tools/gemini.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Gemini</span></span>
-                          <span class="tool-pill"><img src="/assets/tools/antigravity.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Antigravity</span></span>
-                          <span class="tool-pill"><img src="/assets/tools/higgsfield.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Higgsfield</span></span>
-                          <span class="tool-pill"><img src="/assets/tools/midjourney.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Midjourney</span></span>
-                        </div>
-                        <div class="tool-row__drawer" id="toolDescIA" aria-hidden="true">
-                          <div class="tool-row__drawer-inner">
-                            <p class="tool-row__desc">
-                              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur pretium
-                              tincidunt lacus, nulla gravida orci a odio. Nullam varius, turpis et commodo
-                              pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.
-                              Integer in mauris eu nibh euismod gravida, duis ac tellus et risus vulputate.
-                            </p>
+                          <div class="tool-row">
+                            <div class="tool-row__head">
+                              <button
+                                type="button"
+                                class="tool-row__toggle"
+                                aria-expanded="false"
+                                aria-controls="toolDescVideo"
+                              >
+                                <span class="tool-group__title">Edición de Video y Animación Gráfica</span>
+                                <span class="tool-row__chevron" aria-hidden="true">
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9" />
+                                  </svg>
+                                </span>
+                              </button>
+                            </div>
+                            <div class="tool-row__list">
+                              <span class="tool-pill"><img src="/assets/tools/premiere.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Adobe Premiere Pro</span></span>
+                              <span class="tool-pill"><img src="/assets/tools/aftereffects.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>After Effects</span></span>
+                              <span class="tool-pill"><img src="/assets/tools/capcut.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>CapCut</span></span>
+                            </div>
+                            <div class="tool-row__drawer" id="toolDescVideo" aria-hidden="true">
+                              <div class="tool-row__drawer-inner">
+                                <p class="tool-row__desc">
+                                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure
+                                  dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+                                  pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui
+                                  officia deserunt mollit anim id est laborum, pellentesque habitant morbi
+                                  tristique senectus et netus et malesuada fames ac turpis egestas.
+                                </p>
+                              </div>
+                            </div>
                           </div>
-                        </div>
-                      </div>
 
-                      <div class="tool-row">
-                        <div class="tool-row__head">
-                          <button
-                            type="button"
-                            class="tool-row__toggle"
-                            aria-expanded="false"
-                            aria-controls="toolDescMarketing"
-                          >
-                            <span class="tool-group__title">Marketing y Procesos</span>
-                            <span class="tool-row__chevron" aria-hidden="true">
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="6 9 12 15 18 9" />
-                              </svg>
-                            </span>
-                          </button>
-                        </div>
-                        <div class="tool-row__list">
-                          <span class="tool-pill"><img src="/assets/tools/trello.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Trello</span></span>
-                          <span class="tool-pill"><img src="/assets/tools/asana.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Asana</span></span>
-                          <span class="tool-pill"><img src="/assets/tools/clickup.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>ClickUp</span></span>
-                          <span class="tool-pill"><img src="/assets/tools/notion.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Notion</span></span>
-                          <span class="tool-pill"><img src="/assets/tools/googlesheets.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Google Sheets</span></span>
-                          <span class="tool-pill"><img src="/assets/tools/vercel.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Vercel</span></span>
-                          <span class="tool-pill"><img src="/assets/tools/github.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>GitHub</span></span>
-                        </div>
-                        <div class="tool-row__drawer" id="toolDescMarketing" aria-hidden="true">
-                          <div class="tool-row__drawer-inner">
-                            <p class="tool-row__desc">
-                              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer in mauris
-                              eu nibh euismod gravida. Duis ac tellus et risus vulputate vehicula. Donec
-                              lobortis risus a elit, et malesuada fames ac turpis egestas. Vestibulum
-                              tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante.
-                            </p>
+                          <div class="tool-row">
+                            <div class="tool-row__head">
+                              <button
+                                type="button"
+                                class="tool-row__toggle"
+                                aria-expanded="false"
+                                aria-controls="toolDescIA"
+                              >
+                                <span class="tool-group__title">Inteligencia Artificial</span>
+                                <span class="tool-row__chevron" aria-hidden="true">
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9" />
+                                  </svg>
+                                </span>
+                              </button>
+                            </div>
+                            <div class="tool-row__list">
+                              <span class="tool-pill"><img src="/assets/tools/chatgpt.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>ChatGPT</span></span>
+                              <span class="tool-pill"><img src="/assets/tools/claude.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Claude</span></span>
+                              <span class="tool-pill"><img src="/assets/tools/gemini.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Gemini</span></span>
+                              <span class="tool-pill"><img src="/assets/tools/antigravity.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Antigravity</span></span>
+                              <span class="tool-pill"><img src="/assets/tools/higgsfield.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Higgsfield</span></span>
+                              <span class="tool-pill"><img src="/assets/tools/midjourney.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Midjourney</span></span>
+                            </div>
+                            <div class="tool-row__drawer" id="toolDescIA" aria-hidden="true">
+                              <div class="tool-row__drawer-inner">
+                                <p class="tool-row__desc">
+                                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur pretium
+                                  tincidunt lacus, nulla gravida orci a odio. Nullam varius, turpis et commodo
+                                  pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.
+                                  Integer in mauris eu nibh euismod gravida, duis ac tellus et risus vulputate.
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="tool-row">
+                            <div class="tool-row__head">
+                              <button
+                                type="button"
+                                class="tool-row__toggle"
+                                aria-expanded="false"
+                                aria-controls="toolDescMarketing"
+                              >
+                                <span class="tool-group__title">Marketing y Procesos</span>
+                                <span class="tool-row__chevron" aria-hidden="true">
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9" />
+                                  </svg>
+                                </span>
+                              </button>
+                            </div>
+                            <div class="tool-row__list">
+                              <span class="tool-pill"><img src="/assets/tools/trello.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Trello</span></span>
+                              <span class="tool-pill"><img src="/assets/tools/asana.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Asana</span></span>
+                              <span class="tool-pill"><img src="/assets/tools/clickup.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>ClickUp</span></span>
+                              <span class="tool-pill"><img src="/assets/tools/notion.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Notion</span></span>
+                              <span class="tool-pill"><img src="/assets/tools/googlesheets.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Google Sheets</span></span>
+                              <span class="tool-pill"><img src="/assets/tools/vercel.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>Vercel</span></span>
+                              <span class="tool-pill"><img src="/assets/tools/github.svg" alt="" class="tool-pill__icon" aria-hidden="true" /><span>GitHub</span></span>
+                            </div>
+                            <div class="tool-row__drawer" id="toolDescMarketing" aria-hidden="true">
+                              <div class="tool-row__drawer-inner">
+                                <p class="tool-row__desc">
+                                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer in mauris
+                                  eu nibh euismod gravida. Duis ac tellus et risus vulputate vehicula. Donec
+                                  lobortis risus a elit, et malesuada fames ac turpis egestas. Vestibulum
+                                  tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante.
+                                </p>
+                              </div>
+                            </div>
                           </div>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              </article>
             </div>
-          </article>
-
-          <!-- ISLA 2: EDUCACIÓN -->
-          <article class="island island--stone reveal" data-island="educacion">
-            <button
-              type="button"
-              class="island__trigger"
-              aria-expanded="false"
-              aria-controls="islandPanelEducacion"
-            >
-              <span class="island__title">EDUCACIÓN</span>
-              <span class="island__chevron" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-              </span>
-            </button>
-
-            <div class="island__panel" id="islandPanelEducacion" aria-hidden="true">
-              <div class="island__panel-inner">
-                <div class="island__content">
-                  <ul class="edu-list">
-                    <li class="edu-list__item">
-                      <div class="edu-logo">
-                        <img src="/assets/education/escuela-da-vinci.png" alt="Logo Escuela Da Vinci" loading="lazy" decoding="async" />
-                      </div>
-                      <div class="edu-list__content">
-                        <span class="edu-list__place">Escuela Da Vinci</span>
-                        <span class="edu-list__detail">Diseño Multimedial — INICIO: Agosto 2023 - Cursada finalizada, Tesis en desarrollo</span>
-                      </div>
-                    </li>
-                    <li class="edu-list__item">
-                      <div class="edu-logo">
-                        <img src="/assets/education/uba.png" alt="Logo Universidad de Buenos Aires (UBA)" loading="lazy" decoding="async" />
-                      </div>
-                      <div class="edu-list__content">
-                        <span class="edu-list__place">UBA</span>
-                        <span class="edu-list__detail">Ciencias de la Comunicación — 60% de la carrera cursada (2020–2023)</span>
-                      </div>
-                    </li>
-                    <li class="edu-list__item">
-                      <div class="edu-logo">
-                        <img src="/assets/education/ort.png" alt="Logo ORT Argentina" loading="lazy" decoding="async" />
-                      </div>
-                      <div class="edu-list__content">
-                        <span class="edu-list__place">ORT</span>
-                        <span class="edu-list__detail">Bachiller en Gestión de las Organizaciones (2015 - 2019)</span>
-                      </div>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- ISLA 3: EXPERIENCIA -->
-          <article class="island island--paper reveal" data-island="experiencia">
-            <button
-              type="button"
-              class="island__trigger"
-              aria-expanded="false"
-              aria-controls="islandPanelExperiencia"
-            >
-              <span class="island__title">EXPERIENCIA</span>
-              <span class="island__chevron" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-              </span>
-            </button>
-
-            <div class="island__panel" id="islandPanelExperiencia" aria-hidden="true">
-              <div class="island__panel-inner">
-                <div class="island__content">
-                  <ol class="exp-list">
-                    <!-- 1. Pluxi -->
-                    <li class="exp-item">
-                      <div class="exp-item__meta">
-                        <div class="exp-logo">
-                          <img src="/assets/experience/pluxi.png" alt="Logo Pluxi" loading="lazy" decoding="async" />
-                        </div>
-                        <div class="exp-item__meta-text">
-                          <span class="exp-item__period">Oct. 2026 — Actualidad</span>
-                          <span class="exp-item__company">Pluxi</span>
-                          <span class="exp-item__kind">Agencia de marketing digital</span>
-                          <div class="exp-links" aria-label="Enlaces de Pluxi">
-                            <a href="https://www.instagram.com/pluxi.mkt/" target="_blank" rel="noopener noreferrer" class="exp-link-icon" aria-label="Instagram de Pluxi" title="Instagram">
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-                            </a>
-                            <a href="https://pluxi.com.ar/" target="_blank" rel="noopener noreferrer" class="exp-link-icon" aria-label="Sitio web de Pluxi" title="Sitio web">
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14.5 14.5 0 0 1 0 19a14.5 14.5 0 0 1 0-19"/></svg>
-                            </a>
-                            <a href="https://www.linkedin.com/company/pluxi/posts/?feedView=all" target="_blank" rel="noopener noreferrer" class="exp-link-icon" aria-label="LinkedIn de Pluxi" title="LinkedIn">
-                              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A2 2 0 1 0 5.25 7.5A2 2 0 0 0 5.25 3.5ZM20.44 13.02C20.44 9.75 18.69 8.23 16.36 8.23C14.48 8.23 13.64 9.26 13.17 9.99V8.5H9.8C9.84 9.48 9.8 19.5 9.8 19.5H13.17V13.36C13.17 13.03 13.2 12.7 13.3 12.46C13.56 11.8 14.16 11.12 15.17 11.12C16.49 11.12 17.06 12.13 17.06 13.61V19.5H20.44V13.02Z"/></svg>
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="exp-item__body">
-                        <h4 class="exp-item__role">Diseñador Gráfico Freelance</h4>
-                        <p class="exp-item__desc">
-                          Diseño de piezas gráficas para los clientes de Pluxi en diversos formatos
-                          aplicados a plataformas de redes sociales y adaptación de piezas para
-                          clientes internacionales.
-                        </p>
-                        <p class="exp-item__desc">
-                          Generación de imágenes y contenido con inteligencia artificial para la
-                          obtención de mejores resultados. Utilización de Notion y Drive para la
-                          organización del contenido de los clientes y la comunicación interna del equipo.
-                        </p>
-                      </div>
-                    </li>
-
-                    <!-- 2. Macabi Buenos Aires -->
-                    <li class="exp-item">
-                      <div class="exp-item__meta">
-                        <div class="exp-logo">
-                          <img src="/assets/experience/macabi.png" alt="Logo Macabi Buenos Aires" loading="lazy" decoding="async" />
-                        </div>
-                        <div class="exp-item__meta-text">
-                          <span class="exp-item__period">Ene. 2025 — Nov. 2026</span>
-                          <span class="exp-item__company">Macabi Buenos Aires</span>
-                          <span class="exp-item__kind">Institución social, deportiva y cultural</span>
-                          <div class="exp-links" aria-label="Enlaces de Macabi Buenos Aires">
-                            <a href="https://www.instagram.com/macabibsas/" target="_blank" rel="noopener noreferrer" class="exp-link-icon" aria-label="Instagram de Macabi Buenos Aires" title="Instagram">
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-                            </a>
-                            <a href="https://macabi.org.ar/" target="_blank" rel="noopener noreferrer" class="exp-link-icon" aria-label="Sitio web de Macabi Buenos Aires" title="Sitio web">
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14.5 14.5 0 0 1 0 19a14.5 14.5 0 0 1 0-19"/></svg>
-                            </a>
-                            <a href="https://www.linkedin.com/company/macabi-buenos-aires/posts/?feedView=all" target="_blank" rel="noopener noreferrer" class="exp-link-icon" aria-label="LinkedIn de Macabi Buenos Aires" title="LinkedIn">
-                              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A2 2 0 1 0 5.25 7.5A2 2 0 0 0 5.25 3.5ZM20.44 13.02C20.44 9.75 18.69 8.23 16.36 8.23C14.48 8.23 13.64 9.26 13.17 9.99V8.5H9.8C9.84 9.48 9.8 19.5 9.8 19.5H13.17V13.36C13.17 13.03 13.2 12.7 13.3 12.46C13.56 11.8 14.16 11.12 15.17 11.12C16.49 11.12 17.06 12.13 17.06 13.61V19.5H20.44V13.02Z"/></svg>
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="exp-item__body">
-                        <h4 class="exp-item__role">Diseñador Multimedia</h4>
-                        <p class="exp-item__desc">
-                          Parte del equipo de comunicación y marketing de la institución cultural,
-                          social y deportiva (+1.000 socios en CABA), planificando y ejecutando su
-                          comunicación visual en redes sociales y espacios físicos.
-                        </p>
-                        <p class="exp-item__desc">
-                          Desarrollo de campañas, publicaciones, carruseles, historias, cartelería y
-                          edición de video para la comunicación institucional y las áreas de Deportes
-                          y Cultura, incorporando herramientas de inteligencia artificial en la
-                          ideación y producción de recursos visuales.
-                        </p>
-                      </div>
-                    </li>
-
-                    <!-- 3. PUEY -->
-                    <li class="exp-item">
-                      <div class="exp-item__meta">
-                        <div class="exp-logo">
-                          <img src="/assets/experience/puey.png" alt="Logo PUEY" loading="lazy" decoding="async" />
-                        </div>
-                        <div class="exp-item__meta-text">
-                          <span class="exp-item__period">Feb. 2023 — Ene. 2025</span>
-                          <span class="exp-item__company">PUEY</span>
-                          <span class="exp-item__kind">Agencia de Publicidad</span>
-                          <div class="exp-links" aria-label="Enlaces de PUEY">
-                            <a href="https://www.instagram.com/pueypublicidad/" target="_blank" rel="noopener noreferrer" class="exp-link-icon" aria-label="Instagram de PUEY" title="Instagram">
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-                            </a>
-                            <a href="https://puey.com.ar/" target="_blank" rel="noopener noreferrer" class="exp-link-icon" aria-label="Sitio web de PUEY" title="Sitio web">
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14.5 14.5 0 0 1 0 19a14.5 14.5 0 0 1 0-19"/></svg>
-                            </a>
-                            <a href="https://www.linkedin.com/company/puey/" target="_blank" rel="noopener noreferrer" class="exp-link-icon" aria-label="LinkedIn de PUEY" title="LinkedIn">
-                              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A2 2 0 1 0 5.25 7.5A2 2 0 0 0 5.25 3.5ZM20.44 13.02C20.44 9.75 18.69 8.23 16.36 8.23C14.48 8.23 13.64 9.26 13.17 9.99V8.5H9.8C9.84 9.48 9.8 19.5 9.8 19.5H13.17V13.36C13.17 13.03 13.2 12.7 13.3 12.46C13.56 11.8 14.16 11.12 15.17 11.12C16.49 11.12 17.06 12.13 17.06 13.61V19.5H20.44V13.02Z"/></svg>
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="exp-item__body">
-                        <h4 class="exp-item__role">Diseñador Creativo</h4>
-                        <p class="exp-item__desc">
-                          Desarrollo de contenido gráfico y audiovisual en agencia de publicidad para
-                          múltiples cuentas en simultáneo, trabajando en proyectos para marcas y
-                          organizaciones como Hospital Italiano, Jeep y La Caja Seguros para el
-                          público argentino y latinoamericano.
-                        </p>
-                        <p class="exp-item__desc">
-                          Creación de publicaciones, historias, carruseles, animaciones y videos cortos
-                          adaptados a cada identidad visual, priorizando coherencia estética, claridad
-                          comunicacional y consistencia de marca.
-                        </p>
-                      </div>
-                    </li>
-                  </ol>
-                </div>
-              </div>
-            </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
@@ -600,14 +578,12 @@
       <div class="container">
         <header class="section-head section-head--dark reveal">
           <div class="section-head__eyebrow">
-            <span class="section-index">02</span>
             <span class="section-tag">PROYECTOS DESTACADOS</span>
           </div>
           <div class="works__head-row">
             <h2 class="section-head__title" id="worksTitle">
               PROYECTOS<br />DESTACADOS<span class="accent-dot">.</span>
             </h2>
-            <p class="works__count" aria-label="Siete marcas destacadas">(07)</p>
           </div>
         </header>
 
@@ -799,7 +775,6 @@
       <div class="container">
         <div class="contact__top reveal">
           <div class="section-head__eyebrow">
-            <span class="section-index">03</span>
             <span class="section-tag">CONTACTO</span>
           </div>
           <p class="contact__location">BUENOS AIRES, ARGENTINA</p>

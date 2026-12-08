@@ -896,7 +896,7 @@ main#top {
   grid-template-columns: repeat(12, 1fr);
   gap: clamp(2rem, 4vw, 4rem);
   align-items: start;
-  margin-bottom: clamp(4rem, 7vw, 6.5rem);
+  margin-bottom: 0;
 }
 
 /* Columna izquierda: Retrato reservado */
@@ -4145,19 +4145,21 @@ main#top {
 
 
 /* ==========================================================================
-   SOBRE MÍ — TRES ISLAS INTERACTIVAS (HABILIDADES, EDUCACIÓN, EXPERIENCIA)
+   SOBRE MÍ — TRES ISLAS INTERACTIVAS (EXPERIENCIA LABORAL, FORMACIÓN, HABILIDADES)
    ========================================================================== */
 .about-islands {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 1.8vw, 1.5rem);
-  align-items: start;
+  gap: clamp(0.85rem, 1.35vw, 1.15rem);
+  align-items: stretch;
 }
 
 .island {
   position: relative;
   border-radius: 4px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
   transition:
     transform 0.35s var(--ease-expo),
     box-shadow 0.35s var(--ease-expo),
@@ -4172,84 +4174,58 @@ main#top {
   grid-column: 1 / -1;
 }
 
-/* Tratamiento visual diferenciado 1: HABILIDADES (Carbón) */
+/* Las tres islas comparten fondo negro (#111111) y texto blanco (#F4F2EC) */
 .island--dark {
   background-color: var(--ink-dark);
   color: var(--ink-light);
   border: 1px solid rgba(244, 242, 236, 0.16);
   border-top: 3px solid var(--accent);
-  box-shadow: 0 10px 28px rgba(17, 17, 17, 0.08);
+  box-shadow: 0 10px 28px rgba(17, 17, 17, 0.1);
 }
 
 .island--dark:hover {
-  border-color: rgba(244, 242, 236, 0.32);
+  border-color: rgba(244, 242, 236, 0.34);
   border-top-color: var(--accent);
-  box-shadow: 0 18px 36px rgba(17, 17, 17, 0.16);
-}
-
-/* Tratamiento visual diferenciado 2: EDUCACIÓN (Piedra cálida) */
-.island--stone {
-  background-color: var(--bg-paper-soft);
-  color: var(--ink-dark);
-  border: 1px solid rgba(17, 17, 17, 0.18);
-  border-top: 3px solid var(--ink-dark);
-  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.04);
-}
-
-.island--stone:hover {
-  border-color: rgba(17, 17, 17, 0.42);
-  box-shadow: 0 16px 32px rgba(17, 17, 17, 0.09);
-}
-
-/* Tratamiento visual diferenciado 3: EXPERIENCIA (Papel elevado + barra bermellón) */
-.island--paper {
-  background-color: #faf8f4;
-  color: var(--ink-dark);
-  border: 1px solid rgba(17, 17, 17, 0.2);
-  border-left: 4px solid var(--accent);
-  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.05);
-}
-
-.island--paper:hover {
-  border-color: rgba(17, 17, 17, 0.45);
-  border-left-color: var(--accent);
-  box-shadow: 0 16px 34px rgba(17, 17, 17, 0.1);
+  box-shadow: 0 18px 36px rgba(17, 17, 17, 0.18);
 }
 
 /* Botón disparador que cubre toda la tarjeta cerrada */
 .island__trigger {
   width: 100%;
-  min-height: 92px;
-  padding: clamp(1.35rem, 2.3vw, 1.95rem) clamp(1.35rem, 2.3vw, 2rem);
+  flex: 1;
+  min-height: 82px;
+  padding: 1.15rem 1.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.15rem;
+  gap: 0.75rem;
   text-align: left;
   cursor: pointer;
-  color: inherit;
+  color: #ffffff;
   transition: background-color 0.25s ease;
 }
 
 .island__title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.12rem, 1.55vw, 1.42rem);
-  line-height: 1.08;
-  letter-spacing: 0.04em;
+  font-size: clamp(0.88rem, 1.05vw, 1.06rem);
+  line-height: 1.15;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
+  color: #ffffff;
 }
 
 /* Indicador chevron animado */
 .island__chevron {
   flex-shrink: 0;
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border-radius: 999px;
-  border: 1px solid currentColor;
+  border: 1px solid rgba(244, 242, 236, 0.32);
+  color: #ffffff;
   display: inline-grid;
   place-items: center;
-  opacity: 0.82;
+  opacity: 0.88;
   transition:
     background-color 0.3s var(--ease-expo),
     border-color 0.3s ease,
@@ -4258,18 +4234,9 @@ main#top {
     transform 0.35s var(--ease-expo);
 }
 
-.island--dark .island__chevron {
-  border-color: rgba(244, 242, 236, 0.3);
-}
-
-.island--stone .island__chevron,
-.island--paper .island__chevron {
-  border-color: rgba(17, 17, 17, 0.26);
-}
-
 .island__chevron svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   transition: transform 0.42s var(--ease-expo);
 }
 
@@ -4284,11 +4251,11 @@ main#top {
   opacity: 1;
   background-color: var(--accent);
   border-color: var(--accent);
-  color: var(--ink-light);
+  color: #ffffff;
 }
 
 .island.is-open .island__trigger:hover .island__chevron {
-  color: var(--ink-light);
+  color: #ffffff;
   transform: translateY(-2px);
 }
 
@@ -4316,26 +4283,70 @@ main#top {
 }
 
 .island__content {
-  padding: clamp(1.35rem, 2.4vw, 2rem) clamp(1.35rem, 2.3vw, 2rem) clamp(1.75rem, 3vw, 2.5rem);
-  border-top: 1px solid var(--line-dark);
-}
-
-.island--dark .island__content {
-  border-top-color: var(--line-light);
+  padding: clamp(1.25rem, 2.2vw, 1.85rem);
+  border-top: 1px solid var(--line-light);
   display: flex;
   flex-direction: column;
   gap: 1.35rem;
 }
 
-.island--paper .exp-item:first-child {
+/* Contraste adaptado para Formación y Experiencia dentro de isla negra */
+.island--dark .edu-list__item {
+  border-bottom-color: var(--line-light);
+}
+
+.island--dark .edu-logo img,
+.island--dark .exp-logo img {
+  filter: brightness(0) invert(1);
+}
+
+.island--dark .edu-list__place,
+.island--dark .exp-item__company,
+.island--dark .exp-item__kind,
+.island--dark .exp-item__role {
+  color: #ffffff;
+}
+
+.island--dark .edu-list__detail,
+.island--dark .exp-item__desc {
+  color: var(--ink-light-muted);
+}
+
+.island--dark .exp-item {
+  grid-template-columns: minmax(210px, 245px) 1fr;
+  gap: 1.25rem 1.75rem;
+  padding-block: 1.35rem;
+  border-bottom-color: var(--line-light);
+}
+
+.island--dark .exp-item:first-child {
   padding-top: 0.25rem;
 }
 
+.island--dark .exp-item__meta,
+.island--dark .exp-item__body {
+  grid-column: auto;
+}
+
+.island--dark .exp-link-icon {
+  border-color: rgba(244, 242, 236, 0.24);
+  color: #ffffff;
+}
+
+.island--dark .exp-link-icon:hover {
+  border-color: var(--accent);
+}
+
+.island--dark .tool-row {
+  grid-template-columns: minmax(190px, 235px) 1fr;
+  gap: 1rem 1.5rem;
+}
+
 /* Responsive Tablet y Mobile */
-@media (max-width: 960px) {
+@media (max-width: 1180px) {
   .about-islands {
     grid-template-columns: 1fr;
-    gap: 1.05rem;
+    gap: 0.9rem;
   }
 
   .island.is-open {
@@ -4343,7 +4354,15 @@ main#top {
   }
 
   .island__trigger {
-    min-height: 78px;
+    min-height: 72px;
+  }
+}
+
+@media (max-width: 780px) {
+  .island--dark .exp-item,
+  .island--dark .tool-row {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
   }
 }
 
