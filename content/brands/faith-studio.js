@@ -18,6 +18,11 @@ export default {
       url: 'https://www.instagram.com/p/DbeLl3Cgc3M/',
       kind: 'instagram',
     },
+    {
+      label: 'Sitio web',
+      url: 'https://faithstudiodesign.com/',
+      kind: 'web',
+    },
   ],
   logo: null,
   logoSvg: `
