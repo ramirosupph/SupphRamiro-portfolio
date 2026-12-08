@@ -5030,6 +5030,14 @@ main#top {
   display: none;
 }
 
+.agency-panel__desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--pw-muted);
+  max-width: 60ch;
+}
+
 .agency-panel.is-active {
   display: block;
   animation: agencyFadeIn 0.42s var(--ease-expo);

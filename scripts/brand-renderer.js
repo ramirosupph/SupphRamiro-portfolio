@@ -608,6 +608,7 @@ function renderAgencyUnit(unit, clientName) {
             aria-hidden="${i === 0 ? 'false' : 'true'}"
             data-agency-panel="${escapeHtml(unit.id)}:${escapeHtml(cat.id)}"
           >
+            ${cat.descripcion ? `<p class="agency-panel__desc">${escapeHtml(cat.descripcion)}</p>` : ''}
             ${renderAgencyCategoryMedia(cat, clientName, unit.titulo)}
           </div>
         `
