@@ -4811,11 +4811,11 @@ main#top {
 }
 
 .agency-client__logo img {
-  height: clamp(92px, 10.5vw, 136px);
+  height: clamp(108px, 12vw, 156px);
   width: auto;
-  max-width: 260px;
+  max-width: 300px;
   object-fit: contain;
-  border-radius: 4px;
+  display: block;
 }
 
 @media (max-width: 640px) {
