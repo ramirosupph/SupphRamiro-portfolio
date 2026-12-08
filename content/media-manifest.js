@@ -4,6 +4,10 @@
    Imágenes: .jpg, .jpeg, .png, .webp | Videos: .mp4, .webm, .mov
    ========================================================================== */
 
-export const MEDIA_MANIFEST = {};
+export const MEDIA_MANIFEST = {
+    "/assets/brands/pluxi/pampero/historias/":  [
+                                                    "/assets/brands/pluxi/pampero/historias/H5%20FINDE%20LARGO.png"
+                                                ]
+};
 
 export const VIDEO_MANIFEST = {};

@@ -11,6 +11,17 @@ const VIDEO_EXTS = new Set(['.mp4', '.webm', '.mov']);
 
 const collator = new Intl.Collator('es', { numeric: true, sensitivity: 'base' });
 
+function encodeUrlPath(relPosix) {
+  return (
+    '/' +
+    relPosix
+      .split('/')
+      .filter(Boolean)
+      .map((seg) => encodeURIComponent(seg))
+      .join('/')
+  );
+}
+
 function scanDir(dir, imageManifest, videoManifest) {
   const entries = readdirSync(dir, { withFileTypes: true }).sort((a, b) =>
     collator.compare(a.name, b.name)
@@ -27,9 +38,9 @@ function scanDir(dir, imageManifest, videoManifest) {
       const ext = extname(entry.name).toLowerCase();
       const relPosix = relative(ROOT_DIR, fullPath).split('\\').join('/');
       if (IMAGE_EXTS.has(ext)) {
-        imagesInFolder.push(`/${relPosix}`);
+        imagesInFolder.push(encodeUrlPath(relPosix));
       } else if (VIDEO_EXTS.has(ext)) {
-        videosInFolder.push(`/${relPosix}`);
+        videosInFolder.push(encodeUrlPath(relPosix));
       }
     }
   }

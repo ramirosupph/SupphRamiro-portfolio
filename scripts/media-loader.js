@@ -56,7 +56,13 @@ export function formatFolderLabel(segment = '') {
 }
 
 export function formatFileTitle(filePath = '') {
-  const fileName = String(filePath).split('/').pop() || 'Pieza visual';
+  const rawName = String(filePath).split('/').pop() || 'Pieza visual';
+  let fileName = rawName;
+  try {
+    fileName = decodeURIComponent(rawName);
+  } catch {
+    fileName = rawName;
+  }
   const withoutExt = fileName.replace(/\.[^.]+$/, '');
   return withoutExt.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
 }

@@ -13,6 +13,11 @@ function Get-NaturalSortKey([string]$text) {
   })
 }
 
+function Encode-UrlPath([string]$relPath) {
+  $segments = $relPath -split '/' | Where-Object { $_ -ne '' } | ForEach-Object { [System.Uri]::EscapeDataString($_) }
+  return '/' + ($segments -join '/')
+}
+
 function Build-SortedManifest($files) {
   $manifest = [ordered]@{}
   $grouped = @{}
@@ -23,10 +28,10 @@ function Build-SortedManifest($files) {
     if (-not $grouped.ContainsKey($folderKey)) {
       $grouped[$folderKey] = New-Object System.Collections.Generic.List[string]
     }
-    $grouped[$folderKey].Add("/$relFile")
+    $grouped[$folderKey].Add((Encode-UrlPath $relFile))
   }
   foreach ($k in ($grouped.Keys | Sort-Object { Get-NaturalSortKey $_ })) {
-    $sortedFiles = @($grouped[$k] | Sort-Object { Get-NaturalSortKey ([System.IO.Path]::GetFileName($_)) })
+    $sortedFiles = @($grouped[$k] | Sort-Object { Get-NaturalSortKey ([System.Uri]::UnescapeDataString([System.IO.Path]::GetFileName($_))) })
     $manifest[$k] = $sortedFiles
   }
   return $manifest
