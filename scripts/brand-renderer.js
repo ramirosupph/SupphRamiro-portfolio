@@ -398,14 +398,18 @@ function renderBrandContactSheet(brand) {
     ? `
       <div class="auto-galleries-stack">
         ${autoGalleries
-          .map(
-            (group) => `
+          .map((group) => {
+            const isCarousel = /carrusel/i.test(`${group.id || ''} ${group.title || ''}`);
+            const gridModClass = isCarousel
+              ? 'agency-media-grid--single'
+              : 'agency-media-grid--duo-mobile';
+            return `
             <div class="auto-gallery-group" data-folder-group="${escapeHtml(group.folder)}">
               <div class="auto-gallery-group__head">
                 <h4 class="auto-gallery-group__title">${escapeHtml(group.title)}</h4>
                 <span class="auto-gallery-group__count">${String(group.items.length).padStart(2, '0')} PIEZAS</span>
               </div>
-              <div class="agency-media-grid">
+              <div class="agency-media-grid ${gridModClass}">
                 ${group.items
                   .map(
                     (item) => `
@@ -427,8 +431,8 @@ function renderBrandContactSheet(brand) {
                   .join('')}
               </div>
             </div>
-          `
-          )
+          `;
+          })
           .join('')}
       </div>
     `
@@ -519,8 +523,13 @@ function renderAgencyCategoryMedia(category, clientName, unitTitle) {
     `;
   }
 
+  const isCarousel = /carrusel/i.test(`${category.id || ''} ${category.nombre || ''}`);
+  const gridModClass = isCarousel
+    ? 'agency-media-grid--single'
+    : 'agency-media-grid--duo-mobile';
+
   return `
-    <div class="agency-media-grid">
+    <div class="agency-media-grid ${gridModClass}">
       ${items
         .map((item, idx) => {
           const src = typeof item === 'string' ? item : item.src;

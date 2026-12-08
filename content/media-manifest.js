@@ -21,7 +21,21 @@ export const MEDIA_MANIFEST = {
                                                   "/assets/brands/pluxi/pampero/posteos/Single%20-%20Gen%C3%A9rico.png",
                                                   "/assets/brands/pluxi/pampero/posteos/Sucursales.png",
                                                   "/assets/brands/pluxi/pampero/posteos/Trajes.png"
-                                              ]
+                                              ],
+    "/assets/brands/pluxi/rehau/climatizacion/carruseles/":  [
+                                                                 "/assets/brands/pluxi/rehau/climatizacion/carruseles/pisos.jpg"
+                                                             ],
+    "/assets/brands/pluxi/rehau/climatizacion/posteos/":  [
+                                                              "/assets/brands/pluxi/rehau/climatizacion/posteos/calefaccion.png",
+                                                              "/assets/brands/pluxi/rehau/climatizacion/posteos/piso%20radiante.png",
+                                                              "/assets/brands/pluxi/rehau/climatizacion/posteos/tuberia%201.png"
+                                                          ],
+    "/assets/brands/pluxi/rehau/ventanas/carruseles/":  [
+                                                            "/assets/brands/pluxi/rehau/ventanas/carruseles/experiencia%20qr.jpg",
+                                                            "/assets/brands/pluxi/rehau/ventanas/carruseles/Synego%20espa%C3%B1ol.jpg",
+                                                            "/assets/brands/pluxi/rehau/ventanas/carruseles/Synego%20portugues.jpg",
+                                                            "/assets/brands/pluxi/rehau/ventanas/carruseles/Ventanas%20passivhaus.jpg"
+                                                        ]
 };
 
 export const VIDEO_MANIFEST = {};
