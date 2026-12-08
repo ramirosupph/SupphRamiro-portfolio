@@ -955,9 +955,14 @@
             <span class="media-lightbox__sub" id="lightboxSub">MARCA</span>
             <h3 class="media-lightbox__title" id="lightboxTitle">PIEZA</h3>
           </div>
-          <button type="button" class="media-lightbox__close" data-close-lightbox aria-label="Cerrar vista previa">
-            CERRAR ✕
-          </button>
+          <div class="media-lightbox__controls">
+            <span class="media-lightbox__counter" id="lightboxCounter" hidden></span>
+            <button type="button" class="media-lightbox__nav" id="lightboxPrev" aria-label="Imagen anterior" hidden>←</button>
+            <button type="button" class="media-lightbox__nav" id="lightboxNext" aria-label="Imagen siguiente" hidden>→</button>
+            <button type="button" class="media-lightbox__close" data-close-lightbox aria-label="Cerrar vista previa">
+              CERRAR ✕
+            </button>
+          </div>
         </div>
         <div class="media-lightbox__body" id="lightboxBody"></div>
       </div>

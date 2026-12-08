@@ -3,6 +3,8 @@
    Genera composiciones diferenciadas para cada marca sin duplicar código.
    ========================================================================== */
 
+import { resolveBrandWithAutoMedia } from './media-loader.js';
+
 function escapeHtml(str = '') {
   return String(str)
     .replace(/&/g, '&amp;')
@@ -32,7 +34,8 @@ function getUniqueDisciplines(brand) {
 
 function renderMediaFigure(media, brandName, workName, kind = 'image') {
   const ratio = media.ratio || '16/9';
-  const ratioClass = `ratio-${ratio.replace('/', '-')}`;
+  const isAutoRatio = ratio === 'auto';
+  const ratioClass = isAutoRatio ? 'media-card--auto-ratio' : `ratio-${ratio.replace('/', '-')}`;
   const label = escapeHtml(media.label || media.titulo || 'PIEZA VISUAL');
   const hint = escapeHtml(media.hint || '');
 
@@ -385,25 +388,76 @@ function renderBrandContactSheet(brand) {
     });
   });
 
-  if (!items.length) return '';
+  const autoGalleries = Array.isArray(brand.autoGalleries) ? brand.autoGalleries : [];
+  const autoCount = autoGalleries.reduce((sum, g) => sum + (g.items?.length || 0), 0);
+  const totalCount = items.length + autoCount;
 
-  return `
-    <section class="proj-gallery-overview" id="projGallery" aria-label="Galería general de ${escapeHtml(brand.name)}">
-      <div class="proj-section-label">
-        <span>03 // GALERÍA DE TRABAJOS</span>
-        <span>${String(items.length).padStart(2, '0')} ARCHIVOS PREPARADOS</span>
-      </div>
-      <div class="contact-sheet-grid">
-        ${items
+  if (!totalCount) return '';
+
+  const autoGalleriesHtml = autoGalleries.length
+    ? `
+      <div class="auto-galleries-stack">
+        ${autoGalleries
           .map(
-            (entry, i) => `
-            <div class="contact-sheet-item ${i === 0 ? 'contact-sheet-item--lead' : ''}">
-              ${renderMediaFigure(entry.media, brand.name, entry.workName, entry.kind)}
+            (group) => `
+            <div class="auto-gallery-group" data-folder-group="${escapeHtml(group.folder)}">
+              <div class="auto-gallery-group__head">
+                <h4 class="auto-gallery-group__title">${escapeHtml(group.title)}</h4>
+                <span class="auto-gallery-group__count">${String(group.items.length).padStart(2, '0')} PIEZAS</span>
+              </div>
+              <div class="agency-media-grid">
+                ${group.items
+                  .map(
+                    (item) => `
+                  <figure class="agency-media">
+                    <button
+                      type="button"
+                      class="agency-media__trigger"
+                      data-media-preview="image"
+                      data-media-src="${escapeHtml(item.src)}"
+                      data-media-title="${escapeHtml(item.label)}"
+                      data-media-sub="${escapeHtml(brand.name)} · ${escapeHtml(group.title)}"
+                    >
+                      <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt)}" loading="lazy" decoding="async" />
+                    </button>
+                    <figcaption class="agency-media__caption">${escapeHtml(item.label)}</figcaption>
+                  </figure>
+                `
+                  )
+                  .join('')}
+              </div>
             </div>
           `
           )
           .join('')}
       </div>
+    `
+    : '';
+
+  return `
+    <section class="proj-gallery-overview" id="projGallery" aria-label="Galería general de ${escapeHtml(brand.name)}">
+      <div class="proj-section-label">
+        <span>03 // GALERÍA DE TRABAJOS</span>
+        <span>${String(totalCount).padStart(2, '0')} ARCHIVOS</span>
+      </div>
+      ${autoGalleriesHtml}
+      ${
+        items.length
+          ? `
+        <div class="contact-sheet-grid">
+          ${items
+            .map(
+              (entry, i) => `
+              <div class="contact-sheet-item ${i === 0 ? 'contact-sheet-item--lead' : ''}">
+                ${renderMediaFigure(entry.media, brand.name, entry.workName, entry.kind)}
+              </div>
+            `
+            )
+            .join('')}
+        </div>
+      `
+          : ''
+      }
     </section>
   `;
 }
@@ -657,7 +711,8 @@ function renderAgencyCaseHtml(brand, adjacent) {
   `;
 }
 
-export function renderBrandPageHtml(brand, adjacent) {
+export function renderBrandPageHtml(rawBrand, adjacent) {
+  const brand = resolveBrandWithAutoMedia(rawBrand);
   if (brand.layout === 'agency-case') {
     return renderAgencyCaseHtml(brand, adjacent);
   }

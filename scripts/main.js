@@ -408,9 +408,14 @@ const mediaLightbox = document.getElementById('mediaLightbox');
 const lightboxSub = document.getElementById('lightboxSub');
 const lightboxTitle = document.getElementById('lightboxTitle');
 const lightboxBody = document.getElementById('lightboxBody');
+const lightboxCounter = document.getElementById('lightboxCounter');
+const lightboxPrevBtn = document.getElementById('lightboxPrev');
+const lightboxNextBtn = document.getElementById('lightboxNext');
 
 let isProjectOpen = false;
 let isLightboxOpen = false;
+let lightboxItems = [];
+let lightboxIndex = 0;
 let isAnimating = false;
 let currentSlug = null;
 let lastFocusedElement = null;
@@ -567,6 +572,44 @@ function jumpToWorkInsideBrand(workId) {
 }
 
 /* --- Lightbox para imágenes y placeholders de video --- */
+function collectVisibleImageTriggers(activeTrigger) {
+  const scope =
+    activeTrigger.closest('.agency-panel, .auto-gallery-group, .work-gallery, .contact-sheet-grid') ||
+    projectStage ||
+    document;
+  return Array.from(scope.querySelectorAll('[data-media-preview="image"][data-media-src]')).filter(
+    (el) => el.dataset.mediaSrc
+  );
+}
+
+function renderLightboxImageAt(index) {
+  if (!lightboxItems.length || !lightboxBody || !lightboxTitle || !lightboxSub) return;
+  lightboxIndex = ((index % lightboxItems.length) + lightboxItems.length) % lightboxItems.length;
+  const item = lightboxItems[lightboxIndex];
+  const title = item.dataset.mediaTitle || 'Pieza visual';
+  const sub = item.dataset.mediaSub || '';
+  const src = item.dataset.mediaSrc || '';
+
+  lightboxTitle.textContent = title;
+  lightboxSub.textContent = sub;
+  lightboxBody.innerHTML = `<img src="${src}" alt="${title}" />`;
+
+  const hasMultiple = lightboxItems.length > 1;
+  if (lightboxCounter) {
+    lightboxCounter.hidden = !hasMultiple;
+    lightboxCounter.textContent = hasMultiple
+      ? `${String(lightboxIndex + 1).padStart(2, '0')} / ${String(lightboxItems.length).padStart(2, '0')}`
+      : '';
+  }
+  if (lightboxPrevBtn) lightboxPrevBtn.hidden = !hasMultiple;
+  if (lightboxNextBtn) lightboxNextBtn.hidden = !hasMultiple;
+}
+
+function stepLightbox(delta) {
+  if (!isLightboxOpen || lightboxItems.length <= 1) return;
+  renderLightboxImageAt(lightboxIndex + delta);
+}
+
 function openMediaLightbox(trigger) {
   if (!mediaLightbox || !lightboxBody || !lightboxTitle || !lightboxSub) return;
 
@@ -577,27 +620,35 @@ function openMediaLightbox(trigger) {
   const hint = trigger.dataset.mediaHint || '';
   const ratio = trigger.dataset.mediaRatio || '16:9';
 
-  lightboxTitle.textContent = title;
-  lightboxSub.textContent = sub;
-
   if (mode === 'image' && src) {
-    lightboxBody.innerHTML = `<img src="${src}" alt="${title}" />`;
-  } else if (mode === 'video') {
-    lightboxBody.innerHTML = `
-      <div class="lightbox-placeholder-box">
-        <span class="media-tag">REPRODUCTOR PREPARADO // ${ratio}</span>
-        <p>Este espacio reproducirá automáticamente tu video en formato ${ratio} apenas agregues el archivo o el enlace de Vimeo/YouTube en el archivo de esta marca.</p>
-        ${hint ? `<code>${hint}</code>` : ''}
-      </div>
-    `;
+    lightboxItems = collectVisibleImageTriggers(trigger);
+    const foundIdx = lightboxItems.indexOf(trigger);
+    renderLightboxImageAt(foundIdx >= 0 ? foundIdx : 0);
   } else {
-    lightboxBody.innerHTML = `
-      <div class="lightbox-placeholder-box">
-        <span class="media-tag">ESPACIO DE IMAGEN // ${ratio}</span>
-        <p>Cuando tengas la pieza final, guardala en la carpeta de la marca y pegá su ruta en <code>content/brands/${currentSlug}.js</code>.</p>
-        ${hint ? `<code>${hint}</code>` : ''}
-      </div>
-    `;
+    lightboxItems = [];
+    if (lightboxCounter) lightboxCounter.hidden = true;
+    if (lightboxPrevBtn) lightboxPrevBtn.hidden = true;
+    if (lightboxNextBtn) lightboxNextBtn.hidden = true;
+    lightboxTitle.textContent = title;
+    lightboxSub.textContent = sub;
+
+    if (mode === 'video') {
+      lightboxBody.innerHTML = `
+        <div class="lightbox-placeholder-box">
+          <span class="media-tag">REPRODUCTOR PREPARADO // ${ratio}</span>
+          <p>Este espacio reproducirá automáticamente tu video en formato ${ratio} apenas agregues el archivo o el enlace de Vimeo/YouTube en el archivo de esta marca.</p>
+          ${hint ? `<code>${hint}</code>` : ''}
+        </div>
+      `;
+    } else {
+      lightboxBody.innerHTML = `
+        <div class="lightbox-placeholder-box">
+          <span class="media-tag">ESPACIO DE IMAGEN // ${ratio}</span>
+          <p>Guardá tus imágenes (.jpg, .jpeg, .png o .webp) en la carpeta correspondiente de <code>/assets/brands/</code> para que aparezcan automáticamente.</p>
+          ${hint ? `<code>${hint}</code>` : ''}
+        </div>
+      `;
+    }
   }
 
   isLightboxOpen = true;
@@ -608,10 +659,14 @@ function openMediaLightbox(trigger) {
 function closeMediaLightbox() {
   if (!mediaLightbox || !isLightboxOpen) return;
   isLightboxOpen = false;
+  lightboxItems = [];
   mediaLightbox.classList.remove('is-open');
   mediaLightbox.setAttribute('aria-hidden', 'true');
   if (lightboxBody) lightboxBody.innerHTML = '';
 }
+
+if (lightboxPrevBtn) lightboxPrevBtn.addEventListener('click', () => stepLightbox(-1));
+if (lightboxNextBtn) lightboxNextBtn.addEventListener('click', () => stepLightbox(1));
 
 document.querySelectorAll('[data-close-lightbox]').forEach((el) => {
   el.addEventListener('click', closeMediaLightbox);
@@ -945,7 +1000,18 @@ window.addEventListener('keydown', (e) => {
     return;
   }
 
-  if (!isProjectOpen || isLightboxOpen) return;
+  if (isLightboxOpen) {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      stepLightbox(1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      stepLightbox(-1);
+    }
+    return;
+  }
+
+  if (!isProjectOpen) return;
 
   if (e.key === 'ArrowRight') {
     e.preventDefault();

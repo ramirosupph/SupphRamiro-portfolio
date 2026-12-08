@@ -3561,6 +3561,17 @@ main#top {
   transform: scale(1.03);
 }
 
+.media-card--auto-ratio .media-img-trigger {
+  aspect-ratio: auto;
+  height: auto;
+}
+
+.media-card--auto-ratio .media-img-trigger img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
 .media-placeholder-btn {
   display: flex;
   flex-direction: column;
@@ -3777,6 +3788,38 @@ main#top {
   font-size: clamp(1.1rem, 2vw, 1.5rem);
 }
 
+.media-lightbox__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.media-lightbox__counter {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-light-muted);
+  margin-right: 0.25rem;
+}
+
+.media-lightbox__nav {
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(244, 242, 236, 0.24);
+  color: var(--ink-light);
+  font-size: 0.9rem;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.media-lightbox__nav:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .media-lightbox__close {
   font-size: 0.74rem;
   font-weight: 600;
@@ -3787,6 +3830,45 @@ main#top {
 
 .media-lightbox__close:hover {
   color: var(--ink-light);
+}
+
+/* Galerías automáticas por carpeta dentro de marcas estándar */
+.auto-galleries-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.auto-gallery-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.auto-gallery-group__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--pw-line);
+}
+
+.auto-gallery-group__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  letter-spacing: -0.02em;
+  color: var(--pw-ink);
+}
+
+.auto-gallery-group__count {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--pw-muted);
 }
 
 .media-lightbox__body img {

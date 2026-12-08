@@ -1,4 +1,6 @@
 {
+  "buildCommand": "node scripts/generate-media-manifest.mjs",
+  "outputDirectory": ".",
   "rewrites": [
     {
       "source": "/proyectos/:slug",
