@@ -809,7 +809,6 @@ function renderBrandManualHtml(brand, adjacent) {
       <section class="manual-showcase" id="projGallery" aria-label="Manual de marca de ${escapeHtml(brand.name)}">
         <div class="proj-section-label">
           <span>MANUAL DE MARCA</span>
-          <span>${String(plates.length).padStart(2, '0')} LÁMINAS</span>
         </div>
         ${manualBodyHtml}
       </section>
