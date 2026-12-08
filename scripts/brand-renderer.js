@@ -492,7 +492,7 @@ function renderAgencyCategoryMedia(category, clientName, unitTitle) {
 
   if (isVideo) {
     return `
-      <div class="agency-media-grid">
+      <div class="agency-media-grid agency-media-grid--videos">
         ${items
           .map((item, idx) => {
             const src = typeof item === 'string' ? item : item.src;
