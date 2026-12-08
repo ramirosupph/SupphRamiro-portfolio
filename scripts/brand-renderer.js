@@ -752,7 +752,6 @@ function renderAgencyCaseHtml(brand, adjacent) {
       <section class="proj-switcher" id="projSwitcher" aria-label="Navegar a otra marca">
         <div class="proj-section-label">
           <span>SIGUIENTE MARCA</span>
-          <span>PROYECTOS DESTACADOS (07)</span>
         </div>
 
         <div class="proj-switcher__grid">
@@ -861,7 +860,6 @@ function renderBrandManualHtml(brand, adjacent) {
       <section class="proj-switcher" id="projSwitcher" aria-label="Navegar a otra marca">
         <div class="proj-section-label">
           <span>SIGUIENTE MARCA</span>
-          <span>PROYECTOS DESTACADOS (07)</span>
         </div>
 
         <div class="proj-switcher__grid">
@@ -960,7 +958,6 @@ export function renderBrandPageHtml(rawBrand, adjacent) {
       <section class="proj-switcher" id="projSwitcher" aria-label="Navegar a otra marca">
         <div class="proj-section-label">
           <span>04 // SIGUIENTE MARCA</span>
-          <span>PROYECTOS DESTACADOS (07)</span>
         </div>
 
         <div class="proj-switcher__grid">
