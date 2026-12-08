@@ -1,6 +1,17 @@
 {
   "buildCommand": "node scripts/generate-media-manifest.mjs",
   "outputDirectory": ".",
+  "headers": [
+    {
+      "source": "/content/media-manifest.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/proyectos/:slug",
