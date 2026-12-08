@@ -14,7 +14,7 @@ export default {
   indexLabel: 'ÁREAS',
   context: 'Institución Social, Deportiva y Cultural',
   intro:
-    'OHA Macabi es una institución social, deportiva y cultural. Dentro del área de comunicación participo como Diseñador Multimedial en el desarrollo de piezas gráficas, contenidos digitales y material audiovisual para acompañar las iniciativas institucionales y de cada una de sus áreas.',
+    'Institución social, cultural y deportiva ubicada en Buenos Aires, con sede central y campo de deportes. Mi rol fue el de diseñador multimedia, elaborando piezas gráficas y edición de videos para redes sociales y pauta publicitaria.',
   logo: null,
   caseLogo: '/assets/experience/macabi.png',
   logoSvg: `
