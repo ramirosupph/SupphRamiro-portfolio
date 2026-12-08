@@ -226,8 +226,8 @@ a {
   font-size: clamp(0.95rem, 1.15vw, 1.12rem);
   letter-spacing: -0.02em;
   display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
+  align-items: baseline;
+  gap: 0.55rem;
   transition: opacity 0.25s ease;
 }
 
@@ -236,6 +236,14 @@ a {
   font-weight: 700;
   color: var(--accent);
   margin-left: 1px;
+}
+
+.brand-mark__sub {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.88em;
+  letter-spacing: 0.02em;
+  opacity: 0.78;
 }
 
 .brand-mark:hover {
@@ -2794,6 +2802,17 @@ main#top {
 @media (max-width: 680px) {
   :root {
     --header-h: 66px;
+  }
+
+  .brand-mark {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.08rem;
+    line-height: 1.05;
+  }
+
+  .brand-mark__sub {
+    font-size: 0.76rem;
   }
 
   .site-nav {
