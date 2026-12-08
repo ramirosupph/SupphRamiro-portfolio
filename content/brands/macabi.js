@@ -1,121 +1,186 @@
 /* ==========================================================================
    MARCA 01 — MACABI
-   Arquetipo visual: editorial-split (Carbón + banda editorial institucional)
-   Cómo editar: agregá tus archivos en /assets/brands/macabi/ y completá las rutas.
+   Caso de estudio institucional (fondo liso uniforme, presentación editorial limpia)
+   Las imágenes y videos se cargan automáticamente desde /assets/brands/macabi/
    ========================================================================== */
 
 export default {
   slug: 'macabi',
   index: '01',
   name: 'MACABI',
-  layout: 'editorial-split',
-  context: 'Comunicación Institucional — OHA Macabi',
+  layout: 'institution-case',
+  role: 'DISEÑADOR MULTIMEDIAL',
+  roleLabel: 'MI PARTICIPACIÓN — ÁREA DE COMUNICACIÓN',
+  indexLabel: 'ÁREAS',
+  context: 'Institución Social, Deportiva y Cultural',
   intro:
-    'Desarrollo de piezas visuales y contenidos de comunicación institucional para OHA Macabi, articulando diseño gráfico, presencia digital y narrativa audiovisual para acompañar las distintas iniciativas de la institución.',
-  logo: null, // Ej: '/assets/brands/macabi/logo.svg'
+    'OHA Macabi es una institución social, deportiva y cultural. Dentro del área de comunicación participo como Diseñador Multimedial en el desarrollo de piezas gráficas, contenidos digitales y material audiovisual para acompañar las iniciativas institucionales y de cada una de sus áreas.',
+  logo: null,
+  caseLogo: '/assets/experience/macabi.png',
   logoSvg: `
     <svg class="logo-placeholder" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <rect x="1" y="1" width="178" height="62" rx="2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.45" />
       <path d="M12 1V12H1M168 1V12H179M12 63V52H1M168 63V52H179" stroke="currentColor" stroke-width="1.4" />
       <circle cx="90" cy="32" r="10" stroke="currentColor" stroke-width="1.2" opacity="0.75" />
-      <line x1="74" y1="32" x2="106" y2="32" stroke="currentColor" stroke-width="1" opacity="0.55" />
-      <line x1="90" y1="16" x2="90" y2="48" stroke="currentColor" stroke-width="1" opacity="0.55" />
     </svg>
   `,
-  heroMedia: {
-    type: 'image',
-    src: null,
-    ratio: '16/10',
-    label: 'PORTADA INSTITUCIONAL // MACABI',
-    hint: '/assets/brands/macabi/portada.jpg',
-  },
-  trabajos: [
+  socials: [
     {
-      id: 'macabi-grafica',
-      numero: '01',
-      nombre: 'Sistema de Comunicación Institucional',
-      disciplina: 'Diseño gráfico',
-      contexto:
-        'Espacio reservado para describir el contexto real de las piezas gráficas desarrolladas dentro de la comunicación institucional de OHA Macabi.',
-      objetivo:
-        'Unificar el lenguaje visual en piezas de difusión institucional con claridad informativa y coherencia estética.',
-      conceptoCreativo:
-        'Espacio listo para detallar la línea gráfica, paleta y criterio tipográfico aplicado en este trabajo.',
-      desarrollo:
-        'Espacio preparado para explicar el proceso creativo, las adaptaciones de formato y la resolución visual final.',
-      piezasFinales: [
-        'Piezas gráficas de difusión institucional',
-        'Adaptaciones para soportes digitales',
-        'Sistema visual modular',
-      ],
-      galeria: [
-        { src: null, ratio: '16/10', label: 'PIEZA PRINCIPAL // GRÁFICA', hint: '/assets/brands/macabi/grafica-01.jpg' },
-        { src: null, ratio: '4/5', label: 'APLICACIÓN VERTICAL', hint: '/assets/brands/macabi/grafica-02.jpg' },
-        { src: null, ratio: '4/5', label: 'DETALLE TIPOGRÁFICO', hint: '/assets/brands/macabi/grafica-03.jpg' },
-      ],
-      videos: [],
+      label: 'Instagram',
+      url: 'https://www.instagram.com/macabibsas/',
+      kind: 'instagram',
     },
     {
-      id: 'macabi-social',
-      numero: '02',
-      nombre: 'Contenidos para Redes Institucionales',
-      disciplina: 'Redes sociales',
-      contexto:
-        'Espacio preparado para contextualizar la grilla visual y los formatos de publicación diseñados para los canales digitales.',
-      objetivo:
-        'Construir piezas dinámicas que conecten con la comunidad y mantengan una identidad reconocible en cada publicación.',
-      conceptoCreativo:
-        'Espacio reservado para presentar el enfoque editorial y visual pensado para el ritmo de las redes sociales.',
-      desarrollo:
-        'Espacio para documentar la evolución de carruseles, placas y recursos gráficos reutilizables.',
-      piezasFinales: [
-        'Carruseles editoriales',
-        'Placas informativas y de agenda',
-        'Formatos para historias',
-      ],
-      galeria: [
-        { src: null, ratio: '4/5', label: 'PUBLICACIÓN // 4:5', hint: '/assets/brands/macabi/redes-01.jpg' },
-        { src: null, ratio: '4/5', label: 'CARRUSEL // LÁMINA 02', hint: '/assets/brands/macabi/redes-02.jpg' },
-      ],
-      videos: [
+      label: 'Sitio web',
+      url: 'https://macabi.org.ar/',
+      kind: 'web',
+    },
+    {
+      label: 'LinkedIn',
+      url: 'https://www.linkedin.com/company/macabi-buenos-aires/posts/?feedView=all',
+      kind: 'linkedin',
+    },
+  ],
+  clientes: [
+    {
+      id: 'comunicacion-institucional',
+      nombre: 'COMUNICACIÓN INSTITUCIONAL',
+      subtitulo: 'Área 01 — Identidad y campañas generales',
+      descripcion:
+        'Desarrollo de campañas institucionales y piezas gráficas individuales para la comunicación general de OHA Macabi.',
+      unidades: [
         {
-          src: null,
-          embedUrl: null,
-          poster: null,
-          ratio: '9/16',
-          titulo: 'Video institucional — Formato vertical',
-          hint: '/assets/brands/macabi/video-vertical.mp4',
+          id: 'macabi-campanas',
+          codigo: 'A',
+          titulo: 'CAMPAÑAS',
+          descripcion: 'Campañas de comunicación institucional.',
+          categorias: [
+            {
+              id: 'campanas',
+              nombre: 'CAMPAÑAS',
+              carpeta: '/assets/brands/macabi/comunicacion-institucional/campanas/',
+              items: [],
+            },
+          ],
+        },
+        {
+          id: 'macabi-piezas-individuales',
+          codigo: 'B',
+          titulo: 'PIEZAS INDIVIDUALES',
+          descripcion: 'Diseños y piezas gráficas individuales fuera de campaña.',
+          categorias: [
+            {
+              id: 'piezas-individuales',
+              nombre: 'PIEZAS INDIVIDUALES',
+              carpeta: '/assets/brands/macabi/comunicacion-institucional/piezas-individuales/',
+              items: [],
+            },
+          ],
         },
       ],
     },
     {
-      id: 'macabi-audiovisual',
-      numero: '03',
-      nombre: 'Edición y Cobertura Audiovisual',
-      disciplina: 'Edición audiovisual',
-      contexto:
-        'Espacio listo para incorporar el contexto de las piezas audiovisuales y resúmenes editados para la institución.',
-      objetivo:
-        'Traducir actividades y mensajes institucionales en piezas audiovisuales ágiles, claras y emotivas.',
-      conceptoCreativo:
-        'Espacio reservado para describir el ritmo de montaje, diseño sonoro y tratamiento visual.',
-      desarrollo:
-        'Espacio preparado para detallar el flujo de edición, grafismos en pantalla y exportación multipantalla.',
-      piezasFinales: [
-        'Pieza audiovisual principal',
-        'Cortes breves para difusión digital',
-      ],
-      galeria: [
-        { src: null, ratio: '16/9', label: 'CAPTURA DE EDICIÓN 01', hint: '/assets/brands/macabi/captura-01.jpg' },
-      ],
-      videos: [
+      id: 'deportes',
+      nombre: 'ÁREA DE DEPORTES',
+      subtitulo: 'Área 02 — Contenidos deportivos',
+      descripcion:
+        'Piezas gráficas y adaptaciones visuales para las distintas disciplinas y actividades del área de Deportes.',
+      unidades: [
         {
-          src: null,
-          embedUrl: null,
-          poster: null,
-          ratio: '16/9',
-          titulo: 'Video institucional — Corte principal',
-          hint: '/assets/brands/macabi/video-principal.mp4',
+          id: 'macabi-deportes',
+          titulo: null,
+          categorias: [
+            {
+              id: 'historias',
+              nombre: 'HISTORIAS',
+              carpeta: '/assets/brands/macabi/deportes/historias/',
+              items: [],
+            },
+            {
+              id: 'posteos',
+              nombre: 'POSTEOS',
+              carpeta: '/assets/brands/macabi/deportes/posteos/',
+              items: [],
+            },
+            {
+              id: 'carruseles',
+              nombre: 'CARRUSELES',
+              carpeta: '/assets/brands/macabi/deportes/carruseles/',
+              items: [],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'cultura',
+      nombre: 'ÁREA DE CULTURA',
+      subtitulo: 'Área 03 — Contenidos culturales',
+      descripcion:
+        'Piezas gráficas y comunicación visual desarrolladas para las propuestas y actividades del área de Cultura.',
+      unidades: [
+        {
+          id: 'macabi-cultura',
+          titulo: null,
+          categorias: [
+            {
+              id: 'historias',
+              nombre: 'HISTORIAS',
+              carpeta: '/assets/brands/macabi/cultura/historias/',
+              items: [],
+            },
+            {
+              id: 'posteos',
+              nombre: 'POSTEOS',
+              carpeta: '/assets/brands/macabi/cultura/posteos/',
+              items: [],
+            },
+            {
+              id: 'carruseles',
+              nombre: 'CARRUSELES',
+              carpeta: '/assets/brands/macabi/cultura/carruseles/',
+              items: [],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'videos',
+      nombre: 'VIDEOS',
+      subtitulo: 'Área 04 — Producción audiovisual',
+      descripcion:
+        'Piezas audiovisuales desarrolladas para los canales digitales y campañas de pauta de la institución.',
+      unidades: [
+        {
+          id: 'macabi-videos-redes',
+          codigo: 'A',
+          titulo: 'REDES SOCIALES',
+          descripcion: 'Videos realizados para las redes sociales de Macabi.',
+          categorias: [
+            {
+              id: 'redes-sociales',
+              nombre: 'REDES SOCIALES',
+              mediaType: 'video',
+              carpeta: '/assets/brands/macabi/videos/redes-sociales/',
+              items: [],
+            },
+          ],
+        },
+        {
+          id: 'macabi-videos-pauta',
+          codigo: 'B',
+          titulo: 'PAUTA PUBLICITARIA',
+          descripcion: 'Videos y piezas audiovisuales para campañas de publicidad y pauta digital.',
+          categorias: [
+            {
+              id: 'pauta-publicitaria',
+              nombre: 'PAUTA PUBLICITARIA',
+              mediaType: 'video',
+              carpeta: '/assets/brands/macabi/videos/pauta-publicitaria/',
+              items: [],
+            },
+          ],
         },
       ],
     },

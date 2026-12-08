@@ -1,7 +1,9 @@
 /* ==========================================================================
-   MANIFIESTO AUTOMÁTICO DE IMÁGENES DEL PORTFOLIO
+   MANIFIESTO AUTOMÁTICO DE IMÁGENES Y VIDEOS DEL PORTFOLIO
    Generado automáticamente al compilar (no editar manualmente).
-   Extensiones admitidas: .jpg, .jpeg, .png, .webp
+   Imágenes: .jpg, .jpeg, .png, .webp | Videos: .mp4, .webm, .mov
    ========================================================================== */
 
 export const MEDIA_MANIFEST = {};
+
+export const VIDEO_MANIFEST = {};

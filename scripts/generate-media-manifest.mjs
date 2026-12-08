@@ -6,60 +6,78 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const ROOT_DIR = join(__dirname, '..');
 const BRANDS_ASSET_DIR = join(ROOT_DIR, 'assets', 'brands');
 const OUTPUT_FILE = join(ROOT_DIR, 'content', 'media-manifest.js');
-const VALID_EXTS = new Set(['.jpg', '.jpeg', '.png', '.webp']);
+const IMAGE_EXTS = new Set(['.jpg', '.jpeg', '.png', '.webp']);
+const VIDEO_EXTS = new Set(['.mp4', '.webm', '.mov']);
 
 const collator = new Intl.Collator('es', { numeric: true, sensitivity: 'base' });
 
-function scanDir(dir, manifest) {
+function scanDir(dir, imageManifest, videoManifest) {
   const entries = readdirSync(dir, { withFileTypes: true }).sort((a, b) =>
     collator.compare(a.name, b.name)
   );
 
-  const filesInFolder = [];
+  const imagesInFolder = [];
+  const videosInFolder = [];
 
   for (const entry of entries) {
     const fullPath = join(dir, entry.name);
     if (entry.isDirectory()) {
-      scanDir(fullPath, manifest);
+      scanDir(fullPath, imageManifest, videoManifest);
     } else if (entry.isFile()) {
       const ext = extname(entry.name).toLowerCase();
-      if (VALID_EXTS.has(ext)) {
-        const relPosix = relative(ROOT_DIR, fullPath).split('\\').join('/');
-        filesInFolder.push(`/${relPosix}`);
+      const relPosix = relative(ROOT_DIR, fullPath).split('\\').join('/');
+      if (IMAGE_EXTS.has(ext)) {
+        imagesInFolder.push(`/${relPosix}`);
+      } else if (VIDEO_EXTS.has(ext)) {
+        videosInFolder.push(`/${relPosix}`);
       }
     }
   }
 
-  if (filesInFolder.length > 0) {
-    const folderRel = relative(ROOT_DIR, dir).split('\\').join('/');
-    const folderKey = `/${folderRel.replace(/\/+$/, '')}/`;
-    manifest[folderKey] = filesInFolder.sort(collator.compare);
+  const folderRel = relative(ROOT_DIR, dir).split('\\').join('/');
+  const folderKey = `/${folderRel.replace(/\/+$/, '')}/`;
+
+  if (imagesInFolder.length > 0) {
+    imageManifest[folderKey] = imagesInFolder.sort(collator.compare);
+  }
+  if (videosInFolder.length > 0) {
+    videoManifest[folderKey] = videosInFolder.sort(collator.compare);
   }
 }
 
-const manifest = {};
+const imageManifest = {};
+const videoManifest = {};
+
 try {
   if (statSync(BRANDS_ASSET_DIR).isDirectory()) {
-    scanDir(BRANDS_ASSET_DIR, manifest);
+    scanDir(BRANDS_ASSET_DIR, imageManifest, videoManifest);
   }
 } catch {
   // Si no existe la carpeta raíz todavía, se genera manifiesto vacío.
 }
 
-const sortedManifest = {};
-for (const key of Object.keys(manifest).sort(collator.compare)) {
-  sortedManifest[key] = manifest[key];
-}
+const sortObject = (obj) => {
+  const out = {};
+  for (const key of Object.keys(obj).sort(collator.compare)) {
+    out[key] = obj[key];
+  }
+  return out;
+};
+
+const sortedImages = sortObject(imageManifest);
+const sortedVideos = sortObject(videoManifest);
 
 const fileContent = `/* ==========================================================================
-   MANIFIESTO AUTOMÁTICO DE IMÁGENES DEL PORTFOLIO
+   MANIFIESTO AUTOMÁTICO DE IMÁGENES Y VIDEOS DEL PORTFOLIO
    Generado automáticamente al compilar (no editar manualmente).
-   Extensiones admitidas: .jpg, .jpeg, .png, .webp
+   Imágenes: .jpg, .jpeg, .png, .webp | Videos: .mp4, .webm, .mov
    ========================================================================== */
 
-export const MEDIA_MANIFEST = ${JSON.stringify(sortedManifest, null, 2)};\n`;
+export const MEDIA_MANIFEST = ${JSON.stringify(sortedImages, null, 2)};
+
+export const VIDEO_MANIFEST = ${JSON.stringify(sortedVideos, null, 2)};\n`;
 
 writeFileSync(OUTPUT_FILE, fileContent, 'utf8');
 console.log(
-  `[media-manifest] ${Object.keys(sortedManifest).length} carpetas indexadas -> content/media-manifest.js`
+  `[media-manifest] ${Object.keys(sortedImages).length} carpetas de imágenes, ${Object.keys(sortedVideos).length} carpetas de videos -> content/media-manifest.js`
 );

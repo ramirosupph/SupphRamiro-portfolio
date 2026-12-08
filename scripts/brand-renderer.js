@@ -475,12 +475,46 @@ function renderSocialIconSvg(kind) {
 function renderAgencyCategoryMedia(category, clientName, unitTitle) {
   const items = Array.isArray(category.items) ? category.items : [];
   const subLabel = unitTitle ? `${clientName} · ${unitTitle}` : clientName;
+  const isVideo = category.mediaType === 'video';
 
   if (!items.length) {
     return `
       <div class="agency-empty-slot">
-        <p class="agency-empty-slot__title">Espacio preparado para incorporar piezas de ${escapeHtml(category.nombre.toLowerCase())}</p>
+        <p class="agency-empty-slot__title">Espacio preparado para incorporar ${isVideo ? 'videos' : 'piezas'} de ${escapeHtml((unitTitle || category.nombre).toLowerCase())}</p>
         <p class="agency-empty-slot__path">Carpeta asignada: <span>${escapeHtml(category.carpeta || '')}</span></p>
+      </div>
+    `;
+  }
+
+  if (isVideo) {
+    return `
+      <div class="agency-media-grid">
+        ${items
+          .map((item, idx) => {
+            const src = typeof item === 'string' ? item : item.src;
+            const alt =
+              (typeof item === 'object' && (item.alt || item.label)) ||
+              `${clientName} — ${category.nombre} ${idx + 1}`;
+            return `
+              <figure class="agency-media agency-video">
+                <button
+                  type="button"
+                  class="agency-video__trigger"
+                  data-media-preview="video-file"
+                  data-media-src="${escapeHtml(src)}"
+                  data-media-title="${escapeHtml(alt)}"
+                  data-media-sub="${escapeHtml(subLabel)} · ${escapeHtml(category.nombre)}"
+                >
+                  <video src="${escapeHtml(src)}#t=0.1" muted playsinline preload="metadata"></video>
+                  <span class="agency-video__play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19" /></svg>
+                  </span>
+                </button>
+                <figcaption class="agency-media__caption">${escapeHtml(alt)}</figcaption>
+              </figure>
+            `;
+          })
+          .join('')}
       </div>
     `;
   }
@@ -532,7 +566,9 @@ function renderAgencyUnit(unit, clientName) {
     `
     : '';
 
-  const tabsHtml = `
+  const showTabs = categorias.length > 1 || !unit.titulo;
+  const tabsHtml = showTabs
+    ? `
     <div class="agency-tabs" role="tablist" aria-label="Categorías de ${escapeHtml(unit.titulo || clientName)}">
       ${categorias
         .map(
@@ -550,7 +586,8 @@ function renderAgencyUnit(unit, clientName) {
         )
         .join('')}
     </div>
-  `;
+  `
+    : '';
 
   const panelsHtml = `
     <div class="agency-panels">
@@ -617,7 +654,7 @@ function renderAgencyCaseHtml(brand, adjacent) {
 
           <div class="agency-hero__details">
             <div class="agency-role">
-              <span class="agency-detail-label">MI ROL EN LA AGENCIA</span>
+              <span class="agency-detail-label">${escapeHtml(brand.roleLabel || 'MI ROL EN LA AGENCIA')}</span>
               <span class="agency-role__value">${escapeHtml(brand.role || 'DISEÑADOR GRÁFICO')}</span>
             </div>
 
@@ -649,8 +686,8 @@ function renderAgencyCaseHtml(brand, adjacent) {
           </div>
         </div>
 
-        <nav class="agency-client-index" aria-label="Clientes desarrollados en ${escapeHtml(brand.name)}">
-          <span class="agency-detail-label">CLIENTES</span>
+        <nav class="agency-client-index" aria-label="Secciones de ${escapeHtml(brand.name)}">
+          <span class="agency-detail-label">${escapeHtml(brand.indexLabel || 'CLIENTES')}</span>
           <div class="agency-client-index__links">
             ${clientNavHtml}
           </div>
@@ -713,7 +750,7 @@ function renderAgencyCaseHtml(brand, adjacent) {
 
 export function renderBrandPageHtml(rawBrand, adjacent) {
   const brand = resolveBrandWithAutoMedia(rawBrand);
-  if (brand.layout === 'agency-case') {
+  if (brand.layout === 'agency-case' || brand.layout === 'institution-case') {
     return renderAgencyCaseHtml(brand, adjacent);
   }
   const disciplines = getUniqueDisciplines(brand);

@@ -632,7 +632,9 @@ function openMediaLightbox(trigger) {
     lightboxTitle.textContent = title;
     lightboxSub.textContent = sub;
 
-    if (mode === 'video') {
+    if (mode === 'video-file' && src) {
+      lightboxBody.innerHTML = `<video src="${src}" controls autoplay playsinline class="lightbox-video"></video>`;
+    } else if (mode === 'video') {
       lightboxBody.innerHTML = `
         <div class="lightbox-placeholder-box">
           <span class="media-tag">REPRODUCTOR PREPARADO // ${ratio}</span>

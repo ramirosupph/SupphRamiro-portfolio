@@ -3,7 +3,8 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $brandsDir = Join-Path $root 'assets\brands'
 $outFile = Join-Path $root 'content\media-manifest.js'
-$validExts = @('.jpg', '.jpeg', '.png', '.webp')
+$imageExts = @('.jpg', '.jpeg', '.png', '.webp')
+$videoExts = @('.mp4', '.webm', '.mov')
 
 function Get-NaturalSortKey([string]$text) {
   return [regex]::Replace($text.ToLowerInvariant(), '\d+', {
@@ -12,13 +13,8 @@ function Get-NaturalSortKey([string]$text) {
   })
 }
 
-$manifest = [ordered]@{}
-
-if (Test-Path $brandsDir -PathType Container) {
-  $files = Get-ChildItem -Path $brandsDir -Recurse -File | Where-Object {
-    $validExts -contains $_.Extension.ToLowerInvariant()
-  }
-
+function Build-SortedManifest($files) {
+  $manifest = [ordered]@{}
   $grouped = @{}
   foreach ($f in $files) {
     $relFolder = $f.DirectoryName.Substring($root.Length).TrimStart('\', '/') -replace '\\', '/'
@@ -29,23 +25,39 @@ if (Test-Path $brandsDir -PathType Container) {
     }
     $grouped[$folderKey].Add("/$relFile")
   }
-
   foreach ($k in ($grouped.Keys | Sort-Object { Get-NaturalSortKey $_ })) {
     $sortedFiles = @($grouped[$k] | Sort-Object { Get-NaturalSortKey ([System.IO.Path]::GetFileName($_)) })
     $manifest[$k] = $sortedFiles
   }
+  return $manifest
 }
 
-$json = if ($manifest.Count -eq 0) { '{}' } else { $manifest | ConvertTo-Json -Depth 4 }
+$imageFiles = @()
+$videoFiles = @()
+
+if (Test-Path $brandsDir -PathType Container) {
+  $allFiles = Get-ChildItem -Path $brandsDir -Recurse -File
+  $imageFiles = $allFiles | Where-Object { $imageExts -contains $_.Extension.ToLowerInvariant() }
+  $videoFiles = $allFiles | Where-Object { $videoExts -contains $_.Extension.ToLowerInvariant() }
+}
+
+$imageManifest = Build-SortedManifest $imageFiles
+$videoManifest = Build-SortedManifest $videoFiles
+
+$imgJson = if ($imageManifest.Count -eq 0) { '{}' } else { $imageManifest | ConvertTo-Json -Depth 4 }
+$vidJson = if ($videoManifest.Count -eq 0) { '{}' } else { $videoManifest | ConvertTo-Json -Depth 4 }
+
 $header = @"
 /* ==========================================================================
-   MANIFIESTO AUTOMÁTICO DE IMÁGENES DEL PORTFOLIO
+   MANIFIESTO AUTOMÁTICO DE IMÁGENES Y VIDEOS DEL PORTFOLIO
    Generado automáticamente al compilar (no editar manualmente).
-   Extensiones admitidas: .jpg, .jpeg, .png, .webp
+   Imágenes: .jpg, .jpeg, .png, .webp | Videos: .mp4, .webm, .mov
    ========================================================================== */
 
-export const MEDIA_MANIFEST = $json;
+export const MEDIA_MANIFEST = $imgJson;
+
+export const VIDEO_MANIFEST = $vidJson;
 "@
 
 [System.IO.File]::WriteAllText($outFile, $header + "`n", [System.Text.UTF8Encoding]::new($false))
-Write-Output "[media-manifest] $($manifest.Count) carpetas indexadas -> content/media-manifest.js"
+Write-Output "[media-manifest] $($imageManifest.Count) carpetas de imágenes, $($videoManifest.Count) carpetas de videos -> content/media-manifest.js"

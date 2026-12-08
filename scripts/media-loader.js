@@ -5,7 +5,7 @@
    su carpeta dentro de /assets/brands/.
    ========================================================================== */
 
-import { MEDIA_MANIFEST } from '../content/media-manifest.js';
+import { MEDIA_MANIFEST, VIDEO_MANIFEST } from '../content/media-manifest.js';
 
 const FOLDER_LABEL_MAP = {
   campanas: 'CAMPAÑAS',
@@ -38,6 +38,12 @@ export function getImagesInFolder(folderPath) {
   return Array.isArray(MEDIA_MANIFEST[key]) ? MEDIA_MANIFEST[key] : [];
 }
 
+export function getVideosInFolder(folderPath) {
+  const key = normalizeFolderPath(folderPath);
+  if (!key) return [];
+  return Array.isArray(VIDEO_MANIFEST?.[key]) ? VIDEO_MANIFEST[key] : [];
+}
+
 export function formatFolderLabel(segment = '') {
   const clean = String(segment).trim().toLowerCase();
   if (!clean) return 'GENERAL';
@@ -55,7 +61,12 @@ export function formatFileTitle(filePath = '') {
   return withoutExt.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-function mergeCategoryItems(manualItems = [], folderPath = '', fallbackPrefix = '') {
+function mergeCategoryItems(
+  manualItems = [],
+  folderPath = '',
+  fallbackPrefix = '',
+  mediaType = 'image'
+) {
   const merged = [];
   const seenSrc = new Set();
 
@@ -66,7 +77,10 @@ function mergeCategoryItems(manualItems = [], folderPath = '', fallbackPrefix = 
     merged.push(typeof item === 'string' ? { src, alt: formatFileTitle(src) } : item);
   });
 
-  getImagesInFolder(folderPath).forEach((src) => {
+  const folderFiles =
+    mediaType === 'video' ? getVideosInFolder(folderPath) : getImagesInFolder(folderPath);
+
+  folderFiles.forEach((src) => {
     if (seenSrc.has(src)) return;
     seenSrc.add(src);
     const title = formatFileTitle(src);
@@ -97,7 +111,8 @@ function resolveAgencyCaseBrand(brand) {
           items: mergeCategoryItems(
             cat.items,
             normFolder,
-            `${cliente.nombre}${unidad.titulo ? ` · ${unidad.titulo}` : ''} · ${cat.nombre}`
+            `${cliente.nombre}${unidad.titulo ? ` · ${unidad.titulo}` : ''} · ${cat.nombre}`,
+            cat.mediaType || 'image'
           ),
         };
       });
@@ -258,7 +273,7 @@ function resolveStandardBrand(brand) {
 
 export function resolveBrandWithAutoMedia(brand) {
   if (!brand) return brand;
-  if (brand.layout === 'agency-case') {
+  if (brand.layout === 'agency-case' || brand.layout === 'institution-case') {
     return resolveAgencyCaseBrand(brand);
   }
   return resolveStandardBrand(brand);
