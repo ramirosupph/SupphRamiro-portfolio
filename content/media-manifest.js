@@ -5,6 +5,29 @@
    ========================================================================== */
 
 export const MEDIA_MANIFEST = {
+    "/assets/brands/faith-studio/":  [
+                                         "/assets/brands/faith-studio/01.jpg",
+                                         "/assets/brands/faith-studio/02.jpg",
+                                         "/assets/brands/faith-studio/03.jpg",
+                                         "/assets/brands/faith-studio/04.jpg",
+                                         "/assets/brands/faith-studio/05.jpg",
+                                         "/assets/brands/faith-studio/06.jpg",
+                                         "/assets/brands/faith-studio/07.jpg",
+                                         "/assets/brands/faith-studio/08.jpg",
+                                         "/assets/brands/faith-studio/09.jpg",
+                                         "/assets/brands/faith-studio/10.jpg",
+                                         "/assets/brands/faith-studio/11.jpg",
+                                         "/assets/brands/faith-studio/12.jpg",
+                                         "/assets/brands/faith-studio/13.jpg",
+                                         "/assets/brands/faith-studio/14.jpg",
+                                         "/assets/brands/faith-studio/15.jpg",
+                                         "/assets/brands/faith-studio/16.jpg",
+                                         "/assets/brands/faith-studio/17.jpg",
+                                         "/assets/brands/faith-studio/18.jpg",
+                                         "/assets/brands/faith-studio/19.jpg",
+                                         "/assets/brands/faith-studio/20.jpg",
+                                         "/assets/brands/faith-studio/21.jpg"
+                                     ],
     "/assets/brands/pluxi/pampero/carruseles/":  [
                                                      "/assets/brands/pluxi/pampero/carruseles/estilo%20pasa%20por.jpg"
                                                  ],
@@ -47,6 +70,7 @@ export const VIDEO_MANIFEST = {
                                                              "/assets/brands/macabi/videos/pauta-publicitaria/Socios%20final.mp4"
                                                          ],
     "/assets/brands/macabi/videos/redes-sociales/":  [
+                                                         "/assets/brands/macabi/videos/redes-sociales/CAMPUS%20DE%20B%C3%81SQUET.mp4",
                                                          "/assets/brands/macabi/videos/redes-sociales/Inauguramos%20Tel%20Nitzan.mp4"
                                                      ]
 };
