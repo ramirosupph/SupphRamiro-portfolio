@@ -408,7 +408,259 @@ function renderBrandContactSheet(brand) {
   `;
 }
 
+function renderSocialIconSvg(kind) {
+  if (kind === 'instagram') {
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`;
+  }
+  if (kind === 'linkedin') {
+    return `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A2 2 0 1 0 5.25 7.5A2 2 0 0 0 5.25 3.5ZM20.44 13.02C20.44 9.75 18.69 8.23 16.36 8.23C14.48 8.23 13.64 9.26 13.17 9.99V8.5H9.8C9.84 9.48 9.8 19.5 9.8 19.5H13.17V13.36C13.17 13.03 13.2 12.7 13.3 12.46C13.56 11.8 14.16 11.12 15.17 11.12C16.49 11.12 17.06 12.13 17.06 13.61V19.5H20.44V13.02Z"/></svg>`;
+  }
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14.5 14.5 0 0 1 0 19a14.5 14.5 0 0 1 0-19"/></svg>`;
+}
+
+function renderAgencyCategoryMedia(category, clientName, unitTitle) {
+  const items = Array.isArray(category.items) ? category.items : [];
+  const subLabel = unitTitle ? `${clientName} · ${unitTitle}` : clientName;
+
+  if (!items.length) {
+    return `
+      <div class="agency-empty-slot">
+        <p class="agency-empty-slot__title">Espacio preparado para incorporar piezas de ${escapeHtml(category.nombre.toLowerCase())}</p>
+        <p class="agency-empty-slot__path">Carpeta asignada: <span>${escapeHtml(category.carpeta || '')}</span></p>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="agency-media-grid">
+      ${items
+        .map((item, idx) => {
+          const src = typeof item === 'string' ? item : item.src;
+          const alt =
+            (typeof item === 'object' && (item.alt || item.label)) ||
+            `${clientName} — ${category.nombre} ${idx + 1}`;
+          return `
+            <figure class="agency-media">
+              <button
+                type="button"
+                class="agency-media__trigger"
+                data-media-preview="image"
+                data-media-src="${escapeHtml(src)}"
+                data-media-title="${escapeHtml(alt)}"
+                data-media-sub="${escapeHtml(subLabel)} · ${escapeHtml(category.nombre)}"
+              >
+                <img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" />
+              </button>
+              ${
+                typeof item === 'object' && item.caption
+                  ? `<figcaption class="agency-media__caption">${escapeHtml(item.caption)}</figcaption>`
+                  : ''
+              }
+            </figure>
+          `;
+        })
+        .join('')}
+    </div>
+  `;
+}
+
+function renderAgencyUnit(unit, clientName) {
+  const categorias = Array.isArray(unit.categorias) ? unit.categorias : [];
+  const unitHeading = unit.titulo
+    ? `
+      <div class="agency-unit__head">
+        ${unit.codigo ? `<span class="agency-unit__code">${escapeHtml(unit.codigo)}</span>` : ''}
+        <div class="agency-unit__titles">
+          <h4 class="agency-unit__title">${escapeHtml(unit.titulo)}</h4>
+          ${unit.descripcion ? `<p class="agency-unit__desc">${escapeHtml(unit.descripcion)}</p>` : ''}
+        </div>
+      </div>
+    `
+    : '';
+
+  const tabsHtml = `
+    <div class="agency-tabs" role="tablist" aria-label="Categorías de ${escapeHtml(unit.titulo || clientName)}">
+      ${categorias
+        .map(
+          (cat, i) => `
+          <button
+            type="button"
+            class="agency-tab ${i === 0 ? 'is-active' : ''}"
+            role="tab"
+            aria-selected="${i === 0 ? 'true' : 'false'}"
+            data-agency-tab="${escapeHtml(unit.id)}:${escapeHtml(cat.id)}"
+          >
+            ${escapeHtml(cat.nombre)}
+          </button>
+        `
+        )
+        .join('')}
+    </div>
+  `;
+
+  const panelsHtml = `
+    <div class="agency-panels">
+      ${categorias
+        .map(
+          (cat, i) => `
+          <div
+            class="agency-panel ${i === 0 ? 'is-active' : ''}"
+            role="tabpanel"
+            aria-hidden="${i === 0 ? 'false' : 'true'}"
+            data-agency-panel="${escapeHtml(unit.id)}:${escapeHtml(cat.id)}"
+          >
+            ${renderAgencyCategoryMedia(cat, clientName, unit.titulo)}
+          </div>
+        `
+        )
+        .join('')}
+    </div>
+  `;
+
+  return `
+    <div class="agency-unit" id="${escapeHtml(unit.id)}">
+      ${unitHeading}
+      ${tabsHtml}
+      ${panelsHtml}
+    </div>
+  `;
+}
+
+function renderAgencyCaseHtml(brand, adjacent) {
+  const clientes = Array.isArray(brand.clientes) ? brand.clientes : [];
+  const socials = Array.isArray(brand.socials) ? brand.socials : [];
+
+  const logoHtml = brand.caseLogo
+    ? `<img src="${escapeHtml(brand.caseLogo)}" alt="${escapeHtml(brand.name)}" class="agency-hero__logo-img" />`
+    : renderBrandLogo(brand);
+
+  const clientNavHtml = clientes
+    .map(
+      (cli, idx) => `
+      <button type="button" class="agency-index-link" data-project-jump="client-${escapeHtml(cli.id)}">
+        <span class="agency-index-link__num">${String(idx + 1).padStart(2, '0')}</span>
+        <span>${escapeHtml(cli.nombre)}</span>
+      </button>
+    `
+    )
+    .join('');
+
+  return `
+    <div class="brand-experience agency-case" data-layout="agency-case">
+      <!-- BLOQUE 1 — INTRODUCCIÓN A PLUXI -->
+      <section class="agency-hero" id="projOverview">
+        <div class="agency-hero__top">
+          <span class="agency-kicker">PROYECTO DESTACADO // ${escapeHtml(brand.index)}</span>
+          <span class="agency-route">/proyectos/${escapeHtml(brand.slug)}</span>
+        </div>
+
+        <div class="agency-hero__main">
+          <div class="agency-hero__identity">
+            <div class="agency-hero__logo">${logoHtml}</div>
+            <h2 class="agency-hero__title" id="projectTitle">${escapeHtml(brand.name)}</h2>
+            <p class="agency-hero__sub">${escapeHtml(brand.context)}</p>
+          </div>
+
+          <div class="agency-hero__details">
+            <div class="agency-role">
+              <span class="agency-detail-label">MI ROL EN LA AGENCIA</span>
+              <span class="agency-role__value">${escapeHtml(brand.role || 'DISEÑADOR GRÁFICO')}</span>
+            </div>
+
+            <p class="agency-hero__intro">${escapeHtml(brand.intro)}</p>
+
+            ${
+              socials.length
+                ? `
+              <div class="agency-socials" aria-label="Redes sociales y sitio web de ${escapeHtml(brand.name)}">
+                ${socials
+                  .map(
+                    (soc) => `
+                    <a
+                      href="${escapeHtml(soc.url)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="agency-social-link"
+                    >
+                      ${renderSocialIconSvg(soc.kind)}
+                      <span>${escapeHtml(soc.label)}</span>
+                    </a>
+                  `
+                  )
+                  .join('')}
+              </div>
+            `
+                : ''
+            }
+          </div>
+        </div>
+
+        <nav class="agency-client-index" aria-label="Clientes desarrollados en ${escapeHtml(brand.name)}">
+          <span class="agency-detail-label">CLIENTES</span>
+          <div class="agency-client-index__links">
+            ${clientNavHtml}
+          </div>
+        </nav>
+      </section>
+
+      <!-- BLOQUES 2, 3 Y 4 — PAMPERO CATAMARCA, REHAU, CITA -->
+      <div class="agency-clients" id="projWorks">
+        ${clientes
+          .map(
+            (client, idx) => `
+            <section class="agency-client" id="client-${escapeHtml(client.id)}" aria-labelledby="clientTitle-${escapeHtml(client.id)}">
+              <header class="agency-client__header">
+                <div class="agency-client__meta">
+                  <span class="agency-client__index">${String(idx + 1).padStart(2, '0')}</span>
+                  <span class="agency-client__sub">${escapeHtml(client.subtitulo || '')}</span>
+                </div>
+                <h3 class="agency-client__title" id="clientTitle-${escapeHtml(client.id)}">${escapeHtml(client.nombre)}</h3>
+                ${client.descripcion ? `<p class="agency-client__desc">${escapeHtml(client.descripcion)}</p>` : ''}
+              </header>
+
+              <div class="agency-client__units">
+                ${(client.unidades || []).map((unit) => renderAgencyUnit(unit, client.nombre)).join('')}
+              </div>
+            </section>
+          `
+          )
+          .join('')}
+      </div>
+
+      <!-- NAVEGACIÓN FINAL ENTRE MARCAS -->
+      <section class="proj-switcher" id="projSwitcher" aria-label="Navegar a otra marca">
+        <div class="proj-section-label">
+          <span>SIGUIENTE MARCA</span>
+          <span>PROYECTOS DESTACADOS (07)</span>
+        </div>
+
+        <div class="proj-switcher__grid">
+          <button type="button" class="proj-switch-card" data-switch-brand="${escapeHtml(adjacent.prev.slug)}" data-switch-dir="-1">
+            <span class="proj-switch-card__dir">← ANTERIOR</span>
+            <span class="proj-switch-card__name">${escapeHtml(adjacent.prev.name)}</span>
+          </button>
+
+          <button type="button" class="proj-switch-card proj-switch-card--next" data-switch-brand="${escapeHtml(adjacent.next.slug)}" data-switch-dir="1">
+            <span class="proj-switch-card__dir">SIGUIENTE →</span>
+            <span class="proj-switch-card__name">${escapeHtml(adjacent.next.name)}</span>
+          </button>
+        </div>
+
+        <div class="proj-switcher__return">
+          <button type="button" class="btn-editorial btn-editorial--light" data-close-project>
+            <span>VOLVER AL PORTAFOLIO</span>
+            <span aria-hidden="true">↑</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
 export function renderBrandPageHtml(brand, adjacent) {
+  if (brand.layout === 'agency-case') {
+    return renderAgencyCaseHtml(brand, adjacent);
+  }
   const disciplines = getUniqueDisciplines(brand);
   const works = brand.trabajos || [];
 

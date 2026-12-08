@@ -1,17 +1,22 @@
 /* ==========================================================================
    MARCA 02 — PLUXI
-   Arquetipo visual: kinetic-studio (Agencia dinámica, ritmo de campaña y animación)
+   Caso de estudio de agencia (fondo liso uniforme, presentación editorial limpia)
+   Para sumar imágenes: guardá los archivos en la carpeta del cliente y agregá
+   objetos { src: '/assets/brands/pluxi/.../archivo.jpg', alt: 'Descripción' }
+   dentro del array `items` de cada categoría.
    ========================================================================== */
 
 export default {
   slug: 'pluxi',
   index: '02',
   name: 'PLUXI',
-  layout: 'kinetic-studio',
-  context: 'Experiencia en Agencia — Pluxi',
+  layout: 'agency-case',
+  role: 'DISEÑADOR GRÁFICO',
+  context: 'Agencia de Marketing Digital',
   intro:
-    'Producción creativa multidisciplinaria dentro de Pluxi, combinando diseño gráfico, publicidad digital y animación gráfica para responder a dinámicas de agencia con foco en impacto visual y estrategia.',
-  logo: null, // Ej: '/assets/brands/pluxi/logo.svg'
+    'Pluxi es una agencia de marketing digital enfocada en el desarrollo de estrategias y comunicación visual para marcas. Dentro de la agencia me desempeño en el desarrollo de piezas gráficas y contenidos visuales adaptados a las necesidades y plataformas de cada cliente.',
+  logo: null, // Logo de portada en Selected Works
+  caseLogo: '/assets/experience/pluxi.png',
   logoSvg: `
     <svg class="logo-placeholder" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <rect x="1" y="1" width="178" height="62" rx="2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.45" />
@@ -21,101 +26,134 @@ export default {
       <line x1="102" y1="20" x2="78" y2="44" stroke="currentColor" stroke-width="1" opacity="0.5" />
     </svg>
   `,
-  heroMedia: {
-    type: 'video',
-    src: null,
-    ratio: '16/9',
-    label: 'PRESENTACIÓN DE AGENCIA // PLUXI',
-    hint: '/assets/brands/pluxi/video-portada.mp4',
-  },
-  trabajos: [
+  socials: [
     {
-      id: 'pluxi-campanas',
-      numero: '01',
-      nombre: 'Campaña Creativa Digital',
-      disciplina: 'Campañas publicitarias',
-      contexto:
-        'Espacio listo para detallar el encargo y el punto de partida de una campaña desarrollada en el entorno de agencia.',
-      objetivo:
-        'Captar atención inmediata en entornos digitales traduciendo la propuesta de valor en piezas directas y memorables.',
-      conceptoCreativo:
-        'Espacio reservado para explicar la idea rectora, el tono visual y los recursos gráficos elegidos.',
-      desarrollo:
-        'Espacio preparado para mostrar la bajada de campaña a distintos formatos estáticos y en movimiento.',
-      piezasFinales: [
-        'Imagen clave de campaña',
-        'Serie de piezas para pauta digital',
-        'Adaptaciones multiformato',
-      ],
-      galeria: [
-        { src: null, ratio: '16/9', label: 'IMAGEN CLAVE // CAMPAÑA', hint: '/assets/brands/pluxi/campana-01.jpg' },
-        { src: null, ratio: '1/1', label: 'ANUNCIO CUADRADO // 1:1', hint: '/assets/brands/pluxi/campana-02.jpg' },
-        { src: null, ratio: '1/1', label: 'VARIACIÓN CREATIVA', hint: '/assets/brands/pluxi/campana-03.jpg' },
-      ],
-      videos: [],
+      label: 'Instagram',
+      url: 'https://www.instagram.com/pluxi.mkt/',
+      kind: 'instagram',
     },
     {
-      id: 'pluxi-animacion',
-      numero: '02',
-      nombre: 'Piezas de Animación Gráfica',
-      disciplina: 'Animación gráfica',
-      contexto:
-        'Espacio reservado para contextualizar animaciones tipográficas, gráficos en movimiento y piezas dinámicas.',
-      objetivo:
-        'Potenciar el impacto de mensajes comerciales mediante ritmo, microanimaciones y transiciones limpias.',
-      conceptoCreativo:
-        'Espacio para definir la dirección de movimiento, tiempos y energía visual de la serie.',
-      desarrollo:
-        'Espacio para documentar bocetos visuales, composición en movimiento y versiones finales.',
-      piezasFinales: [
-        'Animaciones de producto y marca',
-        'Bucles animados para campañas',
-      ],
-      galeria: [
-        { src: null, ratio: '16/9', label: 'CUADRO DE ESTILO 01', hint: '/assets/brands/pluxi/animacion-01.jpg' },
-        { src: null, ratio: '16/9', label: 'CUADRO DE ESTILO 02', hint: '/assets/brands/pluxi/animacion-02.jpg' },
-      ],
-      videos: [
+      label: 'Sitio web',
+      url: 'https://pluxi.com.ar/',
+      kind: 'web',
+    },
+    {
+      label: 'LinkedIn',
+      url: 'https://www.linkedin.com/company/pluxi/posts/?feedView=all',
+      kind: 'linkedin',
+    },
+  ],
+  clientes: [
+    {
+      id: 'pampero',
+      nombre: 'PAMPERO CATAMARCA',
+      subtitulo: 'Cliente de Pluxi',
+      descripcion:
+        'Espacio reservado para presentar la línea visual y los contenidos gráficos desarrollados para Pampero Catamarca.',
+      unidades: [
         {
-          src: null,
-          embedUrl: null,
-          poster: null,
-          ratio: '16/9',
-          titulo: 'Animación gráfica — Pieza destacada',
-          hint: '/assets/brands/pluxi/animacion-principal.mp4',
-        },
-        {
-          src: null,
-          embedUrl: null,
-          poster: null,
-          ratio: '9/16',
-          titulo: 'Versión vertical para historias y videos cortos',
-          hint: '/assets/brands/pluxi/animacion-vertical.mp4',
+          id: 'pampero-general',
+          titulo: null,
+          categorias: [
+            {
+              id: 'posteos',
+              nombre: 'POSTEOS',
+              carpeta: '/assets/brands/pluxi/pampero/posteos/',
+              items: [],
+            },
+            {
+              id: 'carruseles',
+              nombre: 'CARRUSELES',
+              carpeta: '/assets/brands/pluxi/pampero/carruseles/',
+              items: [],
+            },
+            {
+              id: 'historias',
+              nombre: 'HISTORIAS',
+              carpeta: '/assets/brands/pluxi/pampero/historias/',
+              items: [],
+            },
+          ],
         },
       ],
     },
     {
-      id: 'pluxi-pauta',
-      numero: '03',
-      nombre: 'Sistema de Publicidad Digital',
-      disciplina: 'Publicidad digital',
-      contexto:
-        'Espacio listo para describir el ecosistema de anuncios y creatividades orientadas a canales pagos.',
-      objetivo:
-        'Alinear diseño y mensaje comercial para lograr lectura instantánea en los primeros segundos.',
-      conceptoCreativo:
-        'Espacio para explicar la jerarquía visual, contraste y claridad de los llamados a la acción.',
-      desarrollo:
-        'Espacio para mostrar variantes visuales y organización modular de anuncios.',
-      piezasFinales: [
-        'Anuncios estáticos de alto contraste',
-        'Formatos verticales para pauta',
+      id: 'rehau',
+      nombre: 'REHAU',
+      subtitulo: 'Cliente de Pluxi — Dos unidades de comunicación',
+      descripcion:
+        'Desarrollo de piezas gráficas diferenciadas según cada unidad de negocio y línea comunicacional de REHAU.',
+      unidades: [
+        {
+          id: 'rehau-climatizacion',
+          codigo: 'A',
+          titulo: 'REHAU CLIMATIZACIÓN DE HOGAR',
+          descripcion:
+            'Piezas visuales enfocadas en soluciones de climatización residencial.',
+          categorias: [
+            {
+              id: 'posteos',
+              nombre: 'POSTEOS',
+              carpeta: '/assets/brands/pluxi/rehau/climatizacion/posteos/',
+              items: [],
+            },
+            {
+              id: 'carruseles',
+              nombre: 'CARRUSELES',
+              carpeta: '/assets/brands/pluxi/rehau/climatizacion/carruseles/',
+              items: [],
+            },
+          ],
+        },
+        {
+          id: 'rehau-ventanas',
+          codigo: 'B',
+          titulo: 'REHAU VENTANAS',
+          descripcion:
+            'Piezas visuales orientadas a la línea de aberturas y ventanas.',
+          categorias: [
+            {
+              id: 'posteos',
+              nombre: 'POSTEOS',
+              carpeta: '/assets/brands/pluxi/rehau/ventanas/posteos/',
+              items: [],
+            },
+            {
+              id: 'carruseles',
+              nombre: 'CARRUSELES',
+              carpeta: '/assets/brands/pluxi/rehau/ventanas/carruseles/',
+              items: [],
+            },
+          ],
+        },
       ],
-      galeria: [
-        { src: null, ratio: '4/5', label: 'ANUNCIO // 4:5', hint: '/assets/brands/pluxi/anuncio-01.jpg' },
-        { src: null, ratio: '4/5', label: 'ANUNCIO VARIACIÓN B', hint: '/assets/brands/pluxi/anuncio-02.jpg' },
+    },
+    {
+      id: 'cita',
+      nombre: 'CITA',
+      subtitulo: 'Cliente de Pluxi',
+      descripcion:
+        'Espacio reservado para incorporar las piezas gráficas desarrolladas para CITA.',
+      unidades: [
+        {
+          id: 'cita-general',
+          titulo: null,
+          categorias: [
+            {
+              id: 'posteos',
+              nombre: 'POSTEOS',
+              carpeta: '/assets/brands/pluxi/cita/posteos/',
+              items: [],
+            },
+            {
+              id: 'carruseles',
+              nombre: 'CARRUSELES',
+              carpeta: '/assets/brands/pluxi/cita/carruseles/',
+              items: [],
+            },
+          ],
+        },
       ],
-      videos: [],
     },
   ],
 };
