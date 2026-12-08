@@ -43,8 +43,6 @@ export const MEDIA_MANIFEST = {
 
 export const VIDEO_MANIFEST = {
     "/assets/brands/macabi/videos/pauta-publicitaria/":  [
-                                                             "/assets/brands/macabi/videos/pauta-publicitaria/epic.mp4",
-                                                             "/assets/brands/macabi/videos/pauta-publicitaria/verano.mp4",
-                                                             "/assets/brands/macabi/videos/pauta-publicitaria/Video%20amia%20nisman%20memorandum.mp4"
+                                                             "/assets/brands/macabi/videos/pauta-publicitaria/publicidad%20final.mp4"
                                                          ]
 };
