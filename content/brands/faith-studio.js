@@ -12,6 +12,13 @@ export default {
   subtitle: 'Proyecto freelance · Desarrollo de identidad visual',
   intro: 'Desarrollo de identidad visual para Faith Studio, realizado como proyecto freelance.',
   carpeta: '/assets/brands/faith-studio/',
+  socials: [
+    {
+      label: 'Instagram',
+      url: 'https://www.instagram.com/p/DbeLl3Cgc3M/',
+      kind: 'instagram',
+    },
+  ],
   logo: null,
   logoSvg: `
     <svg class="logo-placeholder" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">

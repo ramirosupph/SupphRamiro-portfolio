@@ -759,6 +759,7 @@ function renderAgencyCaseHtml(brand, adjacent) {
 
 function renderBrandManualHtml(brand, adjacent) {
   const plates = Array.isArray(brand.plates) ? brand.plates : [];
+  const socials = Array.isArray(brand.socials) ? brand.socials : [];
 
   const manualBodyHtml = plates.length
     ? `
@@ -803,6 +804,29 @@ function renderBrandManualHtml(brand, adjacent) {
           <p class="manual-hero__subtitle">${escapeHtml(brand.subtitle)}</p>
           <h2 class="agency-hero__title" id="projectTitle">${escapeHtml(brand.name)}</h2>
           <p class="manual-hero__intro">${escapeHtml(brand.intro)}</p>
+          ${
+            socials.length
+              ? `
+            <div class="agency-socials" aria-label="Redes sociales de ${escapeHtml(brand.name)}">
+              ${socials
+                .map(
+                  (soc) => `
+                  <a
+                    href="${escapeHtml(soc.url)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="agency-social-link"
+                  >
+                    ${renderSocialIconSvg(soc.kind)}
+                    <span>${escapeHtml(soc.label)}</span>
+                  </a>
+                `
+                )
+                .join('')}
+            </div>
+          `
+              : ''
+          }
         </div>
       </section>
 
