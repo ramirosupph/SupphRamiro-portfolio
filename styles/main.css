@@ -1559,43 +1559,38 @@ main#top {
   color: var(--accent);
 }
 
-.tool-row__plus {
-  position: relative;
+.tool-row__chevron {
   flex-shrink: 0;
-  width: 14px;
-  height: 14px;
+  width: 24px;
+  height: 24px;
+  display: inline-grid;
+  place-items: center;
+  color: #ffffff;
+  transition: transform 0.35s var(--ease-expo), color 0.25s ease;
 }
 
-.tool-row__plus::before,
-.tool-row__plus::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  background-color: var(--accent);
-  transition: transform 0.35s var(--ease-expo), opacity 0.25s ease;
+.tool-row__chevron svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 0.38s var(--ease-expo);
 }
 
-.tool-row__plus::before {
-  width: 12px;
-  height: 1.5px;
-  transform: translate(-50%, -50%);
+.tool-row__toggle:hover .tool-row__chevron {
+  transform: translateY(2px);
 }
 
-.tool-row__plus::after {
-  width: 1.5px;
-  height: 12px;
-  transform: translate(-50%, -50%);
+.tool-row.is-open .tool-row__chevron svg {
+  transform: rotate(180deg);
 }
 
-.tool-row.is-open .tool-row__plus::after {
-  transform: translate(-50%, -50%) rotate(90deg);
-  opacity: 0;
+.tool-row.is-open .tool-row__toggle:hover .tool-row__chevron {
+  transform: translateY(-2px);
 }
 
-/* Desplegable suave de descripción por categoría */
+/* Desplegable suave de descripción por categoría (ancho completo en Poppins Medium) */
 .tool-row__drawer {
   grid-column: 1 / -1;
+  width: 100%;
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
@@ -1611,17 +1606,21 @@ main#top {
 
 .tool-row__drawer-inner {
   overflow: hidden;
+  width: 100%;
 }
 
 .tool-row__desc {
-  margin: 0.35rem 0 0.25rem;
-  padding: 0.9rem 1.15rem;
+  width: 100%;
+  max-width: none;
+  margin: 0.45rem 0 0.25rem;
+  padding: 1rem 1.25rem;
   border-left: 2px solid var(--accent);
-  background-color: rgba(244, 242, 236, 0.04);
-  font-size: 0.9rem;
-  line-height: 1.65;
-  color: var(--ink-light-muted);
-  max-width: 78ch;
+  background-color: rgba(244, 242, 236, 0.045);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: rgba(244, 242, 236, 0.88);
 }
 
 .tool-group__idx {
