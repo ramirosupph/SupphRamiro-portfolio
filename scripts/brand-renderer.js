@@ -654,7 +654,7 @@ function renderAgencyCaseHtml(brand, adjacent) {
           <span class="agency-route">/proyectos/${escapeHtml(brand.slug)}</span>
         </div>
 
-        <div class="agency-hero__main">
+        <div class="agency-hero__main ${brand.phoneMockup ? 'agency-hero__main--with-phone' : ''}">
           <div class="agency-hero__identity">
             <div class="agency-hero__logo">${logoHtml}</div>
             <h2 class="agency-hero__title" id="projectTitle">${escapeHtml(brand.name)}</h2>
@@ -693,6 +693,20 @@ function renderAgencyCaseHtml(brand, adjacent) {
                 : ''
             }
           </div>
+          ${
+            brand.phoneMockup
+              ? `
+            <div class="agency-hero__phone">
+              <div class="phone-mockup">
+                <div class="phone-mockup__notch" aria-hidden="true"></div>
+                <div class="phone-mockup__screen">
+                  <img src="${escapeHtml(brand.phoneMockup)}" alt="Instagram de ${escapeHtml(brand.name)}" loading="lazy" decoding="async" />
+                </div>
+              </div>
+            </div>
+          `
+              : ''
+          }
         </div>
 
         <nav class="agency-client-index" aria-label="Secciones de ${escapeHtml(brand.name)}">

@@ -4661,6 +4661,58 @@ main#top {
   gap: 1.75rem;
 }
 
+.agency-hero__main--with-phone .agency-hero__identity {
+  grid-column: 1 / span 4;
+}
+
+.agency-hero__main--with-phone .agency-hero__details {
+  grid-column: 5 / span 5;
+}
+
+.agency-hero__phone {
+  grid-column: 10 / span 3;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.phone-mockup {
+  position: relative;
+  width: 100%;
+  max-width: 235px;
+  padding: 9px;
+  border-radius: 30px;
+  background-color: #141414;
+  border: 2px solid #2c2c2c;
+  box-shadow:
+    0 24px 48px rgba(17, 17, 17, 0.24),
+    0 8px 18px rgba(17, 17, 17, 0.14);
+}
+
+.phone-mockup__notch {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 54px;
+  height: 14px;
+  border-radius: 999px;
+  background-color: #090909;
+  z-index: 2;
+}
+
+.phone-mockup__screen {
+  border-radius: 22px;
+  overflow: hidden;
+  background-color: #000000;
+}
+
+.phone-mockup__screen img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 .agency-role {
   display: flex;
   flex-direction: column;
@@ -5244,9 +5296,16 @@ main#top {
   }
 
   .agency-hero__identity,
-  .agency-hero__details {
+  .agency-hero__details,
+  .agency-hero__phone,
+  .agency-hero__main--with-phone .agency-hero__identity,
+  .agency-hero__main--with-phone .agency-hero__details {
     grid-column: 1 / -1;
     min-width: 0;
+  }
+
+  .agency-hero__phone {
+    justify-content: center;
   }
 }
 
