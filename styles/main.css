@@ -974,8 +974,25 @@ main#top {
 .portrait-frame:hover .portrait-frame__corners span:nth-child(4) { transform: translate(3px, 3px); }
 
 .portrait-frame--has-photo {
-  padding: 0.9rem;
+  padding: 0;
   gap: 0;
+  border: none;
+  background-color: transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow:
+    0 14px 34px rgba(17, 17, 17, 0.14),
+    0 4px 12px rgba(17, 17, 17, 0.08);
+  transition:
+    transform 0.55s var(--ease-expo),
+    box-shadow 0.55s var(--ease-expo);
+}
+
+.portrait-frame--has-photo:hover {
+  transform: scale(1.028) translateY(-4px);
+  box-shadow:
+    0 28px 58px rgba(17, 17, 17, 0.24),
+    0 10px 24px rgba(17, 17, 17, 0.12);
 }
 
 .portrait-frame__media {
@@ -985,7 +1002,7 @@ main#top {
   width: 100%;
   min-height: 0;
   overflow: hidden;
-  background-color: var(--bg-paper-soft);
+  background-color: transparent;
 }
 
 .portrait-frame__img {
@@ -993,11 +1010,15 @@ main#top {
   height: 100%;
   object-fit: cover;
   object-position: center 18%;
-  transition: transform 0.7s var(--ease-expo);
+  filter: brightness(1.06) contrast(1.04) saturate(1.05);
+  transition:
+    transform 0.65s var(--ease-expo),
+    filter 0.45s ease;
 }
 
-.portrait-frame:hover .portrait-frame__img {
-  transform: scale(1.03);
+.portrait-frame--has-photo:hover .portrait-frame__img {
+  transform: scale(1.02);
+  filter: brightness(1.09) contrast(1.05) saturate(1.06);
 }
 
 .portrait-frame__corners {
