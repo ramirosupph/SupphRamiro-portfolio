@@ -5174,32 +5174,32 @@ main#top {
 }
 
 .manual-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(1.25rem, 2.5vw, 2.25rem);
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  box-shadow:
+    0 12px 32px rgba(17, 17, 17, 0.14),
+    0 3px 8px rgba(17, 17, 17, 0.08);
 }
 
 .manual-plate {
   margin: 0;
+  padding: 0;
 }
 
-.manual-plate--lead {
-  grid-column: 1 / -1;
+.manual-grid .agency-media__trigger {
+  box-shadow: none;
+  transform: none;
 }
 
-.manual-plate--pair {
-  grid-column: span 6;
+.manual-grid .agency-media__trigger:hover {
+  box-shadow: none;
+  transform: none;
 }
 
-@media (max-width: 760px) {
-  .manual-grid {
-    gap: 1rem;
-  }
-
-  .manual-plate--pair {
-    grid-column: 1 / -1;
-  }
+.manual-grid .agency-media__trigger:hover img {
+  transform: none;
 }
 
 .agency-video__play {
