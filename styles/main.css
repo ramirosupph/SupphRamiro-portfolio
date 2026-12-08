@@ -4687,6 +4687,14 @@ main#top {
   box-shadow:
     0 24px 48px rgba(17, 17, 17, 0.24),
     0 8px 18px rgba(17, 17, 17, 0.14);
+  transition: transform 0.45s var(--ease-expo), box-shadow 0.45s var(--ease-expo);
+}
+
+.phone-mockup:hover {
+  transform: translateY(-6px) rotate(-0.8deg) scale(1.015);
+  box-shadow:
+    0 32px 64px rgba(17, 17, 17, 0.28),
+    0 12px 24px rgba(17, 17, 17, 0.16);
 }
 
 .phone-mockup__notch {
