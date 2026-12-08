@@ -47,7 +47,7 @@ export default {
     {
       id: 'pampero',
       nombre: 'PAMPERO CATAMARCA',
-      logo: '/assets/logos/pampero.jpg',
+      logo: '/assets/logos/pampero.png',
       subtitulo: 'Cliente de Pluxi',
       descripcion:
         'Espacio reservado para presentar la línea visual y los contenidos gráficos desarrollados para Pampero Catamarca.',

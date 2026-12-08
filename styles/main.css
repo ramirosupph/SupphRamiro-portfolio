@@ -4811,9 +4811,9 @@ main#top {
 }
 
 .agency-client__logo img {
-  height: clamp(56px, 6.5vw, 84px);
+  height: clamp(92px, 10.5vw, 136px);
   width: auto;
-  max-width: 170px;
+  max-width: 260px;
   object-fit: contain;
   border-radius: 4px;
 }
@@ -4825,8 +4825,8 @@ main#top {
   }
 
   .agency-client__logo img {
-    height: 48px;
-    max-width: 110px;
+    height: 70px;
+    max-width: 150px;
   }
 }
 
