@@ -43,6 +43,10 @@ export const MEDIA_MANIFEST = {
 
 export const VIDEO_MANIFEST = {
     "/assets/brands/macabi/videos/pauta-publicitaria/":  [
-                                                             "/assets/brands/macabi/videos/pauta-publicitaria/publicidad%20final.mp4"
-                                                         ]
+                                                             "/assets/brands/macabi/videos/pauta-publicitaria/Dorot.mp4",
+                                                             "/assets/brands/macabi/videos/pauta-publicitaria/Socios%20final.mp4"
+                                                         ],
+    "/assets/brands/macabi/videos/redes-sociales/":  [
+                                                         "/assets/brands/macabi/videos/redes-sociales/Inauguramos%20Tel%20Nitzan.mp4"
+                                                     ]
 };
