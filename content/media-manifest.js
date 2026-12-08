@@ -6,6 +6,7 @@
 
 export const MEDIA_MANIFEST = {
     "/assets/brands/pluxi/pampero/historias/":  [
+                                                    "/assets/brands/pluxi/pampero/historias/H2-%20MD%20PAGO.png",
                                                     "/assets/brands/pluxi/pampero/historias/H5%20FINDE%20LARGO.png"
                                                 ]
 };
