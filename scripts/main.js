@@ -110,6 +110,7 @@ window.setInterval(updateBuenosAiresClock, 15000);
 --------------------------------------------------------------------------- */
 const header = document.getElementById('siteHeader');
 const landingShell = document.getElementById('landingShell');
+const welcomeBanner = document.getElementById('welcomeBanner');
 const scrollProgress = document.getElementById('scrollProgress');
 const worksSection = document.getElementById('work');
 const navLinks = document.querySelectorAll('.site-nav__link');
@@ -118,11 +119,19 @@ const sections = ['about', 'work', 'contact']
   .filter(Boolean);
 
 let scrollRafPending = false;
+let welcomeDismissed = false;
 
 function updateHeaderState() {
   if (!header) return;
   const scrollY = window.scrollY;
   header.classList.toggle('is-scrolled', scrollY > 24);
+
+  // Banner de bienvenida: aparece una sola vez y desaparece definitivamente al bajar
+  if (welcomeBanner && !welcomeDismissed && scrollY > 90) {
+    welcomeDismissed = true;
+    welcomeBanner.classList.add('is-dismissed');
+    welcomeBanner.setAttribute('aria-hidden', 'true');
+  }
 
   // Barra sutil de progreso de lectura (transform scaleX, 60fps)
   if (scrollProgress) {

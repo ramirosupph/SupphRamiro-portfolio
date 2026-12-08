@@ -838,8 +838,47 @@ a {
 /* ==========================================================================
    ABOUT ME — Composición Editorial Asimétrica
    ========================================================================== */
+main#top {
+  padding-top: var(--header-h);
+}
+
+/* Banner de bienvenida (solo al ingresar, desaparece al scrollear hacia abajo) */
+.welcome-banner {
+  width: 100%;
+  background-color: var(--accent);
+  color: #ffffff;
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.5s var(--ease-expo),
+    opacity 0.38s ease;
+}
+
+.welcome-banner.is-dismissed {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.welcome-banner__inner {
+  overflow: hidden;
+}
+
+.welcome-banner__text {
+  margin: 0;
+  padding: clamp(0.95rem, 1.8vw, 1.3rem) var(--gutter);
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.05rem, 1.85vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
 .about {
-  padding-top: calc(var(--header-h) + clamp(2.5rem, 5vw, 4rem));
+  padding-top: clamp(2.25rem, 4.5vw, 3.5rem);
   padding-bottom: clamp(5rem, 10vw, 8.5rem);
   background-color: var(--bg-paper);
 }
