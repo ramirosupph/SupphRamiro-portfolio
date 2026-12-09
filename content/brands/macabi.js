@@ -52,7 +52,6 @@ export default {
       unidades: [
         {
           id: 'macabi-campanas',
-          codigo: 'A',
           titulo: 'CAMPAÑAS',
           descripcion: 'Campañas de comunicación institucional.',
           categorias: [
@@ -81,7 +80,6 @@ export default {
         },
         {
           id: 'macabi-piezas-individuales',
-          codigo: 'B',
           titulo: 'PIEZAS INDIVIDUALES',
           descripcion: 'Diseños y piezas gráficas individuales fuera de campaña.',
           categorias: [
@@ -170,7 +168,6 @@ export default {
       unidades: [
         {
           id: 'macabi-videos-redes',
-          codigo: 'A',
           titulo: 'REDES SOCIALES',
           descripcion: 'Videos realizados para las redes sociales de Macabi.',
           categorias: [
@@ -185,7 +182,6 @@ export default {
         },
         {
           id: 'macabi-videos-pauta',
-          codigo: 'B',
           titulo: 'PAUTA PUBLICITARIA',
           descripcion: 'Videos y piezas audiovisuales para campañas de publicidad y pauta digital.',
           categorias: [
