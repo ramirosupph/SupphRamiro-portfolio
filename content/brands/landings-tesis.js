@@ -18,6 +18,7 @@ export default {
   introNote:
     'Tenés la posibilidad de interactuar con las landing pages directamente desde este link o abrirlas en una pestaña nueva apretando el botón ABRIR.',
   logo: null,
+  caseLogo: '/assets/education/escuela-da-vinci.png',
   logoSvg: `
     <svg class="logo-placeholder" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <rect x="1" y="1" width="178" height="62" rx="2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.45" />
