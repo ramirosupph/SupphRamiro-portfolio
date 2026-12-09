@@ -867,30 +867,35 @@ function renderBrandManualHtml(brand, adjacent) {
     `
     : '';
 
+  const renderPlateHtml = (plate) => `
+    <figure class="manual-plate">
+      <button
+        type="button"
+        class="agency-media__trigger"
+        data-media-preview="image"
+        data-media-src="${escapeHtml(plate.src)}"
+        data-media-title="${escapeHtml(plate.alt)}"
+        data-media-sub="${escapeHtml(brand.name)} · MANUAL DE MARCA"
+      >
+        <img src="${escapeHtml(plate.src)}" alt="${escapeHtml(plate.alt)}" loading="lazy" decoding="async" />
+      </button>
+    </figure>
+  `;
+
+  let manualGridInner = '';
+  if (brand.slug === 'tecnologia-m' && plates.length >= 3) {
+    const trioPlates = plates.filter((p) => /\/(14|15|16)\.(png|jpe?g|webp)$/i.test(p.src));
+    const stackPlates = plates.filter((p) => !/\/(14|15|16)\.(png|jpe?g|webp)$/i.test(p.src));
+    manualGridInner = `
+      ${stackPlates.map(renderPlateHtml).join('')}
+      ${trioPlates.length ? `<div class="manual-trio">${trioPlates.map(renderPlateHtml).join('')}</div>` : ''}
+    `;
+  } else {
+    manualGridInner = plates.map(renderPlateHtml).join('');
+  }
+
   const manualBodyHtml = plates.length
-    ? `
-      <div class="manual-grid">
-        ${plates
-          .map((plate, i) => {
-            const isLead = i % 3 === 0;
-            return `
-              <figure class="manual-plate ${isLead ? 'manual-plate--lead' : 'manual-plate--pair'}">
-                <button
-                  type="button"
-                  class="agency-media__trigger"
-                  data-media-preview="image"
-                  data-media-src="${escapeHtml(plate.src)}"
-                  data-media-title="${escapeHtml(plate.alt)}"
-                  data-media-sub="${escapeHtml(brand.name)} · MANUAL DE MARCA"
-                >
-                  <img src="${escapeHtml(plate.src)}" alt="${escapeHtml(plate.alt)}" loading="lazy" decoding="async" />
-                </button>
-              </figure>
-            `;
-          })
-          .join('')}
-      </div>
-    `
+    ? `<div class="manual-grid">${manualGridInner}</div>`
     : `
       <div class="agency-empty-slot">
         <p class="agency-empty-slot__title">Manual de marca preparado para incorporar las láminas originales</p>
