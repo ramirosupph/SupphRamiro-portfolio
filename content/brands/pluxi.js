@@ -127,6 +127,7 @@ export default {
     {
       id: 'cita',
       nombre: 'CITA',
+      logo: '/assets/logos/cita.jpg',
       subtitulo: '',
       descripcion:
         'Espacio reservado para incorporar las piezas gráficas desarrolladas para CITA.',
