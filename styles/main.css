@@ -5540,9 +5540,9 @@ main#top {
 }
 
 .manual-hero__logo-item {
-  height: clamp(72px, 8vw, 110px);
+  height: clamp(144px, 16vw, 220px);
   width: auto;
-  max-width: 180px;
+  max-width: 340px;
   object-fit: contain;
   border-radius: 6px;
 }
