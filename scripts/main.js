@@ -1058,3 +1058,22 @@ const initialSlug = getSlugFromLocation();
 if (initialSlug) {
   openProject(initialSlug, { pushHistory: false, immediate: true });
 }
+
+/* Formulario de contacto rápido */
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(contactForm);
+    const nombre = String(data.get('nombre') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const telefono = String(data.get('telefono') || '').trim();
+    const proyecto = String(data.get('proyecto') || '').trim();
+    const subject = encodeURIComponent(`Consulta de ${nombre} — Portfolio`);
+    const body = encodeURIComponent(
+      `Nombre: ${nombre}\nEmail: ${email}\nTeléfono: ${telefono || 'No especificado'}\n\nTrabajo de interés:\n${proyecto}`
+    );
+    window.location.href = `mailto:rami2001supph@gmail.com?subject=${subject}&body=${body}`;
+    contactForm.reset();
+  });
+}

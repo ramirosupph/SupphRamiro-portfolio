@@ -843,13 +843,37 @@
           </div>
         </div>
 
-        <div class="contact__hero reveal">
-          <h2 class="contact__title" id="contactTitle">
-            ¿TENÉS UN PROYECTO EN MENTE<span class="accent-dot">?</span>
-          </h2>
-          <p class="contact__subtitle">
-            Contactame. Estoy disponible para que trabajemos juntos.
-          </p>
+        <div class="contact__split reveal">
+          <div class="contact__hero">
+            <h2 class="contact__title" id="contactTitle">
+              ¿TENÉS UN PROYECTO EN MENTE<span class="accent-dot">?</span>
+            </h2>
+            <p class="contact__subtitle">
+              Contactame. Estoy disponible para que trabajemos juntos.
+            </p>
+          </div>
+
+          <form class="contact-form-box" id="contactForm">
+            <div class="contact-form__row">
+              <div class="contact-form__field">
+                <label for="cfNombre">NOMBRE</label>
+                <input type="text" id="cfNombre" name="nombre" placeholder="Tu nombre" required />
+              </div>
+              <div class="contact-form__field">
+                <label for="cfTelefono">TELÉFONO</label>
+                <input type="tel" id="cfTelefono" name="telefono" placeholder="+54 9 11 ..." />
+              </div>
+            </div>
+            <div class="contact-form__field">
+              <label for="cfEmail">EMAIL</label>
+              <input type="email" id="cfEmail" name="email" placeholder="tu@email.com" required />
+            </div>
+            <div class="contact-form__field">
+              <label for="cfProyecto">¿QUÉ TRABAJO TE INTERESA?</label>
+              <textarea id="cfProyecto" name="proyecto" rows="3" placeholder="Contame brevemente sobre tu proyecto..." required></textarea>
+            </div>
+            <button type="submit" class="contact-form__submit">ENVIAR CONSULTA</button>
+          </form>
         </div>
 
         <div class="contact__grid contact__grid--three reveal">
