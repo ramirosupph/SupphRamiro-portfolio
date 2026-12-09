@@ -4796,6 +4796,20 @@ main#top {
   border-bottom: 1px solid var(--pw-line);
 }
 
+.agency-client-index__badge {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background-color: var(--pw-accent);
+  padding: 0.35rem 0.75rem;
+  border-radius: 3px;
+  line-height: 1;
+}
+
 .agency-client-index__links {
   display: flex;
   flex-wrap: wrap;

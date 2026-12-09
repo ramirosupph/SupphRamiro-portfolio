@@ -709,7 +709,7 @@ function renderAgencyCaseHtml(brand, adjacent) {
         </div>
 
         <nav class="agency-client-index" aria-label="Secciones de ${escapeHtml(brand.name)}">
-          <span class="agency-detail-label">${escapeHtml(brand.indexLabel || 'CLIENTES')}</span>
+          <span class="agency-client-index__badge">${escapeHtml(brand.indexLabel || 'CLIENTES')}:</span>
           <div class="agency-client-index__links">
             ${clientNavHtml}
           </div>
