@@ -4826,31 +4826,30 @@ main#top {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.45rem;
   width: 100%;
-  max-width: 310px;
   margin-top: 0.5rem;
 }
 
 .agency-hero__palette-card {
   display: flex;
   align-items: flex-end;
-  padding: 0.45rem;
+  padding: 0.5rem;
   border-radius: 6px;
   border: 1px solid rgba(17, 17, 17, 0.12);
   color: #ffffff;
   font-family: var(--font-body);
-  font-size: 0.62rem;
+  font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .agency-hero__palette-card.is-tall {
-  height: 76px;
+  height: 112px;
 }
 
 .agency-hero__palette-card.is-flat {
   grid-column: span 2;
-  height: 36px;
+  height: 46px;
   align-items: center;
 }
 
