@@ -88,7 +88,23 @@ export const MEDIA_MANIFEST = {
                                                             "/assets/brands/pluxi/rehau/ventanas/carruseles/Synego%20espa%C3%B1ol.jpg",
                                                             "/assets/brands/pluxi/rehau/ventanas/carruseles/Synego%20portugues.jpg",
                                                             "/assets/brands/pluxi/rehau/ventanas/carruseles/Ventanas%20passivhaus.jpg"
-                                                        ]
+                                                        ],
+    "/assets/brands/tecnologia-m/":  [
+                                         "/assets/brands/tecnologia-m/1.jpg",
+                                         "/assets/brands/tecnologia-m/2.jpg",
+                                         "/assets/brands/tecnologia-m/3.jpg",
+                                         "/assets/brands/tecnologia-m/4.jpg",
+                                         "/assets/brands/tecnologia-m/5.jpg",
+                                         "/assets/brands/tecnologia-m/6.jpg",
+                                         "/assets/brands/tecnologia-m/7.jpg",
+                                         "/assets/brands/tecnologia-m/8.jpg",
+                                         "/assets/brands/tecnologia-m/9.jpg",
+                                         "/assets/brands/tecnologia-m/10.jpg",
+                                         "/assets/brands/tecnologia-m/11.jpg",
+                                         "/assets/brands/tecnologia-m/12.jpg",
+                                         "/assets/brands/tecnologia-m/13.jpg",
+                                         "/assets/brands/tecnologia-m/14.png"
+                                     ]
 };
 
 export const VIDEO_MANIFEST = {
