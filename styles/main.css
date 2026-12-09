@@ -2444,6 +2444,13 @@ main#top {
   z-index: 2;
 }
 
+.brand-card--triptych .brand-card__name {
+  font-size: clamp(1.1rem, 1.55vw, 1.45rem);
+  font-weight: 700;
+  text-transform: none;
+  line-height: 1.15;
+}
+
 .brand-card--triptych:hover .brand-card__name,
 .brand-card--triptych:focus-visible .brand-card__name {
   color: var(--ink-light);
@@ -4525,6 +4532,13 @@ main#top {
   z-index: 2;
 }
 
+.brand-card--triptych .brand-card__name {
+  font-size: clamp(1.1rem, 1.55vw, 1.45rem);
+  font-weight: 700;
+  text-transform: none;
+  line-height: 1.15;
+}
+
 .brand-card--triptych:hover .brand-card__name,
 .brand-card--triptych:focus-visible .brand-card__name {
   color: var(--ink-light);
@@ -5857,6 +5871,13 @@ main#top {
 
 .brand-card--triptych .brand-card__surface {
   z-index: 2;
+}
+
+.brand-card--triptych .brand-card__name {
+  font-size: clamp(1.1rem, 1.55vw, 1.45rem);
+  font-weight: 700;
+  text-transform: none;
+  line-height: 1.15;
 }
 
 .brand-card--triptych:hover .brand-card__name,
