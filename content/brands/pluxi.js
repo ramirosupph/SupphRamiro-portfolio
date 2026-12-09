@@ -90,7 +90,6 @@ export default {
       unidades: [
         {
           id: 'rehau-climatizacion',
-          codigo: 'A',
           titulo: 'REHAU CLIMATIZACIÓN DE HOGAR',
           descripcion:
             'Piezas visuales enfocadas en soluciones de climatización residencial.',
@@ -111,7 +110,6 @@ export default {
         },
         {
           id: 'rehau-ventanas',
-          codigo: 'B',
           titulo: 'REHAU VENTANAS',
           descripcion:
             'Piezas visuales orientadas a la línea de aberturas y ventanas.',
