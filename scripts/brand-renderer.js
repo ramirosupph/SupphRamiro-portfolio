@@ -772,7 +772,7 @@ function renderAgencyCaseHtml(brand, adjacent) {
                     <h3 class="agency-client__title" id="clientTitle-${escapeHtml(client.id)}">${escapeHtml(client.nombre)}</h3>
                     ${
                       embedUrl
-                        ? `<a href="${escapeHtml(embedUrl)}" target="_blank" rel="noopener noreferrer" class="agency-client__ext-btn">ABRIR ↗</a>`
+                        ? `<a href="${escapeHtml(embedUrl)}" target="_blank" rel="noopener noreferrer" class="agency-client__ext-btn">ABRIR</a>`
                         : ''
                     }
                   </div>
