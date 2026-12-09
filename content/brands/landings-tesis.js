@@ -14,7 +14,7 @@ export default {
   hideNumbers: true,
   context: 'Escuela Da Vinci · Tesis',
   intro:
-    'Desarrollo de tres landing pages como parte del proyecto de tesis en Escuela Da Vinci: Desborde, Vanguard y Vértice.',
+    'Desarrollo de tres landing pages para la entrega de la tesis. Una sobre agencia digital, otra estilo E Commerce y otra de carácter libre.',
   logo: null,
   logoSvg: `
     <svg class="logo-placeholder" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -37,6 +37,7 @@ export default {
             {
               id: 'desborde',
               nombre: 'DESBORDE',
+              embedUrl: 'https://desborde-virid.vercel.app/',
               carpeta: '/assets/brands/landings-tesis/desborde/',
               items: [],
             },
@@ -57,6 +58,7 @@ export default {
             {
               id: 'vanguard',
               nombre: 'VANGUARD',
+              embedUrl: 'https://e-commerce-five-omega-76.vercel.app/',
               carpeta: '/assets/brands/landings-tesis/vanguard/',
               items: [],
             },
@@ -77,6 +79,7 @@ export default {
             {
               id: 'vertice',
               nombre: 'VÉRTICE',
+              embedUrl: 'https://ladingconheader.vercel.app/',
               carpeta: '/assets/brands/landings-tesis/vertice/',
               items: [],
             },

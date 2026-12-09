@@ -1909,6 +1909,71 @@ main#top {
   border-color: var(--line-light);
 }
 
+/* Marcos interactivos en vivo para LANDINGS - TESIS */
+.live-embed-frame {
+  width: 100%;
+  border: 1px solid rgba(17, 17, 17, 0.14);
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow:
+    0 16px 40px rgba(17, 17, 17, 0.14),
+    0 4px 12px rgba(17, 17, 17, 0.08);
+}
+
+.live-embed-frame__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 1rem;
+  background-color: #f5f5f3;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.1);
+}
+
+.live-embed-frame__dots {
+  display: inline-flex;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.live-embed-frame__dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background-color: rgba(17, 17, 17, 0.18);
+}
+
+.live-embed-frame__url {
+  font-size: 0.76rem;
+  color: var(--pw-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.live-embed-frame__ext {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--pw-ink);
+  transition: color 0.25s ease;
+}
+
+.live-embed-frame__ext:hover {
+  color: var(--pw-accent);
+}
+
+.live-embed-frame__iframe {
+  display: block;
+  width: 100%;
+  height: clamp(540px, 72vh, 780px);
+  border: 0;
+  background-color: #ffffff;
+}
+
 /* Capa de barrido editorial al hacer hover */
 .brand-card::before {
   content: '';

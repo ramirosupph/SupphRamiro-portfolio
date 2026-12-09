@@ -476,6 +476,32 @@ function renderSocialIconSvg(kind) {
 }
 
 function renderAgencyCategoryMedia(category, clientName, unitTitle) {
+  if (category.embedUrl) {
+    return `
+      <div class="live-embed-frame">
+        <div class="live-embed-frame__bar">
+          <span class="live-embed-frame__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="live-embed-frame__url">${escapeHtml(category.embedUrl)}</span>
+          <a
+            href="${escapeHtml(category.embedUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="live-embed-frame__ext"
+          >
+            ABRIR ↗
+          </a>
+        </div>
+        <iframe
+          src="${escapeHtml(category.embedUrl)}"
+          title="${escapeHtml(clientName)}"
+          class="live-embed-frame__iframe"
+          loading="lazy"
+          allow="autoplay; fullscreen; clipboard-write"
+        ></iframe>
+      </div>
+    `;
+  }
+
   const items = Array.isArray(category.items) ? category.items : [];
   const subLabel = unitTitle ? `${clientName} · ${unitTitle}` : clientName;
   const isVideo = category.mediaType === 'video';
