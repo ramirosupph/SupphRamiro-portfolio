@@ -4882,11 +4882,12 @@ main#top {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
+  margin-top: -0.45rem;
 }
 
 .agency-palette-swatch {
   display: inline-block;
-  width: 34px;
+  width: 68px;
   height: 16px;
   border-radius: 2px;
   border: 1px solid rgba(17, 17, 17, 0.14);
