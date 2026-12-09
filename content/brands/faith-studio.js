@@ -11,6 +11,9 @@ export default {
   layout: 'brand-manual',
   subtitle: 'Proyecto freelance · Desarrollo de identidad visual',
   intro: 'Desarrollo de identidad visual para Faith Studio, realizado como proyecto freelance.',
+  partnerLogos: [
+    { src: '/assets/logos/faith-studio.png', alt: 'Logo Faith Studio' },
+  ],
   carpeta: '/assets/brands/faith-studio/',
   socials: [
     {
