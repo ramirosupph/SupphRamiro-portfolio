@@ -1814,12 +1814,76 @@ main#top {
   grid-column: span 7;
 }
 
+.brand-card--span-6 {
+  grid-column: span 6;
+}
+
 .brand-card--span-5 {
   grid-column: span 5;
 }
 
 .brand-card--span-4 {
   grid-column: span 4;
+}
+
+.brand-card--span-3 {
+  grid-column: span 3;
+}
+
+.works-groups {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 6vw, 4.75rem);
+}
+
+.works-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.works-group__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1rem, 1.55vw, 1.3rem);
+  letter-spacing: -0.015em;
+  color: var(--ink-light);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.brand-card__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.brand-card__sub {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-light-muted);
+  transition: color 0.4s var(--ease-expo);
+}
+
+.brand-card:hover .brand-card__sub,
+.brand-card:focus-visible .brand-card__sub {
+  color: rgba(17, 17, 17, 0.72);
+}
+
+.brand-card--empty {
+  cursor: default;
+}
+
+.brand-card--empty::before,
+.brand-card--empty::after {
+  display: none;
+}
+
+.brand-card--empty:hover {
+  border-color: var(--line-light);
 }
 
 /* Capa de barrido editorial al hacer hover */

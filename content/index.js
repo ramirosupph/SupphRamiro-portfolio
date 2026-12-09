@@ -10,6 +10,7 @@ import tecnologiaM from './brands/tecnologia-m.js';
 import faithStudio from './brands/faith-studio.js';
 import escuelaDaVinci from './brands/escuela-da-vinci.js';
 import capitanoAgency from './brands/capitano-agency.js';
+import kevingstonAltoPalermo from './brands/kevingston-alto-palermo.js';
 
 export const BRANDS = [
   macabi,
@@ -19,6 +20,7 @@ export const BRANDS = [
   faithStudio,
   escuelaDaVinci,
   capitanoAgency,
+  kevingstonAltoPalermo,
 ];
 
 export function getBrandBySlug(slug) {
