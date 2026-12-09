@@ -115,12 +115,6 @@ export default {
             'Piezas visuales orientadas a la línea de aberturas y ventanas.',
           categorias: [
             {
-              id: 'posteos',
-              nombre: 'POSTEOS',
-              carpeta: '/assets/brands/pluxi/rehau/ventanas/posteos/',
-              items: [],
-            },
-            {
               id: 'carruseles',
               nombre: 'CARRUSELES',
               carpeta: '/assets/brands/pluxi/rehau/ventanas/carruseles/',
