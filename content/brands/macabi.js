@@ -76,13 +76,6 @@ export default {
               carpeta: '/assets/brands/macabi/comunicacion-institucional/campanas/verano-2027/',
               items: [],
             },
-            {
-              id: 'rosh-2026',
-              nombre: 'ROSH 2026',
-              descripcion: 'Breve texto explicativo de la campaña Rosh 2026.',
-              carpeta: '/assets/brands/macabi/comunicacion-institucional/campanas/rosh-2026/',
-              items: [],
-            },
           ],
         },
         {
