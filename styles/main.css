@@ -5020,11 +5020,11 @@ main#top {
 
 .agency-tab {
   position: relative;
-  padding: 0.65rem 0;
+  padding: 0.85rem 0;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.8rem;
-  letter-spacing: 0.14em;
+  font-weight: 800;
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--pw-muted);
   transition: color 0.25s ease;
