@@ -128,6 +128,7 @@ export default {
       id: 'cita',
       nombre: 'CITA',
       logo: '/assets/logos/cita.jpg',
+      palette: ['#5e604b', '#b0714e', '#fee8d0', '#fffbf8'],
       subtitulo: '',
       descripcion:
         'Negocio dedicado al cuidado de salud integral de las personas mediante recetas saludables y tratamiento psicológico.',

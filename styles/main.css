@@ -4877,6 +4877,21 @@ main#top {
   min-width: 0;
 }
 
+.agency-client__palette {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.agency-palette-swatch {
+  display: inline-block;
+  width: 34px;
+  height: 16px;
+  border-radius: 2px;
+  border: 1px solid rgba(17, 17, 17, 0.14);
+}
+
 .agency-client__logo {
   flex-shrink: 0;
   display: flex;

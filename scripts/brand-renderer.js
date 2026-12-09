@@ -728,6 +728,20 @@ function renderAgencyCaseHtml(brand, adjacent) {
                     ${brand.hideNumbers ? '' : `<span class="agency-client__index">${String(idx + 1).padStart(2, '0')}</span>`}
                     <span class="agency-client__sub">${escapeHtml(client.subtitulo || '')}</span>
                   </div>
+                  ${
+                    Array.isArray(client.palette) && client.palette.length
+                      ? `
+                    <div class="agency-client__palette" aria-label="Paleta de colores de ${escapeHtml(client.nombre)}">
+                      ${client.palette
+                        .map(
+                          (hex) =>
+                            `<span class="agency-palette-swatch" style="background-color: ${escapeHtml(hex)};" title="${escapeHtml(hex)}"></span>`
+                        )
+                        .join('')}
+                    </div>
+                  `
+                      : ''
+                  }
                   <h3 class="agency-client__title" id="clientTitle-${escapeHtml(client.id)}">${escapeHtml(client.nombre)}</h3>
                   ${client.descripcion ? `<p class="agency-client__desc">${escapeHtml(client.descripcion)}</p>` : ''}
                 </div>
