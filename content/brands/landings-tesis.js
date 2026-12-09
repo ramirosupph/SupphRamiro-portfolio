@@ -15,8 +15,8 @@ export default {
   context: 'Escuela Da Vinci · Tesis',
   intro:
     'Desarrollo de tres landing pages para la entrega de la tesis. Una sobre agencia digital, otra estilo E Commerce y otra de carácter libre.',
-  introSecondary:
-    'Utilicé las herramientas de Claude, Antigravity, GitHub y Vercel para el desarrollo de las mismas.',
+  introSecondaryHtml:
+    'Utilicé las herramientas de <strong style="font-weight:600">Claude</strong>, <strong style="font-weight:600">Antigravity</strong>, <strong style="font-weight:600">GitHub</strong> y <strong style="font-weight:600">Vercel</strong> para el desarrollo de las mismas.',
   introNote:
     'Tenés la posibilidad de interactuar con las landing pages directamente desde este link o abrirlas en una pestaña nueva apretando el botón ABRIR.',
   logo: null,

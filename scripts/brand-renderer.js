@@ -686,9 +686,11 @@ function renderAgencyCaseHtml(brand, adjacent) {
 
             <p class="agency-hero__intro">${escapeHtml(brand.intro)}</p>
             ${
-              brand.introSecondary
-                ? `<p class="agency-hero__intro">${escapeHtml(brand.introSecondary)}</p>`
-                : ''
+              brand.introSecondaryHtml
+                ? `<p class="agency-hero__intro">${brand.introSecondaryHtml}</p>`
+                : brand.introSecondary
+                  ? `<p class="agency-hero__intro">${escapeHtml(brand.introSecondary)}</p>`
+                  : ''
             }
             ${
               brand.introNote
