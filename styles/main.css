@@ -1032,6 +1032,29 @@ main#top {
   transform: translateY(0);
 }
 
+.portrait-cv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 1.15rem;
+  padding: 0.95rem 1.5rem;
+  background-color: #111111;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: background-color 0.3s ease, transform 0.3s var(--ease-expo);
+}
+
+.portrait-cv-btn:hover {
+  background-color: var(--accent);
+  transform: translateY(-2px);
+}
+
 .portrait-frame__img {
   width: 100%;
   height: 100%;
