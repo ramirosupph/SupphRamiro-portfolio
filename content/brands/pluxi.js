@@ -130,7 +130,7 @@ export default {
       logo: '/assets/logos/cita.jpg',
       subtitulo: '',
       descripcion:
-        'Espacio reservado para incorporar las piezas gráficas desarrolladas para CITA.',
+        'Negocio dedicado al cuidado de salud integral de las personas mediante recetas saludables y tratamiento psicológico.',
       unidades: [
         {
           id: 'cita-general',
