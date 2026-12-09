@@ -57,6 +57,7 @@ export const MEDIA_MANIFEST = {
     "/assets/brands/pluxi/pampero/posteos/":  [
                                                   "/assets/brands/pluxi/pampero/posteos/bordados.png",
                                                   "/assets/brands/pluxi/pampero/posteos/Botas.png",
+                                                  "/assets/brands/pluxi/pampero/posteos/MATES.jpg",
                                                   "/assets/brands/pluxi/pampero/posteos/Post%20pampero.jpg",
                                                   "/assets/brands/pluxi/pampero/posteos/PP.jpg",
                                                   "/assets/brands/pluxi/pampero/posteos/Single%20-%20Gen%C3%A9rico.png",
