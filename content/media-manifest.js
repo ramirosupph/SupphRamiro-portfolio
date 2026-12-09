@@ -47,15 +47,18 @@ export const MEDIA_MANIFEST = {
                                                   "/assets/brands/pluxi/pampero/posteos/bordados.png",
                                                   "/assets/brands/pluxi/pampero/posteos/Botas.png",
                                                   "/assets/brands/pluxi/pampero/posteos/Post%20pampero.jpg",
+                                                  "/assets/brands/pluxi/pampero/posteos/PP.jpg",
                                                   "/assets/brands/pluxi/pampero/posteos/Single%20-%20Gen%C3%A9rico.png",
                                                   "/assets/brands/pluxi/pampero/posteos/Sucursales.png",
                                                   "/assets/brands/pluxi/pampero/posteos/Trajes.png"
                                               ],
     "/assets/brands/pluxi/rehau/climatizacion/carruseles/":  [
+                                                                 "/assets/brands/pluxi/rehau/climatizacion/carruseles/bomba%20-%20rehau.png",
                                                                  "/assets/brands/pluxi/rehau/climatizacion/carruseles/pisos.jpg"
                                                              ],
     "/assets/brands/pluxi/rehau/climatizacion/posteos/":  [
                                                               "/assets/brands/pluxi/rehau/climatizacion/posteos/calefaccion.png",
+                                                              "/assets/brands/pluxi/rehau/climatizacion/posteos/Decisiones.jpg",
                                                               "/assets/brands/pluxi/rehau/climatizacion/posteos/piso%20radiante.png",
                                                               "/assets/brands/pluxi/rehau/climatizacion/posteos/tuberia%201.png"
                                                           ],
