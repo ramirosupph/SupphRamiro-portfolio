@@ -4798,6 +4798,10 @@ main#top {
   filter: none;
 }
 
+.agency-hero__logo-img--compact {
+  height: clamp(32px, 3.75vw, 44px);
+}
+
 .agency-hero__title {
   margin: 0;
   font-family: var(--font-display);

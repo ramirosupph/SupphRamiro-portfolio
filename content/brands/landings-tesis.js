@@ -6,7 +6,7 @@
 export default {
   slug: 'landings-tesis',
   index: '09',
-  name: 'LANDINGS - TESIS',
+  name: 'LANDINGS TESIS',
   layout: 'institution-case',
   role: 'DISEÑO Y DESARROLLO DE LANDINGS',
   roleLabel: 'PROYECTO ACADÉMICO — ESCUELA DA VINCI',
