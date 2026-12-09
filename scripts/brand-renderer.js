@@ -846,7 +846,26 @@ function renderAgencyCaseHtml(brand, adjacent) {
 
 function renderBrandManualHtml(brand, adjacent) {
   const plates = Array.isArray(brand.plates) ? brand.plates : [];
+  const videos = Array.isArray(brand.videos) ? brand.videos : [];
   const socials = Array.isArray(brand.socials) ? brand.socials : [];
+
+  const videosHtml = videos.length
+    ? `
+      <div class="manual-videos">
+        ${videos
+          .map(
+            (vid) => `
+          <div class="tablet-mockup">
+            <div class="tablet-mockup__screen">
+              <video src="${escapeHtml(vid.src)}" controls playsinline preload="metadata"></video>
+            </div>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+    `
+    : '';
 
   const manualBodyHtml = plates.length
     ? `
@@ -939,8 +958,9 @@ function renderBrandManualHtml(brand, adjacent) {
 
       <section class="manual-showcase" id="projGallery" aria-label="Manual de marca de ${escapeHtml(brand.name)}">
         <div class="proj-section-label">
-          <span>MANUAL DE MARCA</span>
+          <span>${escapeHtml(brand.showcaseLabel || 'MANUAL DE MARCA')}</span>
         </div>
+        ${videosHtml}
         ${manualBodyHtml}
       </section>
 

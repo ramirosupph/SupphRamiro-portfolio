@@ -280,9 +280,16 @@ function resolveStandardBrand(brand) {
 function resolveBrandManual(brand) {
   const prefix = `/assets/brands/${brand.slug}/`;
   const plates = [];
+  const videos = [];
   getAllBrandFolderKeys(brand.slug).forEach((folderKey) => {
     getImagesInFolder(folderKey).forEach((src) => {
       plates.push({
+        src,
+        alt: `${brand.name} — ${formatFileTitle(src)}`,
+      });
+    });
+    getVideosInFolder(folderKey).forEach((src) => {
+      videos.push({
         src,
         alt: `${brand.name} — ${formatFileTitle(src)}`,
       });
@@ -292,6 +299,7 @@ function resolveBrandManual(brand) {
   return {
     ...brand,
     plates,
+    videos,
     carpeta: brand.carpeta || prefix,
   };
 }

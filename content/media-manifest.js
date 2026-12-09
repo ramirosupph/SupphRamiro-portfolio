@@ -93,7 +93,7 @@ export const MEDIA_MANIFEST = {
 
 export const VIDEO_MANIFEST = {
     "/assets/brands/kevingston-alto-palermo/":  [
-                                                    "/assets/brands/kevingston-alto-palermo/video%20general.mp4"
+                                                    "/assets/brands/kevingston-alto-palermo/Video%20IA.mp4"
                                                 ],
     "/assets/brands/macabi/videos/pauta-publicitaria/":  [
                                                              "/assets/brands/macabi/videos/pauta-publicitaria/Dorot.mp4",
