@@ -28,6 +28,15 @@ export const MEDIA_MANIFEST = {
                                          "/assets/brands/faith-studio/20.jpg",
                                          "/assets/brands/faith-studio/21.jpg"
                                      ],
+    "/assets/brands/kevingston-alto-palermo/":  [
+                                                    "/assets/brands/kevingston-alto-palermo/1.png",
+                                                    "/assets/brands/kevingston-alto-palermo/2%20(2).png",
+                                                    "/assets/brands/kevingston-alto-palermo/3.png",
+                                                    "/assets/brands/kevingston-alto-palermo/4.png",
+                                                    "/assets/brands/kevingston-alto-palermo/5.png",
+                                                    "/assets/brands/kevingston-alto-palermo/6.png",
+                                                    "/assets/brands/kevingston-alto-palermo/7.png"
+                                                ],
     "/assets/brands/pluxi/cita/carruseles/":  [
                                                   "/assets/brands/pluxi/cita/carruseles/Carru%20-%20cita%20oz.png",
                                                   "/assets/brands/pluxi/cita/carruseles/Carru%20-%20cita.png",
@@ -83,6 +92,9 @@ export const MEDIA_MANIFEST = {
 };
 
 export const VIDEO_MANIFEST = {
+    "/assets/brands/kevingston-alto-palermo/":  [
+                                                    "/assets/brands/kevingston-alto-palermo/video%20general.mp4"
+                                                ],
     "/assets/brands/macabi/videos/pauta-publicitaria/":  [
                                                              "/assets/brands/macabi/videos/pauta-publicitaria/Dorot.mp4",
                                                              "/assets/brands/macabi/videos/pauta-publicitaria/Socios%20final.mp4"
