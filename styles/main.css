@@ -6024,10 +6024,10 @@ main#top {
    BARRA DE LOGOS — CONFIARON EN MIS SERVICIOS
    ========================================================================== */
 .trusted-bar {
-  background-color: var(--bg-carbon);
-  color: var(--ink-light);
+  background-color: var(--accent);
+  color: #ffffff;
   padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
-  border-bottom: 1px solid var(--line-light);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   overflow: hidden;
 }
 
@@ -6035,10 +6035,10 @@ main#top {
   margin: 0 0 clamp(1.35rem, 2.5vw, 2rem);
   font-family: var(--font-display);
   font-size: 0.74rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ink-light-muted);
+  color: #ffffff;
   text-align: center;
 }
 
