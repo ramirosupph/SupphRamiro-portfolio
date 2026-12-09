@@ -84,6 +84,7 @@ export default {
       id: 'rehau',
       nombre: 'REHAU',
       logo: '/assets/logos/rehau.jpg',
+      palette: ['#37a58c', '#000000', '#dd0060'],
       subtitulo: '',
       descripcion:
         'Desarrollo de piezas gráficas estáticas para las cuentas oficiales de Rehau (empresa especializada en la producción y venta de artefactos y servicios para hogares) el cual se adapta a los países donde tiene sus clientes: Argentina, Brasil, Chile, Colombia y Uruguay.',
