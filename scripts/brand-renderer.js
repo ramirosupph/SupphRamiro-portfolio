@@ -482,14 +482,6 @@ function renderAgencyCategoryMedia(category, clientName, unitTitle) {
         <div class="live-embed-frame__bar">
           <span class="live-embed-frame__dots" aria-hidden="true"><span></span><span></span><span></span></span>
           <span class="live-embed-frame__url">${escapeHtml(category.embedUrl)}</span>
-          <a
-            href="${escapeHtml(category.embedUrl)}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="live-embed-frame__ext"
-          >
-            ABRIR ↗
-          </a>
         </div>
         <iframe
           src="${escapeHtml(category.embedUrl)}"
@@ -745,8 +737,11 @@ function renderAgencyCaseHtml(brand, adjacent) {
       <!-- BLOQUES 2, 3 Y 4 — PAMPERO CATAMARCA, REHAU, CITA -->
       <div class="agency-clients" id="projWorks">
         ${clientes
-          .map(
-            (client, idx) => `
+          .map((client, idx) => {
+            const embedUrl = (client.unidades || [])
+              .flatMap((u) => u.categorias || [])
+              .find((c) => c.embedUrl)?.embedUrl;
+            return `
             <section class="agency-client" id="client-${escapeHtml(client.id)}" aria-labelledby="clientTitle-${escapeHtml(client.id)}">
               <header class="agency-client__header ${client.logo ? 'agency-client__header--with-logo' : ''}">
                 <div class="agency-client__header-copy">
@@ -768,7 +763,14 @@ function renderAgencyCaseHtml(brand, adjacent) {
                   `
                       : ''
                   }
-                  <h3 class="agency-client__title" id="clientTitle-${escapeHtml(client.id)}">${escapeHtml(client.nombre)}</h3>
+                  <div class="agency-client__title-row">
+                    <h3 class="agency-client__title" id="clientTitle-${escapeHtml(client.id)}">${escapeHtml(client.nombre)}</h3>
+                    ${
+                      embedUrl
+                        ? `<a href="${escapeHtml(embedUrl)}" target="_blank" rel="noopener noreferrer" class="agency-client__ext-btn">ABRIR ↗</a>`
+                        : ''
+                    }
+                  </div>
                   ${client.descripcion ? `<p class="agency-client__desc">${escapeHtml(client.descripcion)}</p>` : ''}
                 </div>
                 ${
@@ -782,8 +784,8 @@ function renderAgencyCaseHtml(brand, adjacent) {
                 ${(client.unidades || []).map((unit) => renderAgencyUnit(unit, client.nombre)).join('')}
               </div>
             </section>
-          `
-          )
+          `;
+          })
           .join('')}
       </div>
 

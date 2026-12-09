@@ -5131,6 +5131,34 @@ main#top {
   color: var(--pw-ink);
 }
 
+.agency-client__title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.35rem;
+}
+
+.agency-client__ext-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 1.05rem;
+  background-color: var(--pw-accent);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  transition: background-color 0.25s ease, transform 0.25s var(--ease-expo);
+}
+
+.agency-client__ext-btn:hover {
+  background-color: #111111;
+  transform: translateY(-2px);
+}
+
 .agency-client__desc {
   margin: 0;
   font-size: 0.98rem;
