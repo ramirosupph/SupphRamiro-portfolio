@@ -4822,23 +4822,40 @@ main#top {
 }
 
 .agency-hero__palette-box {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  width: 100%;
+  max-width: 310px;
+  margin-top: 0.5rem;
+}
+
+.agency-hero__palette-card {
   display: flex;
-  flex-direction: column;
-  width: 112px;
-  height: 112px;
-  margin-top: 0.4rem;
+  align-items: flex-end;
+  padding: 0.45rem;
   border-radius: 6px;
-  overflow: hidden;
-  border: 1px solid rgba(17, 17, 17, 0.14);
-  box-shadow: 0 6px 18px rgba(17, 17, 17, 0.08);
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.agency-hero__palette-band.is-flat {
-  flex: 1 1 0;
+.agency-hero__palette-card.is-tall {
+  height: 76px;
 }
 
-.agency-hero__palette-band.is-tall {
-  flex: 2 1 0;
+.agency-hero__palette-card.is-flat {
+  grid-column: span 2;
+  height: 36px;
+  align-items: center;
+}
+
+.agency-hero__palette-card.is-dark-text {
+  color: #111111;
 }
 
 .agency-hero__details {

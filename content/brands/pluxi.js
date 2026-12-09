@@ -20,12 +20,12 @@ export default {
   caseLogo: '/assets/experience/pluxi.png',
   phoneMockup: '/assets/covers/pluxi-ig.jpg',
   heroPalette: [
-    { hex: '#000000', tall: false },
-    { hex: '#ffffff', tall: false },
-    { hex: '#1F106F', tall: true },
-    { hex: '#9317B5', tall: true },
-    { hex: '#FD317D', tall: true },
-    { hex: '#C37CF9', tall: true },
+    { hex: '#000000', name: 'Negro Pluxi', darkText: false, flat: false },
+    { hex: '#ffffff', name: 'Blanco', darkText: true, flat: false },
+    { hex: '#1F106F', name: 'Violeta Profundo', darkText: false, flat: false },
+    { hex: '#9317B5', name: 'Violeta Vibrante', darkText: false, flat: false },
+    { hex: '#C37CF9', name: 'Violeta Luz', darkText: true, flat: true },
+    { hex: '#FD317D', name: 'Rosa Cohete', darkText: false, flat: true },
   ],
   logoSvg: `
     <svg class="logo-placeholder" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">

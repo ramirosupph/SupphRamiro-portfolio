@@ -683,7 +683,7 @@ function renderAgencyCaseHtml(brand, adjacent) {
                 ${brand.heroPalette
                   .map(
                     (c) =>
-                      `<span class="agency-hero__palette-band ${c.tall ? 'is-tall' : 'is-flat'}" style="background-color: ${escapeHtml(c.hex)};" title="${escapeHtml(c.hex)}"></span>`
+                      `<div class="agency-hero__palette-card ${c.flat ? 'is-flat' : 'is-tall'} ${c.darkText ? 'is-dark-text' : ''}" style="background-color: ${escapeHtml(c.hex)};" title="${escapeHtml(c.name || c.hex)} — ${escapeHtml(c.hex)}"><span>${escapeHtml(c.hex)}</span></div>`
                   )
                   .join('')}
               </div>
