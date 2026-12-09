@@ -12,6 +12,7 @@ export default {
   role: 'DISEÑADOR MULTIMEDIAL',
   roleLabel: 'MI PARTICIPACIÓN — ÁREA DE COMUNICACIÓN',
   indexLabel: 'ÁREAS',
+  hideNumbers: true,
   context: 'Institución Social, Deportiva y Cultural',
   intro:
     'Institución social, cultural y deportiva ubicada en Buenos Aires, con sede central y campo de deportes. Mi rol fue el de diseñador multimedia, elaborando piezas gráficas y edición de videos para redes sociales y pauta publicitaria.',
@@ -162,8 +163,8 @@ export default {
     },
     {
       id: 'videos',
-      nombre: 'VIDEOS',
-      subtitulo: 'Área 04 — Producción audiovisual',
+      nombre: 'EDICIÓN DE VIDEOS',
+      subtitulo: 'Producción audiovisual',
       descripcion:
         'Piezas audiovisuales desarrolladas para los canales digitales y campañas de pauta de la institución.',
       unidades: [
@@ -193,6 +194,27 @@ export default {
               nombre: 'PAUTA PUBLICITARIA',
               mediaType: 'video',
               carpeta: '/assets/brands/macabi/videos/pauta-publicitaria/',
+              items: [],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'carteleria-y-afiches',
+      nombre: 'CARTELERÍA Y AFICHES',
+      subtitulo: 'Espacios físicos e impresos',
+      descripcion:
+        'Piezas gráficas de cartelería, señalética y afiches diseñados para los espacios físicos de la institución.',
+      unidades: [
+        {
+          id: 'macabi-carteleria',
+          titulo: null,
+          categorias: [
+            {
+              id: 'carteleria-y-afiches',
+              nombre: 'CARTELERÍA Y AFICHES',
+              carpeta: '/assets/brands/macabi/carteleria-y-afiches/',
               items: [],
             },
           ],

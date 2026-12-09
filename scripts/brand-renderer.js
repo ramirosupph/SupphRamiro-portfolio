@@ -638,7 +638,7 @@ function renderAgencyCaseHtml(brand, adjacent) {
     .map(
       (cli, idx) => `
       <button type="button" class="agency-index-link" data-project-jump="client-${escapeHtml(cli.id)}">
-        <span class="agency-index-link__num">${String(idx + 1).padStart(2, '0')}</span>
+        ${brand.hideNumbers ? '' : `<span class="agency-index-link__num">${String(idx + 1).padStart(2, '0')}</span>`}
         <span>${escapeHtml(cli.nombre)}</span>
       </button>
     `
@@ -725,7 +725,7 @@ function renderAgencyCaseHtml(brand, adjacent) {
               <header class="agency-client__header ${client.logo ? 'agency-client__header--with-logo' : ''}">
                 <div class="agency-client__header-copy">
                   <div class="agency-client__meta">
-                    <span class="agency-client__index">${String(idx + 1).padStart(2, '0')}</span>
+                    ${brand.hideNumbers ? '' : `<span class="agency-client__index">${String(idx + 1).padStart(2, '0')}</span>`}
                     <span class="agency-client__sub">${escapeHtml(client.subtitulo || '')}</span>
                   </div>
                   <h3 class="agency-client__title" id="clientTitle-${escapeHtml(client.id)}">${escapeHtml(client.nombre)}</h3>
