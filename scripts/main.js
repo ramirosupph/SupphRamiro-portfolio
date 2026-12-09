@@ -1059,21 +1059,56 @@ if (initialSlug) {
   openProject(initialSlug, { pushHistory: false, immediate: true });
 }
 
-/* Formulario de contacto rápido */
+/* Formulario de contacto rápido — envío directo a rami2001supph@gmail.com */
 const contactForm = document.getElementById('contactForm');
+const contactFormStatus = document.getElementById('contactFormStatus');
 if (contactForm) {
-  contactForm.addEventListener('submit', (e) => {
+  contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const submitBtn = contactForm.querySelector('.contact-form__submit');
     const data = new FormData(contactForm);
     const nombre = String(data.get('nombre') || '').trim();
     const email = String(data.get('email') || '').trim();
     const telefono = String(data.get('telefono') || '').trim();
     const proyecto = String(data.get('proyecto') || '').trim();
-    const subject = encodeURIComponent(`Consulta de ${nombre} — Portfolio`);
-    const body = encodeURIComponent(
-      `Nombre: ${nombre}\nEmail: ${email}\nTeléfono: ${telefono || 'No especificado'}\n\nTrabajo de interés:\n${proyecto}`
-    );
-    window.location.href = `mailto:rami2001supph@gmail.com?subject=${subject}&body=${body}`;
-    contactForm.reset();
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'ENVIANDO...';
+    }
+    if (contactFormStatus) {
+      contactFormStatus.textContent = '';
+    }
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/rami2001supph@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          nombre,
+          email,
+          telefono: telefono || 'No especificado',
+          proyecto,
+          _subject: `Nueva consulta de ${nombre} — Portfolio`,
+        }),
+      });
+      if (!res.ok) throw new Error('Error de envío');
+      contactForm.reset();
+      if (contactFormStatus) {
+        contactFormStatus.textContent = 'Consulta enviada correctamente. ¡Gracias por escribir!';
+      }
+    } catch {
+      if (contactFormStatus) {
+        contactFormStatus.textContent = 'No se pudo enviar. Podés escribir directo a rami2001supph@gmail.com.';
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'ENVIAR CONSULTA';
+      }
+    }
   });
 }
