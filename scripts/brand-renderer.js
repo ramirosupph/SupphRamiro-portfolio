@@ -886,27 +886,48 @@ function renderBrandManualHtml(brand, adjacent) {
           <span class="agency-route">/proyectos/${escapeHtml(brand.slug)}</span>
         </div>
 
-        <div class="manual-hero__body">
-          <p class="manual-hero__subtitle">${escapeHtml(brand.subtitle)}</p>
-          <h2 class="agency-hero__title" id="projectTitle">${escapeHtml(brand.name)}</h2>
-          <p class="manual-hero__intro">${escapeHtml(brand.intro)}</p>
+        <div class="manual-hero__main ${Array.isArray(brand.partnerLogos) && brand.partnerLogos.length ? 'manual-hero__main--with-logos' : ''}">
+          <div class="manual-hero__body">
+            <p class="manual-hero__subtitle">${escapeHtml(brand.subtitle)}</p>
+            <h2 class="agency-hero__title" id="projectTitle">${escapeHtml(brand.name)}</h2>
+            <p class="manual-hero__intro">${escapeHtml(brand.intro)}</p>
+            ${
+              brand.toolsUsed
+                ? `<p class="manual-hero__tools"><span class="manual-hero__tools-label">HERRAMIENTAS UTILIZADAS:</span> ${escapeHtml(brand.toolsUsed)}</p>`
+                : ''
+            }
+            ${
+              socials.length
+                ? `
+              <div class="agency-socials" aria-label="Redes sociales de ${escapeHtml(brand.name)}">
+                ${socials
+                  .map(
+                    (soc) => `
+                    <a
+                      href="${escapeHtml(soc.url)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="agency-social-link"
+                    >
+                      ${renderSocialIconSvg(soc.kind)}
+                      <span>${escapeHtml(soc.label)}</span>
+                    </a>
+                  `
+                  )
+                  .join('')}
+              </div>
+            `
+                : ''
+            }
+          </div>
           ${
-            socials.length
+            Array.isArray(brand.partnerLogos) && brand.partnerLogos.length
               ? `
-            <div class="agency-socials" aria-label="Redes sociales de ${escapeHtml(brand.name)}">
-              ${socials
+            <div class="manual-hero__logos" aria-label="Logos de ${escapeHtml(brand.name)}">
+              ${brand.partnerLogos
                 .map(
-                  (soc) => `
-                  <a
-                    href="${escapeHtml(soc.url)}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="agency-social-link"
-                  >
-                    ${renderSocialIconSvg(soc.kind)}
-                    <span>${escapeHtml(soc.label)}</span>
-                  </a>
-                `
+                  (l) =>
+                    `<img src="${escapeHtml(l.src)}" alt="${escapeHtml(l.alt)}" class="manual-hero__logo-item" loading="lazy" decoding="async" />`
                 )
                 .join('')}
             </div>

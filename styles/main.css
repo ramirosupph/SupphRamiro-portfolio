@@ -5509,6 +5509,51 @@ main#top {
   color: rgba(17, 17, 17, 0.84);
 }
 
+.manual-hero__main--with-logos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem 3rem;
+}
+
+.manual-hero__tools {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--pw-ink);
+  font-weight: 600;
+}
+
+.manual-hero__tools-label {
+  color: var(--pw-accent);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  margin-right: 0.4rem;
+}
+
+.manual-hero__logos {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-shrink: 0;
+}
+
+.manual-hero__logo-item {
+  height: clamp(72px, 8vw, 110px);
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+@media (max-width: 820px) {
+  .manual-hero__main--with-logos {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 .manual-showcase {
   display: flex;
   flex-direction: column;

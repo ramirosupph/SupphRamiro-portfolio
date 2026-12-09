@@ -11,6 +11,11 @@ export default {
   layout: 'brand-manual',
   subtitle: 'Campaña realizada con IA',
   intro: 'Campaña realizada con inteligencia artificial para Kevingston - Alto Palermo.',
+  toolsUsed: 'Higgsfield y ChatGPT',
+  partnerLogos: [
+    { src: '/assets/logos/kevingston.jpg', alt: 'Logo Kevingston' },
+    { src: '/assets/logos/alto-palermo.png', alt: 'Logo Alto Palermo' },
+  ],
   carpeta: '/assets/brands/kevingston-alto-palermo/',
   logo: null,
   logoSvg: `
