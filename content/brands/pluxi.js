@@ -112,7 +112,7 @@ export default {
           id: 'rehau-ventanas',
           titulo: 'REHAU VENTANAS',
           descripcion:
-            'Piezas visuales orientadas a la línea de aberturas y ventanas.',
+            'Piezas visuales orientadas a la línea de aberturas y ventanas, adaptadas a la cuenta de cada sede en latinoamérica.',
           categorias: [
             {
               id: 'carruseles',
