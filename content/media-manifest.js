@@ -28,6 +28,17 @@ export const MEDIA_MANIFEST = {
                                          "/assets/brands/faith-studio/20.jpg",
                                          "/assets/brands/faith-studio/21.jpg"
                                      ],
+    "/assets/brands/pluxi/cita/carruseles/":  [
+                                                  "/assets/brands/pluxi/cita/carruseles/Carru%20-%20cita%20oz.png",
+                                                  "/assets/brands/pluxi/cita/carruseles/Carru%20-%20cita.png",
+                                                  "/assets/brands/pluxi/cita/carruseles/cita%20presoterapia.png"
+                                              ],
+    "/assets/brands/pluxi/cita/posteos/":  [
+                                               "/assets/brands/pluxi/cita/posteos/cita%201.jpg",
+                                               "/assets/brands/pluxi/cita/posteos/cita%202.png",
+                                               "/assets/brands/pluxi/cita/posteos/cita%203.jpg",
+                                               "/assets/brands/pluxi/cita/posteos/cita%204.jpg"
+                                           ],
     "/assets/brands/pluxi/pampero/carruseles/":  [
                                                      "/assets/brands/pluxi/pampero/carruseles/Carru%20-%20Pampero%20%20(1).png",
                                                      "/assets/brands/pluxi/pampero/carruseles/Carru%20-%20Pampero%20.png",
