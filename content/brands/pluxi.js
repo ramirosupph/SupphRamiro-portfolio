@@ -19,6 +19,14 @@ export default {
   logo: null, // Logo de portada en Selected Works
   caseLogo: '/assets/experience/pluxi.png',
   phoneMockup: '/assets/covers/pluxi-ig.jpg',
+  heroPalette: [
+    { hex: '#000000', tall: false },
+    { hex: '#ffffff', tall: false },
+    { hex: '#1F106F', tall: true },
+    { hex: '#9317B5', tall: true },
+    { hex: '#FD317D', tall: true },
+    { hex: '#C37CF9', tall: true },
+  ],
   logoSvg: `
     <svg class="logo-placeholder" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <rect x="1" y="1" width="178" height="62" rx="2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.45" />

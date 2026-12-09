@@ -676,6 +676,20 @@ function renderAgencyCaseHtml(brand, adjacent) {
             <div class="agency-hero__logo">${logoHtml}</div>
             <h2 class="agency-hero__title" id="projectTitle">${escapeHtml(brand.name)}</h2>
             <p class="agency-hero__sub">${escapeHtml(brand.context)}</p>
+            ${
+              Array.isArray(brand.heroPalette) && brand.heroPalette.length
+                ? `
+              <div class="agency-hero__palette-box" aria-label="Paleta de colores de ${escapeHtml(brand.name)}">
+                ${brand.heroPalette
+                  .map(
+                    (c) =>
+                      `<span class="agency-hero__palette-band ${c.tall ? 'is-tall' : 'is-flat'}" style="background-color: ${escapeHtml(c.hex)};" title="${escapeHtml(c.hex)}"></span>`
+                  )
+                  .join('')}
+              </div>
+            `
+                : ''
+            }
           </div>
 
           <div class="agency-hero__details">
