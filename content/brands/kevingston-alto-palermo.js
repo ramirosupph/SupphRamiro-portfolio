@@ -7,7 +7,8 @@
 export default {
   slug: 'kevingston-alto-palermo',
   index: '08',
-  name: 'KEVINGSTON - ALTO PALERMO',
+  name: 'Alto Palermo Kevingston',
+  titleHtml: '<span style="color: var(--pw-accent)">Alto Palermo</span><br />Kevingston',
   layout: 'brand-manual',
   subtitle: 'Campaña realizada con IA',
   intro: 'Campaña realizada con inteligencia artificial para Kevingston - Alto Palermo.',

@@ -674,7 +674,7 @@ function renderAgencyCaseHtml(brand, adjacent) {
         <div class="agency-hero__main ${brand.phoneMockup ? 'agency-hero__main--with-phone' : ''}">
           <div class="agency-hero__identity">
             <div class="agency-hero__logo">${logoHtml}</div>
-            <h2 class="agency-hero__title" id="projectTitle">${escapeHtml(brand.name)}</h2>
+            <h2 class="agency-hero__title" id="projectTitle">${brand.titleHtml || escapeHtml(brand.name)}</h2>
             <p class="agency-hero__sub">${escapeHtml(brand.context)}</p>
             ${
               Array.isArray(brand.heroPalette) && brand.heroPalette.length
@@ -915,7 +915,7 @@ function renderBrandManualHtml(brand, adjacent) {
         <div class="manual-hero__main ${Array.isArray(brand.partnerLogos) && brand.partnerLogos.length ? 'manual-hero__main--with-logos' : ''}">
           <div class="manual-hero__body">
             <p class="manual-hero__subtitle">${escapeHtml(brand.subtitle)}</p>
-            <h2 class="agency-hero__title" id="projectTitle">${escapeHtml(brand.name)}</h2>
+            <h2 class="agency-hero__title" id="projectTitle">${brand.titleHtml || escapeHtml(brand.name)}</h2>
             <p class="manual-hero__intro">${escapeHtml(brand.intro)}</p>
             ${
               brand.toolsUsed
