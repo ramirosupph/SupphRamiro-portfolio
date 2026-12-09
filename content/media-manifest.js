@@ -103,7 +103,9 @@ export const MEDIA_MANIFEST = {
                                          "/assets/brands/tecnologia-m/11.jpg",
                                          "/assets/brands/tecnologia-m/12.jpg",
                                          "/assets/brands/tecnologia-m/13.jpg",
-                                         "/assets/brands/tecnologia-m/14.png"
+                                         "/assets/brands/tecnologia-m/14.png",
+                                         "/assets/brands/tecnologia-m/15.png",
+                                         "/assets/brands/tecnologia-m/16.png"
                                      ]
 };
 
