@@ -2421,6 +2421,64 @@ main#top {
   text-overflow: ellipsis;
 }
 
+.brand-card__davinci-logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.brand-card--triptych::before {
+  background: linear-gradient(180deg, rgba(17, 17, 17, 0.55) 0%, rgba(17, 17, 17, 0.85) 100%);
+  transform: none;
+  z-index: 1;
+}
+
+.brand-card--triptych:hover::before,
+.brand-card--triptych:focus-visible::before {
+  transform: none;
+  opacity: 0.92;
+}
+
+.brand-card--triptych .brand-card__surface {
+  z-index: 2;
+}
+
+.brand-card--triptych:hover .brand-card__name,
+.brand-card--triptych:focus-visible .brand-card__name {
+  color: var(--ink-light);
+}
+
+.brand-card__triptych-bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.brand-card__triptych-col {
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-card__triptych-col:last-child {
+  border-right: 0;
+}
+
+.brand-card__triptych-col iframe {
+  width: 300%;
+  height: 300%;
+  border: 0;
+  transform: scale(0.3333);
+  transform-origin: top left;
+  filter: brightness(0.65);
+  pointer-events: none;
+}
+
 .project-header__count {
   font-size: 0.72rem;
   font-weight: 600;
@@ -4444,7 +4502,65 @@ main#top {
     padding-inline: 0.75rem;
   }
 
-  .project-header__count {
+  .brand-card__davinci-logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.brand-card--triptych::before {
+  background: linear-gradient(180deg, rgba(17, 17, 17, 0.55) 0%, rgba(17, 17, 17, 0.85) 100%);
+  transform: none;
+  z-index: 1;
+}
+
+.brand-card--triptych:hover::before,
+.brand-card--triptych:focus-visible::before {
+  transform: none;
+  opacity: 0.92;
+}
+
+.brand-card--triptych .brand-card__surface {
+  z-index: 2;
+}
+
+.brand-card--triptych:hover .brand-card__name,
+.brand-card--triptych:focus-visible .brand-card__name {
+  color: var(--ink-light);
+}
+
+.brand-card__triptych-bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.brand-card__triptych-col {
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-card__triptych-col:last-child {
+  border-right: 0;
+}
+
+.brand-card__triptych-col iframe {
+  width: 300%;
+  height: 300%;
+  border: 0;
+  transform: scale(0.3333);
+  transform-origin: top left;
+  filter: brightness(0.65);
+  pointer-events: none;
+}
+
+.project-header__count {
     display: none;
   }
 }
@@ -5691,6 +5807,64 @@ main#top {
   .agency-client-index {
     gap: 0.75rem 1.25rem;
   }
+}
+
+.brand-card__davinci-logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.brand-card--triptych::before {
+  background: linear-gradient(180deg, rgba(17, 17, 17, 0.55) 0%, rgba(17, 17, 17, 0.85) 100%);
+  transform: none;
+  z-index: 1;
+}
+
+.brand-card--triptych:hover::before,
+.brand-card--triptych:focus-visible::before {
+  transform: none;
+  opacity: 0.92;
+}
+
+.brand-card--triptych .brand-card__surface {
+  z-index: 2;
+}
+
+.brand-card--triptych:hover .brand-card__name,
+.brand-card--triptych:focus-visible .brand-card__name {
+  color: var(--ink-light);
+}
+
+.brand-card__triptych-bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.brand-card__triptych-col {
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-card__triptych-col:last-child {
+  border-right: 0;
+}
+
+.brand-card__triptych-col iframe {
+  width: 300%;
+  height: 300%;
+  border: 0;
+  transform: scale(0.3333);
+  transform-origin: top left;
+  filter: brightness(0.65);
+  pointer-events: none;
 }
 
 .project-header__count {
