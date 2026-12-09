@@ -12,6 +12,9 @@ export default {
   subtitle: 'Desarrollo de identidad visual',
   intro:
     'Desarrollo completo de identidad visual de Tecnología M, negocio dedicado a la venta de equipos electrónicos ubicado en la ciudad de Bahía Blanca.',
+  partnerLogos: [
+    { src: '/assets/logos/tecnologia-m.png', alt: 'Logo Tecnología M' },
+  ],
   carpeta: '/assets/brands/tecnologia-m/',
   logo: null,
   logoSvg: `
