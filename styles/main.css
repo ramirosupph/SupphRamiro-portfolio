@@ -5142,17 +5142,15 @@ main#top {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 62px;
-  height: 62px;
-  padding: 0;
+  padding: 0.65rem 1.25rem;
   background-color: var(--pw-accent);
   color: #ffffff;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  border-radius: 999px;
+  border-radius: 14px;
   flex-shrink: 0;
   transition: background-color 0.25s ease, transform 0.25s var(--ease-expo);
 }
