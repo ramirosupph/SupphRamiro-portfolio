@@ -855,9 +855,12 @@ function renderBrandManualHtml(brand, adjacent) {
         ${videos
           .map(
             (vid) => `
-          <div class="tablet-mockup">
-            <div class="tablet-mockup__screen">
-              <video src="${escapeHtml(vid.src)}" controls playsinline preload="metadata"></video>
+          <div class="manual-video-row">
+            <span class="manual-video-row__label">VIDEOCASO:</span>
+            <div class="tablet-mockup">
+              <div class="tablet-mockup__screen">
+                <video src="${escapeHtml(vid.src)}" controls playsinline preload="metadata"></video>
+              </div>
             </div>
           </div>
         `
