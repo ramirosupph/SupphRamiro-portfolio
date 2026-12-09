@@ -29,6 +29,8 @@ export const MEDIA_MANIFEST = {
                                          "/assets/brands/faith-studio/21.jpg"
                                      ],
     "/assets/brands/pluxi/pampero/carruseles/":  [
+                                                     "/assets/brands/pluxi/pampero/carruseles/Carru%20-%20Pampero%20%20(1).png",
+                                                     "/assets/brands/pluxi/pampero/carruseles/Carru%20-%20Pampero%20.png",
                                                      "/assets/brands/pluxi/pampero/carruseles/estilo%20pasa%20por.jpg"
                                                  ],
     "/assets/brands/pluxi/pampero/historias/":  [
@@ -44,6 +46,7 @@ export const MEDIA_MANIFEST = {
     "/assets/brands/pluxi/pampero/posteos/":  [
                                                   "/assets/brands/pluxi/pampero/posteos/bordados.png",
                                                   "/assets/brands/pluxi/pampero/posteos/Botas.png",
+                                                  "/assets/brands/pluxi/pampero/posteos/Post%20pampero.jpg",
                                                   "/assets/brands/pluxi/pampero/posteos/Single%20-%20Gen%C3%A9rico.png",
                                                   "/assets/brands/pluxi/pampero/posteos/Sucursales.png",
                                                   "/assets/brands/pluxi/pampero/posteos/Trajes.png"
