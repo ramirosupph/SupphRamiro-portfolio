@@ -12,6 +12,7 @@ export default {
   name: 'PLUXI',
   layout: 'agency-case',
   role: 'DISEÑADOR GRÁFICO',
+  hideNumbers: true,
   context: 'Agencia de Marketing Digital',
   intro:
     'Pluxi es una agencia de marketing digital enfocada en el desarrollo de estrategias y comunicación visual para marcas. Dentro de la agencia me desempeño en el desarrollo de piezas gráficas y contenidos visuales adaptados a las necesidades y plataformas de cada cliente.',
