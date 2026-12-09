@@ -1,0 +1,88 @@
+/* ==========================================================================
+   ESCUELA DA VINCI — LANDINGS - TESIS
+   Tres landings: DESBORDE, VANGUARD y VÉRTICE
+   ========================================================================== */
+
+export default {
+  slug: 'landings-tesis',
+  index: '09',
+  name: 'LANDINGS - TESIS',
+  layout: 'institution-case',
+  role: 'DISEÑO Y DESARROLLO DE LANDINGS',
+  roleLabel: 'PROYECTO ACADÉMICO — ESCUELA DA VINCI',
+  indexLabel: 'LANDINGS',
+  hideNumbers: true,
+  context: 'Escuela Da Vinci · Tesis',
+  intro:
+    'Desarrollo de tres landing pages como parte del proyecto de tesis en Escuela Da Vinci: Desborde, Vanguard y Vértice.',
+  logo: null,
+  logoSvg: `
+    <svg class="logo-placeholder" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="1" width="178" height="62" rx="2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.45" />
+      <path d="M12 1V12H1M168 1V12H179M12 63V52H1M168 63V52H179" stroke="currentColor" stroke-width="1.4" />
+    </svg>
+  `,
+  socials: [],
+  clientes: [
+    {
+      id: 'desborde',
+      nombre: 'DESBORDE',
+      subtitulo: '',
+      descripcion: '',
+      unidades: [
+        {
+          id: 'desborde-landing',
+          titulo: null,
+          categorias: [
+            {
+              id: 'desborde',
+              nombre: 'DESBORDE',
+              carpeta: '/assets/brands/landings-tesis/desborde/',
+              items: [],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'vanguard',
+      nombre: 'VANGUARD',
+      subtitulo: '',
+      descripcion: '',
+      unidades: [
+        {
+          id: 'vanguard-landing',
+          titulo: null,
+          categorias: [
+            {
+              id: 'vanguard',
+              nombre: 'VANGUARD',
+              carpeta: '/assets/brands/landings-tesis/vanguard/',
+              items: [],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'vertice',
+      nombre: 'VÉRTICE',
+      subtitulo: '',
+      descripcion: '',
+      unidades: [
+        {
+          id: 'vertice-landing',
+          titulo: null,
+          categorias: [
+            {
+              id: 'vertice',
+              nombre: 'VÉRTICE',
+              carpeta: '/assets/brands/landings-tesis/vertice/',
+              items: [],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};
