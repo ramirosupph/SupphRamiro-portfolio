@@ -2073,18 +2073,14 @@ main#top {
   transform: translateX(6px);
 }
 
-/* Tarjetas con foto de portada en Selected Works (MACABI y PLUXI) */
+/* Tarjetas con foto de portada en Selected Works (solo imagen, sin texto encima) */
 .brand-card--has-cover::before {
-  background: linear-gradient(180deg, rgba(17, 17, 17, 0.08) 0%, rgba(17, 17, 17, 0.76) 100%);
-  transform: none;
-  z-index: 1;
-  transition: opacity 0.45s var(--ease-expo);
+  display: none;
 }
 
-.brand-card--has-cover:hover::before,
-.brand-card--has-cover:focus-visible::before {
-  transform: none;
-  opacity: 0.92;
+.brand-card--has-cover .brand-card__name,
+.brand-card--has-cover .brand-card__sub {
+  display: none;
 }
 
 .brand-card__cover {
