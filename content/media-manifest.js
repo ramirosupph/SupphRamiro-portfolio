@@ -37,6 +37,36 @@ export const MEDIA_MANIFEST = {
                                                     "/assets/brands/kevingston-alto-palermo/6.png",
                                                     "/assets/brands/kevingston-alto-palermo/7.png"
                                                 ],
+    "/assets/brands/macabi/comunicacion-institucional/campanas/nombre-de-las-calles/":  [
+                                                                                            "/assets/brands/macabi/comunicacion-institucional/campanas/nombre-de-las-calles/1.png",
+                                                                                            "/assets/brands/macabi/comunicacion-institucional/campanas/nombre-de-las-calles/2.png",
+                                                                                            "/assets/brands/macabi/comunicacion-institucional/campanas/nombre-de-las-calles/3.png",
+                                                                                            "/assets/brands/macabi/comunicacion-institucional/campanas/nombre-de-las-calles/4.png",
+                                                                                            "/assets/brands/macabi/comunicacion-institucional/campanas/nombre-de-las-calles/5.png",
+                                                                                            "/assets/brands/macabi/comunicacion-institucional/campanas/nombre-de-las-calles/6.png"
+                                                                                        ],
+    "/assets/brands/macabi/deportes/carruseles/":  [
+                                                       "/assets/brands/macabi/deportes/carruseles/CARRUSEL-ESCUELAS-DEPORTIVAS.jpg"
+                                                   ],
+    "/assets/brands/macabi/deportes/historias/":  [
+                                                      "/assets/brands/macabi/deportes/historias/ENTRENAMIENTOS-BASQUET.jpg",
+                                                      "/assets/brands/macabi/deportes/historias/FITNESS.jpg",
+                                                      "/assets/brands/macabi/deportes/historias/GYM.jpg",
+                                                      "/assets/brands/macabi/deportes/historias/HORARIOS.jpg"
+                                                  ],
+    "/assets/brands/macabi/deportes/posteos/":  [
+                                                    "/assets/brands/macabi/deportes/posteos/E-BASQUET-2.jpg",
+                                                    "/assets/brands/macabi/deportes/posteos/FIESTA%20DEL%20DEPORTE%202026.png",
+                                                    "/assets/brands/macabi/deportes/posteos/FIESTA-TENIS.jpg",
+                                                    "/assets/brands/macabi/deportes/posteos/INDUMENTARIA.jpg",
+                                                    "/assets/brands/macabi/deportes/posteos/MINBASQUET.jpg",
+                                                    "/assets/brands/macabi/deportes/posteos/MUNDIALITO-1.jpg",
+                                                    "/assets/brands/macabi/deportes/posteos/MUNDIALITO-2.jpg",
+                                                    "/assets/brands/macabi/deportes/posteos/MUNDIALITO-3.jpg",
+                                                    "/assets/brands/macabi/deportes/posteos/MUNDIALITO-4.jpg",
+                                                    "/assets/brands/macabi/deportes/posteos/MUNDIALITO-5.jpg",
+                                                    "/assets/brands/macabi/deportes/posteos/NUEVO%20KIT.png"
+                                                ],
     "/assets/brands/pluxi/cita/carruseles/":  [
                                                   "/assets/brands/pluxi/cita/carruseles/Carru%20-%20cita%20oz.png",
                                                   "/assets/brands/pluxi/cita/carruseles/Carru%20-%20cita.png",
