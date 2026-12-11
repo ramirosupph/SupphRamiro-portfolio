@@ -37,6 +37,14 @@ export const MEDIA_MANIFEST = {
                                                     "/assets/brands/kevingston-alto-palermo/6.png",
                                                     "/assets/brands/kevingston-alto-palermo/7.png"
                                                 ],
+    "/assets/brands/macabi/carteleria-y-afiches/":  [
+                                                        "/assets/brands/macabi/carteleria-y-afiches/Aplicaci%C3%B3n%20en%20depto%20m%C3%A9dico.png",
+                                                        "/assets/brands/macabi/carteleria-y-afiches/bici.jpg",
+                                                        "/assets/brands/macabi/carteleria-y-afiches/cartel%20depto%20medico.jpg",
+                                                        "/assets/brands/macabi/carteleria-y-afiches/lona%20en%20pileta%20mascotas.png",
+                                                        "/assets/brands/macabi/carteleria-y-afiches/mascotas.jpg",
+                                                        "/assets/brands/macabi/carteleria-y-afiches/tu%20bici.png"
+                                                    ],
     "/assets/brands/macabi/comunicacion-institucional/campanas/nombre-de-las-calles/":  [
                                                                                             "/assets/brands/macabi/comunicacion-institucional/campanas/nombre-de-las-calles/1.png",
                                                                                             "/assets/brands/macabi/comunicacion-institucional/campanas/nombre-de-las-calles/2.png",
@@ -45,6 +53,24 @@ export const MEDIA_MANIFEST = {
                                                                                             "/assets/brands/macabi/comunicacion-institucional/campanas/nombre-de-las-calles/5.png",
                                                                                             "/assets/brands/macabi/comunicacion-institucional/campanas/nombre-de-las-calles/6.png"
                                                                                         ],
+    "/assets/brands/macabi/cultura/carruseles/":  [
+                                                      "/assets/brands/macabi/cultura/carruseles/Cineclub%20enero.png",
+                                                      "/assets/brands/macabi/cultura/carruseles/MICROTEATRO%20(6).png"
+                                                  ],
+    "/assets/brands/macabi/cultura/historias/":  [
+                                                     "/assets/brands/macabi/cultura/historias/cine%20club%20marzo%202025.webp",
+                                                     "/assets/brands/macabi/cultura/historias/cineclub%20febrero.jpg",
+                                                     "/assets/brands/macabi/cultura/historias/cineclub%20I.jpg",
+                                                     "/assets/brands/macabi/cultura/historias/cineclub.webp"
+                                                 ],
+    "/assets/brands/macabi/cultura/posteos/":  [
+                                                   "/assets/brands/macabi/cultura/posteos/DIREC-BUSQUEDA.jpg",
+                                                   "/assets/brands/macabi/cultura/posteos/FUNCION-CULTURA.jpg",
+                                                   "/assets/brands/macabi/cultura/posteos/iom.jpg",
+                                                   "/assets/brands/macabi/cultura/posteos/OBRA.jpg",
+                                                   "/assets/brands/macabi/cultura/posteos/Piano%20Bar.webp",
+                                                   "/assets/brands/macabi/cultura/posteos/SIPUR%20JADASH%202027SAVE%20THE%20DATE%F0%9F%93%86%209%2C10%20y%2011%20de%20Abril%20del%202027%F0%9F%92%83%F0%9F%8F%BC%F0%9F%95%BA%F0%9F%8F%BBLlega%20una%20nueva%20edici%C3%B3n%20del.webp"
+                                               ],
     "/assets/brands/macabi/deportes/carruseles/":  [
                                                        "/assets/brands/macabi/deportes/carruseles/CARRUSEL-ESCUELAS-DEPORTIVAS.jpg"
                                                    ],
