@@ -87,9 +87,21 @@ export default {
           descripcion: 'Diseños y piezas gráficas individuales fuera de campaña.',
           categorias: [
             {
-              id: 'piezas-individuales',
-              nombre: 'PIEZAS INDIVIDUALES',
-              carpeta: '/assets/brands/macabi/comunicacion-institucional/piezas-individuales/',
+              id: 'posteos',
+              nombre: 'POSTEOS',
+              carpeta: '/assets/brands/macabi/comunicacion-institucional/piezas-individuales/posteos/',
+              items: [],
+            },
+            {
+              id: 'historias',
+              nombre: 'HISTORIAS',
+              carpeta: '/assets/brands/macabi/comunicacion-institucional/piezas-individuales/historias/',
+              items: [],
+            },
+            {
+              id: 'carruseles',
+              nombre: 'CARRUSELES',
+              carpeta: '/assets/brands/macabi/comunicacion-institucional/piezas-individuales/carruseles/',
               items: [],
             },
           ],
