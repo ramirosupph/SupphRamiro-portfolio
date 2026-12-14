@@ -6220,3 +6220,17 @@ main#top {
   gap: clamp(1.25rem, 2.5vw, 2.25rem);
   align-items: center;
 }
+
+.brands-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.brands-grid--3 > .brand-card {
+  grid-column: span 1;
+}
+
+@media (max-width: 760px) {
+  .brands-grid--3 {
+    grid-template-columns: 1fr;
+  }
+}
