@@ -19,6 +19,12 @@ export default {
     'Institución social, cultural y deportiva ubicada en Buenos Aires, con sede central y campo de deportes. Mi rol fue el de diseñador multimedia, elaborando piezas gráficas y edición de videos para redes sociales y pauta publicitaria.',
   logo: null,
   caseLogo: '/assets/experience/macabi.png',
+  heroPalette: [
+    { hex: '#0154b2', name: 'Azul Macabi', darkText: false, flat: false },
+    { hex: '#0cc0df', name: 'Celeste Macabi', darkText: true, flat: false },
+    { hex: '#ff206e', name: 'Magenta Macabi', darkText: false, flat: false },
+    { hex: '#ffffff', name: 'Blanco', darkText: true, flat: true },
+  ],
   logoSvg: `
     <svg class="logo-placeholder" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <rect x="1" y="1" width="178" height="62" rx="2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.45" />
