@@ -131,7 +131,7 @@ a {
   will-change: transform;
 }
 
-.custom-cursor.is-visible {
+.custom-cursor.is-visible.is-expanded {
   opacity: 1;
 }
 
