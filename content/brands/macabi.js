@@ -14,7 +14,7 @@ export default {
   indexLabel: 'ÁREAS',
   hideNumbers: true,
   hideHeroTitle: true,
-  context: 'Institución Social, Deportiva y Cultural',
+  context: '',
   intro:
     'Institución social, cultural y deportiva ubicada en Buenos Aires, con sede central y campo de deportes. Mi rol fue el de diseñador multimedia, elaborando piezas gráficas y edición de videos para redes sociales y pauta publicitaria.',
   logo: null,
