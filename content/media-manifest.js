@@ -180,14 +180,14 @@ export const VIDEO_MANIFEST = {
 };
 
 export const TRUSTED_LOGOS = [
-    "/assets/trusted-logos/01-pluxi.png",
-    "/assets/trusted-logos/02-macabi.png",
-    "/assets/trusted-logos/03-puey.png",
-    "/assets/trusted-logos/04-pampero.png",
-    "/assets/trusted-logos/05-rehau.jpg",
-    "/assets/trusted-logos/06-cita.jpg",
-    "/assets/trusted-logos/07-tecnologia-m.png",
-    "/assets/trusted-logos/08-faith-studio.png",
-    "/assets/trusted-logos/09-kevingston.jpg",
-    "/assets/trusted-logos/10-alto-palermo.png"
+    "/assets/trusted-logos/alto%20palermo.png",
+    "/assets/trusted-logos/cita.png",
+    "/assets/trusted-logos/kevingston.png",
+    "/assets/trusted-logos/macabi.png",
+    "/assets/trusted-logos/pampero.png",
+    "/assets/trusted-logos/pluxi.png",
+    "/assets/trusted-logos/puey.png",
+    "/assets/trusted-logos/rehau.png",
+    "/assets/trusted-logos/sumeria.png",
+    "/assets/trusted-logos/tec%20m.png"
 ];
