@@ -1797,6 +1797,22 @@ main#top {
   background-color: var(--bg-carbon);
   color: var(--ink-light);
   position: relative;
+  overflow: hidden;
+}
+
+.works::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/assets/dark-texture.avif') center / cover no-repeat;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.works > * {
+  position: relative;
+  z-index: 1;
 }
 
 .works__head-row {
