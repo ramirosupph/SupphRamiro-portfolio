@@ -5,6 +5,22 @@
    ========================================================================== */
 
 export const MEDIA_MANIFEST = {
+    "/assets/brands/academia-sumeria/carruseles/":  [
+                                                        "/assets/brands/academia-sumeria/carruseles/Carrusel%20-%20sumeria.png",
+                                                        "/assets/brands/academia-sumeria/carruseles/CARRUSEL%20MOCKUP.png"
+                                                    ],
+    "/assets/brands/academia-sumeria/historias/":  [
+                                                       "/assets/brands/academia-sumeria/historias/asin.jpg",
+                                                       "/assets/brands/academia-sumeria/historias/cap.jpg",
+                                                       "/assets/brands/academia-sumeria/historias/modalidades.jpg",
+                                                       "/assets/brands/academia-sumeria/historias/test%201.jpg",
+                                                       "/assets/brands/academia-sumeria/historias/test%202.jpg",
+                                                       "/assets/brands/academia-sumeria/historias/vivo.jpg"
+                                                   ],
+    "/assets/brands/academia-sumeria/posteos/":  [
+                                                     "/assets/brands/academia-sumeria/posteos/copy.png",
+                                                     "/assets/brands/academia-sumeria/posteos/Somos%20sumeria.jpg"
+                                                 ],
     "/assets/brands/faith-studio/":  [
                                          "/assets/brands/faith-studio/01.jpg",
                                          "/assets/brands/faith-studio/02.jpg",
