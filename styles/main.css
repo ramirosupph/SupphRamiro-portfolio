@@ -6234,3 +6234,11 @@ main#top {
     grid-template-columns: 1fr;
   }
 }
+
+.agency-hero__logo-img--large {
+  height: clamp(95px, 12vw, 155px);
+  max-height: none;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
