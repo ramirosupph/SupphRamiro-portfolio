@@ -67,30 +67,35 @@ export default {
     nombre: cli.nombre,
     logo: cli.logo,
     descripcion: '',
-    categorias: [
+    unidades: [
       {
-        id: 'posteos',
-        nombre: 'POSTEOS',
-        carpeta: `/assets/brands/puey/${cli.id}/posteos/`,
-        items: [],
-      },
-      {
-        id: 'historias',
-        nombre: 'HISTORIAS',
-        carpeta: `/assets/brands/puey/${cli.id}/historias/`,
-        items: [],
-      },
-      {
-        id: 'carruseles',
-        nombre: 'CARRUSELES',
-        carpeta: `/assets/brands/puey/${cli.id}/carruseles/`,
-        items: [],
-      },
-      {
-        id: 'reels',
-        nombre: 'REELS',
-        carpeta: `/assets/brands/puey/${cli.id}/reels/`,
-        items: [],
+        id: `${cli.id}-contenido`,
+        categorias: [
+          {
+            id: 'posteos',
+            nombre: 'POSTEOS',
+            carpeta: `/assets/brands/puey/${cli.id}/posteos/`,
+            items: [],
+          },
+          {
+            id: 'historias',
+            nombre: 'HISTORIAS',
+            carpeta: `/assets/brands/puey/${cli.id}/historias/`,
+            items: [],
+          },
+          {
+            id: 'carruseles',
+            nombre: 'CARRUSELES',
+            carpeta: `/assets/brands/puey/${cli.id}/carruseles/`,
+            items: [],
+          },
+          {
+            id: 'reels',
+            nombre: 'REELS',
+            carpeta: `/assets/brands/puey/${cli.id}/reels/`,
+            items: [],
+          },
+        ],
       },
     ],
   })),
