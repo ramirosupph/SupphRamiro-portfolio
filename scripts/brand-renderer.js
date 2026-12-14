@@ -685,7 +685,7 @@ function renderAgencyUnit(unit, clientName) {
     `
     : '';
 
-  const showTabs = categorias.length > 1 || !unit.titulo;
+  const showTabs = categorias.length > 1 || (!unit.titulo && Boolean(clientName));
   const tabsHtml = showTabs
     ? `
     <div class="agency-tabs" role="tablist" aria-label="Categorías de ${escapeHtml(unit.titulo || clientName)}">
@@ -845,12 +845,18 @@ function renderAgencyCaseHtml(brand, adjacent) {
           }
         </div>
 
+        ${
+          clientes.some((c) => c.nombre)
+            ? `
         <nav class="agency-client-index" aria-label="Secciones de ${escapeHtml(brand.name)}">
           ${brand.hideClientsBadge ? '' : `<span class="agency-client-index__badge">${escapeHtml(brand.indexLabel || 'CLIENTES')}:</span>`}
           <div class="agency-client-index__links">
             ${clientNavHtml}
           </div>
         </nav>
+        `
+            : ''
+        }
       </section>
 
       <!-- BLOQUES 2, 3 Y 4 — PAMPERO CATAMARCA, REHAU, CITA -->
@@ -862,6 +868,9 @@ function renderAgencyCaseHtml(brand, adjacent) {
               .find((c) => c.embedUrl)?.embedUrl;
             return `
             <section class="agency-client" id="client-${escapeHtml(client.id)}" aria-labelledby="clientTitle-${escapeHtml(client.id)}">
+              ${
+                client.nombre || client.logo
+                  ? `
               <header class="agency-client__header ${client.logo ? 'agency-client__header--with-logo' : ''}">
                 <div class="agency-client__header-copy">
                   <div class="agency-client__meta">
@@ -898,6 +907,9 @@ function renderAgencyCaseHtml(brand, adjacent) {
                     : ''
                 }
               </header>
+              `
+                  : ''
+              }
 
               <div class="agency-client__units">
                 ${(client.unidades || []).map((unit) => renderAgencyUnit(unit, client.nombre)).join('')}
