@@ -53,6 +53,24 @@ export const MEDIA_MANIFEST = {
                                                                                             "/assets/brands/macabi/comunicacion-institucional/campanas/nombre-de-las-calles/5.png",
                                                                                             "/assets/brands/macabi/comunicacion-institucional/campanas/nombre-de-las-calles/6.png"
                                                                                         ],
+    "/assets/brands/macabi/comunicacion-institucional/piezas-individuales/carruseles/":  [
+                                                                                             "/assets/brands/macabi/comunicacion-institucional/piezas-individuales/carruseles/CARRU%20WPP.png",
+                                                                                             "/assets/brands/macabi/comunicacion-institucional/piezas-individuales/carruseles/CARRU-INVIERNO-2026.jpg",
+                                                                                             "/assets/brands/macabi/comunicacion-institucional/piezas-individuales/carruseles/PROMO-CREDICOOP-CARRU.jpg"
+                                                                                         ],
+    "/assets/brands/macabi/comunicacion-institucional/piezas-individuales/posteos/":  [
+                                                                                          "/assets/brands/macabi/comunicacion-institucional/piezas-individuales/posteos/3%20A%C3%91OS.jpg",
+                                                                                          "/assets/brands/macabi/comunicacion-institucional/piezas-individuales/posteos/24m.jpg",
+                                                                                          "/assets/brands/macabi/comunicacion-institucional/piezas-individuales/posteos/95%20POSTEO.png",
+                                                                                          "/assets/brands/macabi/comunicacion-institucional/piezas-individuales/posteos/amia.jpg",
+                                                                                          "/assets/brands/macabi/comunicacion-institucional/piezas-individuales/posteos/bizarren%20f.jpg",
+                                                                                          "/assets/brands/macabi/comunicacion-institucional/piezas-individuales/posteos/DONAR.jpg",
+                                                                                          "/assets/brands/macabi/comunicacion-institucional/piezas-individuales/posteos/EL%20MACABI%20QUE%20SE%20VIENE.png",
+                                                                                          "/assets/brands/macabi/comunicacion-institucional/piezas-individuales/posteos/ESCAPE%20ROOM.jpg",
+                                                                                          "/assets/brands/macabi/comunicacion-institucional/piezas-individuales/posteos/FUNC.jpg",
+                                                                                          "/assets/brands/macabi/comunicacion-institucional/piezas-individuales/posteos/LIMUD.jpg",
+                                                                                          "/assets/brands/macabi/comunicacion-institucional/piezas-individuales/posteos/osa-macabi.jpg"
+                                                                                      ],
     "/assets/brands/macabi/cultura/carruseles/":  [
                                                       "/assets/brands/macabi/cultura/carruseles/Cineclub%20enero.png",
                                                       "/assets/brands/macabi/cultura/carruseles/MICROTEATRO%20(6).png"
