@@ -211,6 +211,12 @@ export const VIDEO_MANIFEST = {
                                                          "/assets/brands/macabi/videos/redes-sociales/CAMPUS%20DE%20B%C3%81SQUET.mp4",
                                                          "/assets/brands/macabi/videos/redes-sociales/Inauguramos%20Tel%20Nitzan.mp4"
                                                      ],
+    "/assets/brands/motions/":  [
+                                    "/assets/brands/motions/0429(1).mp4",
+                                    "/assets/brands/motions/djokovic.mp4",
+                                    "/assets/brands/motions/lib.mp4",
+                                    "/assets/brands/motions/lpf(1).mp4"
+                                ],
     "/assets/brands/puey/efectivo-si/reels/":  [
                                                    "/assets/brands/puey/efectivo-si/reels/Vacaciones%20de%20invierno.mp4",
                                                    "/assets/brands/puey/efectivo-si/reels/%F0%9F%8D%82%20Renov%C3%A1%20tu%20hogar%20este%20oto%C3%B1o%20con%20Efectivo%20S%C3%AD%20.mp4"
