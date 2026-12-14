@@ -633,7 +633,7 @@ function renderAgencyCategoryMedia(category, clientName, unitTitle) {
     `;
   }
 
-  const isCarousel = /carrusel/i.test(`${category.id || ''} ${category.nombre || ''}`);
+  const isCarousel = /carrusel/i.test(`${category.id || ''} ${category.nombre || ''} ${category.carpeta || ''}`);
   const gridModClass = isCarousel
     ? 'agency-media-grid--single'
     : 'agency-media-grid--duo-mobile';
