@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const ROOT_DIR = join(__dirname, '..');
 const BRANDS_ASSET_DIR = join(ROOT_DIR, 'assets', 'brands');
+const TRUSTED_LOGOS_DIR = join(ROOT_DIR, 'assets', 'trusted-logos');
 const OUTPUT_FILE = join(ROOT_DIR, 'content', 'media-manifest.js');
 const IMAGE_EXTS = new Set(['.jpg', '.jpeg', '.png', '.webp']);
 const VIDEO_EXTS = new Set(['.mp4', '.webm', '.mov']);
@@ -78,6 +79,22 @@ const sortObject = (obj) => {
 const sortedImages = sortObject(imageManifest);
 const sortedVideos = sortObject(videoManifest);
 
+const trustedLogos = [];
+try {
+  if (statSync(TRUSTED_LOGOS_DIR).isDirectory()) {
+    const entries = readdirSync(TRUSTED_LOGOS_DIR, { withFileTypes: true }).sort((a, b) =>
+      collator.compare(a.name, b.name)
+    );
+    for (const entry of entries) {
+      if (entry.isFile() && IMAGE_EXTS.has(extname(entry.name).toLowerCase())) {
+        trustedLogos.push(encodeUrlPath(`assets/trusted-logos/${entry.name}`));
+      }
+    }
+  }
+} catch {
+  // Carpeta opcional
+}
+
 const fileContent = `/* ==========================================================================
    MANIFIESTO AUTOMÁTICO DE IMÁGENES Y VIDEOS DEL PORTFOLIO
    Generado automáticamente al compilar (no editar manualmente).
@@ -86,7 +103,9 @@ const fileContent = `/* ========================================================
 
 export const MEDIA_MANIFEST = ${JSON.stringify(sortedImages, null, 2)};
 
-export const VIDEO_MANIFEST = ${JSON.stringify(sortedVideos, null, 2)};\n`;
+export const VIDEO_MANIFEST = ${JSON.stringify(sortedVideos, null, 2)};
+
+export const TRUSTED_LOGOS = ${JSON.stringify(trustedLogos, null, 2)};\n`;
 
 writeFileSync(OUTPUT_FILE, fileContent, 'utf8');
 console.log(

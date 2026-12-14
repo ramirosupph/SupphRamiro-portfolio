@@ -52,6 +52,16 @@ $videoManifest = Build-SortedManifest $videoFiles
 $imgJson = if ($imageManifest.Count -eq 0) { '{}' } else { $imageManifest | ConvertTo-Json -Depth 4 }
 $vidJson = if ($videoManifest.Count -eq 0) { '{}' } else { $videoManifest | ConvertTo-Json -Depth 4 }
 
+$trustedDir = Join-Path $root 'assets\trusted-logos'
+$trustedList = New-Object System.Collections.Generic.List[string]
+if (Test-Path $trustedDir -PathType Container) {
+  $tFiles = Get-ChildItem -Path $trustedDir -File | Where-Object { $imageExts -contains $_.Extension.ToLowerInvariant() } | Sort-Object { Get-NaturalSortKey $_.Name }
+  foreach ($tf in $tFiles) {
+    $trustedList.Add((Encode-UrlPath "assets/trusted-logos/$($tf.Name)"))
+  }
+}
+$trustedJson = if ($trustedList.Count -eq 0) { '[]' } else { ConvertTo-Json -InputObject @($trustedList) }
+
 $header = @"
 /* ==========================================================================
    MANIFIESTO AUTOMÁTICO DE IMÁGENES Y VIDEOS DEL PORTFOLIO
@@ -62,6 +72,8 @@ $header = @"
 export const MEDIA_MANIFEST = $imgJson;
 
 export const VIDEO_MANIFEST = $vidJson;
+
+export const TRUSTED_LOGOS = $trustedJson;
 "@
 
 [System.IO.File]::WriteAllText($outFile, $header + "`n", [System.Text.UTF8Encoding]::new($false))

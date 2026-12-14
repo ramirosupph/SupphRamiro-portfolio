@@ -6052,27 +6052,23 @@ main#top {
 .trusted-bar__track {
   display: flex;
   width: max-content;
-  animation: trustedMarquee 32s linear infinite;
-}
-
-.trusted-bar__track:hover {
-  animation-play-state: paused;
+  animation: trustedMarquee 36s linear infinite;
 }
 
 .trusted-bar__group {
   display: flex;
   align-items: center;
-  gap: clamp(2.5rem, 5vw, 4.5rem);
-  padding-right: clamp(2.5rem, 5vw, 4.5rem);
+  gap: clamp(4rem, 7vw, 6.5rem);
+  padding-right: clamp(4rem, 7vw, 6.5rem);
 }
 
 .trusted-bar__logo {
-  height: clamp(30px, 3.6vw, 44px);
+  height: clamp(54px, 6vw, 78px);
   width: auto;
-  max-width: 140px;
+  max-width: 190px;
   object-fit: contain;
-  opacity: 0.88;
-  transition: opacity 0.25s ease;
+  opacity: 0.95;
+  filter: brightness(0) invert(1);
 }
 
 .trusted-bar__logo:hover {

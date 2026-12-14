@@ -3,6 +3,7 @@
    ========================================================================== */
 
 import { BRANDS, getBrandBySlug, getAdjacentBrands } from '/content/index.js';
+import { TRUSTED_LOGOS } from '/content/media-manifest.js';
 import { renderBrandPageHtml, renderBrandLogo } from '/scripts/brand-renderer.js';
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1111,4 +1112,25 @@ if (contactForm) {
       }
     }
   });
+}
+
+/* Renderizado automático de logos en barra CONFIARON EN MIS SERVICIOS */
+const trustedBarTrack = document.getElementById('trustedBarTrack');
+if (trustedBarTrack && Array.isArray(TRUSTED_LOGOS) && TRUSTED_LOGOS.length) {
+  const buildGroup = (isDuplicate) => {
+    const group = document.createElement('div');
+    group.className = 'trusted-bar__group';
+    if (isDuplicate) group.setAttribute('aria-hidden', 'true');
+    TRUSTED_LOGOS.forEach((src) => {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = isDuplicate ? '' : 'Logo de empresa';
+      img.className = 'trusted-bar__logo';
+      img.loading = 'lazy';
+      group.appendChild(img);
+    });
+    return group;
+  };
+  trustedBarTrack.appendChild(buildGroup(false));
+  trustedBarTrack.appendChild(buildGroup(true));
 }

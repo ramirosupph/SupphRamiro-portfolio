@@ -38,12 +38,12 @@ export const MEDIA_MANIFEST = {
                                                     "/assets/brands/kevingston-alto-palermo/7.png"
                                                 ],
     "/assets/brands/macabi/carteleria-y-afiches/":  [
-                                                        "/assets/brands/macabi/carteleria-y-afiches/Aplicaci%C3%B3n%20en%20depto%20m%C3%A9dico.png",
-                                                        "/assets/brands/macabi/carteleria-y-afiches/bici.jpg",
-                                                        "/assets/brands/macabi/carteleria-y-afiches/cartel%20depto%20medico.jpg",
-                                                        "/assets/brands/macabi/carteleria-y-afiches/lona%20en%20pileta%20mascotas.png",
-                                                        "/assets/brands/macabi/carteleria-y-afiches/mascotas.jpg",
-                                                        "/assets/brands/macabi/carteleria-y-afiches/tu%20bici.png"
+                                                        "/assets/brands/macabi/carteleria-y-afiches/1.png",
+                                                        "/assets/brands/macabi/carteleria-y-afiches/2.jpg",
+                                                        "/assets/brands/macabi/carteleria-y-afiches/3.jpg",
+                                                        "/assets/brands/macabi/carteleria-y-afiches/4.png",
+                                                        "/assets/brands/macabi/carteleria-y-afiches/5.jpg",
+                                                        "/assets/brands/macabi/carteleria-y-afiches/6.png"
                                                     ],
     "/assets/brands/macabi/comunicacion-institucional/campanas/nombre-de-las-calles/":  [
                                                                                             "/assets/brands/macabi/comunicacion-institucional/campanas/nombre-de-las-calles/1.png",
@@ -178,3 +178,16 @@ export const VIDEO_MANIFEST = {
                                                          "/assets/brands/macabi/videos/redes-sociales/Inauguramos%20Tel%20Nitzan.mp4"
                                                      ]
 };
+
+export const TRUSTED_LOGOS = [
+    "/assets/trusted-logos/01-pluxi.png",
+    "/assets/trusted-logos/02-macabi.png",
+    "/assets/trusted-logos/03-puey.png",
+    "/assets/trusted-logos/04-pampero.png",
+    "/assets/trusted-logos/05-rehau.jpg",
+    "/assets/trusted-logos/06-cita.jpg",
+    "/assets/trusted-logos/07-tecnologia-m.png",
+    "/assets/trusted-logos/08-faith-studio.png",
+    "/assets/trusted-logos/09-kevingston.jpg",
+    "/assets/trusted-logos/10-alto-palermo.png"
+];
