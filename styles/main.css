@@ -1798,6 +1798,7 @@ main#top {
   color: var(--ink-light);
   position: relative;
   overflow: hidden;
+  border-bottom: 3px solid var(--accent);
 }
 
 .works::before {
