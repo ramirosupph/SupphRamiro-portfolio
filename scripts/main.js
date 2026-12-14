@@ -1134,3 +1134,23 @@ if (trustedBarTrack && Array.isArray(TRUSTED_LOGOS) && TRUSTED_LOGOS.length) {
   trustedBarTrack.appendChild(buildGroup(false));
   trustedBarTrack.appendChild(buildGroup(true));
 }
+
+/* Slider de campañas (1 imagen grande por vez con flechas gruesas) */
+if (projectStage) {
+  projectStage.addEventListener('click', (e) => {
+    const arrow = e.target.closest('[data-slider-dir]');
+    if (!arrow) return;
+    const slider = arrow.closest('[data-agency-slider]');
+    if (!slider) return;
+    const total = Number(slider.dataset.sliderTotal || 0);
+    if (total <= 1) return;
+    const dir = Number(arrow.dataset.sliderDir || 1);
+    const current = Number(slider.dataset.sliderIndex || 0);
+    const next = ((current + dir) % total + total) % total;
+    slider.dataset.sliderIndex = String(next);
+    const track = slider.querySelector('.agency-slider__track');
+    if (track) track.style.transform = `translateX(-${next * 100}%)`;
+    const counter = slider.querySelector('[data-slider-current]');
+    if (counter) counter.textContent = String(next + 1).padStart(2, '0');
+  });
+}

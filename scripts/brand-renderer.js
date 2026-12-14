@@ -507,6 +507,56 @@ function renderAgencyCategoryMedia(category, clientName, unitTitle) {
     `;
   }
 
+  if (category.displayMode === 'slider' && items.length) {
+    return `
+      <div class="agency-slider" data-agency-slider data-slider-index="0" data-slider-total="${items.length}">
+        <div class="agency-slider__viewport">
+          <div class="agency-slider__track">
+            ${items
+              .map((item, idx) => {
+                const src = typeof item === 'string' ? item : item.src;
+                const alt =
+                  (typeof item === 'object' && (item.alt || item.label)) ||
+                  `${clientName} — ${category.nombre} ${idx + 1}`;
+                return `
+                  <div class="agency-slider__slide">
+                    <button
+                      type="button"
+                      class="agency-media__trigger"
+                      data-media-preview="image"
+                      data-media-src="${escapeHtml(src)}"
+                      data-media-title="${escapeHtml(alt)}"
+                      data-media-sub="${escapeHtml(subLabel)} · ${escapeHtml(category.nombre)}"
+                    >
+                      <img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" />
+                    </button>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+          ${
+            items.length > 1
+              ? `
+            <button type="button" class="agency-slider__arrow agency-slider__arrow--prev" data-slider-dir="-1" aria-label="Imagen anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+            </button>
+            <button type="button" class="agency-slider__arrow agency-slider__arrow--next" data-slider-dir="1" aria-label="Imagen siguiente">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+            </button>
+          `
+              : ''
+          }
+        </div>
+        ${
+          items.length > 1
+            ? `<div class="agency-slider__counter"><span data-slider-current>01</span> / ${String(items.length).padStart(2, '0')}</div>`
+            : ''
+        }
+      </div>
+    `;
+  }
+
   if (isVideo) {
     return `
       <div class="agency-media-grid agency-media-grid--videos">

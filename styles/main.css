@@ -6097,3 +6097,82 @@ main#top {
     transform: translateX(-50%);
   }
 }
+
+/* ==========================================================================
+   SLIDER DE CAMPAÑAS (1 LÁMINA GRANDE POR VEZ CON FLECHAS GRUESAS)
+   ========================================================================== */
+.agency-slider {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.agency-slider__viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow:
+    0 12px 32px rgba(17, 17, 17, 0.14),
+    0 3px 8px rgba(17, 17, 17, 0.08);
+}
+
+.agency-slider__track {
+  display: flex;
+  transition: transform 0.5s var(--ease-expo);
+}
+
+.agency-slider__slide {
+  flex: 0 0 100%;
+  width: 100%;
+}
+
+.agency-slider__slide .agency-media__trigger {
+  box-shadow: none;
+  transform: none;
+}
+
+.agency-slider__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(44px, 5vw, 58px);
+  height: clamp(44px, 5vw, 58px);
+  border-radius: 999px;
+  background-color: rgba(17, 17, 17, 0.42);
+  backdrop-filter: blur(4px);
+  color: rgba(255, 255, 255, 0.92);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 3;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.agency-slider__arrow svg {
+  width: 26px;
+  height: 26px;
+}
+
+.agency-slider__arrow--prev {
+  left: 1rem;
+}
+
+.agency-slider__arrow--next {
+  right: 1rem;
+}
+
+.agency-slider__arrow:hover {
+  background-color: rgba(255, 59, 29, 0.85);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.agency-slider__counter {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--pw-muted);
+  text-align: right;
+}

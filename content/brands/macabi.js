@@ -58,6 +58,7 @@ export default {
             {
               id: 'nombre-de-las-calles',
               nombre: 'NOMBRE DE LAS CALLES',
+              displayMode: 'slider',
               descripcion: 'Breve texto explicativo de la campaña Nombre de las calles.',
               carpeta: '/assets/brands/macabi/comunicacion-institucional/campanas/nombre-de-las-calles/',
               items: [],
@@ -65,6 +66,7 @@ export default {
             {
               id: 'proyecto-dorot',
               nombre: 'PROYECTO DOROT',
+              displayMode: 'slider',
               descripcion: 'Breve texto explicativo de la campaña Proyecto Dorot.',
               carpeta: '/assets/brands/macabi/comunicacion-institucional/campanas/proyecto-dorot/',
               items: [],
@@ -72,6 +74,7 @@ export default {
             {
               id: 'verano-2027',
               nombre: 'VERANO 2027',
+              displayMode: 'slider',
               descripcion: 'Breve texto explicativo de la campaña Verano 2027.',
               carpeta: '/assets/brands/macabi/comunicacion-institucional/campanas/verano-2027/',
               items: [],
