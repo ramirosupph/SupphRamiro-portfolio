@@ -94,12 +94,6 @@ export default {
               items: [],
             },
             {
-              id: 'historias',
-              nombre: 'HISTORIAS',
-              carpeta: '/assets/brands/macabi/comunicacion-institucional/piezas-individuales/historias/',
-              items: [],
-            },
-            {
               id: 'carruseles',
               nombre: 'CARRUSELES',
               carpeta: '/assets/brands/macabi/comunicacion-institucional/piezas-individuales/carruseles/',
