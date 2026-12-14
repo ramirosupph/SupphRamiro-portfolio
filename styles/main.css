@@ -2129,9 +2129,27 @@ main#top {
    CONTACT — Cierre Editorial
    ========================================================================== */
 .contact {
+  position: relative;
+  overflow: hidden;
   padding-block: clamp(5rem, 10vw, 8.5rem);
   background-color: var(--bg-paper);
   border-bottom: 1px solid var(--line-dark);
+}
+
+.contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/assets/about-texture.jpg') center / cover no-repeat;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.contact > * {
+  position: relative;
+  z-index: 1;
 }
 
 .contact__top {
