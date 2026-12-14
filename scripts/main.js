@@ -317,7 +317,7 @@ if (isFinePointer && !prefersReducedMotion && cursor) {
     card.addEventListener('mouseenter', () => {
       if (isProjectOpen) return;
       if (cursorLabel) {
-        cursorLabel.textContent = card.dataset.cursor || 'ABRIR ↗';
+        cursorLabel.textContent = card.dataset.cursor || 'ABRIR';
       }
       cursor.classList.add('is-expanded');
     });
