@@ -32,6 +32,8 @@ export default {
             {
               id: 'motions',
               nombre: 'MOTIONS',
+              mediaType: 'video',
+              hideCaptions: true,
               carpeta: '/assets/brands/motions/',
               items: [],
             },

@@ -624,7 +624,7 @@ function renderAgencyCategoryMedia(category, clientName, unitTitle) {
                     <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19" /></svg>
                   </span>
                 </button>
-                <figcaption class="agency-media__caption">${escapeHtml(alt)}</figcaption>
+                ${category.hideCaptions ? '' : `<figcaption class="agency-media__caption">${escapeHtml(alt)}</figcaption>`}
               </figure>
             `;
           })
