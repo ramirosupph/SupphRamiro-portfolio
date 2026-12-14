@@ -225,6 +225,7 @@ export default {
             {
               id: 'carteleria-y-afiches',
               nombre: 'CARTELERÍA Y AFICHES',
+              displayMode: 'paired',
               carpeta: '/assets/brands/macabi/carteleria-y-afiches/',
               items: [],
             },

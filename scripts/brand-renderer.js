@@ -507,6 +507,49 @@ function renderAgencyCategoryMedia(category, clientName, unitTitle) {
     `;
   }
 
+  if (category.displayMode === 'paired' && items.length) {
+    // Emparejar diseño (izquierda) con su mockup correspondiente (derecha):
+    // Médico (2 -> 1), Mascotas (3 -> 4), Bici (6 -> 5)
+    const findByNum = (num) =>
+      items.find((it) => new RegExp(`/${num}\\.(png|jpe?g|webp)$`, 'i').test(typeof it === 'string' ? it : it.src));
+    const ordered = [
+      findByNum(2),
+      findByNum(1),
+      findByNum(3),
+      findByNum(4),
+      findByNum(6),
+      findByNum(5),
+    ].filter(Boolean);
+    const displayItems = ordered.length === items.length ? ordered : items;
+
+    return `
+      <div class="agency-media-grid agency-media-grid--paired">
+        ${displayItems
+          .map((item, idx) => {
+            const src = typeof item === 'string' ? item : item.src;
+            const alt =
+              (typeof item === 'object' && (item.alt || item.label)) ||
+              `${clientName} — ${category.nombre} ${idx + 1}`;
+            return `
+              <figure class="agency-media">
+                <button
+                  type="button"
+                  class="agency-media__trigger"
+                  data-media-preview="image"
+                  data-media-src="${escapeHtml(src)}"
+                  data-media-title="${escapeHtml(alt)}"
+                  data-media-sub="${escapeHtml(subLabel)} · ${escapeHtml(category.nombre)}"
+                >
+                  <img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" />
+                </button>
+              </figure>
+            `;
+          })
+          .join('')}
+      </div>
+    `;
+  }
+
   if (category.displayMode === 'slider' && items.length) {
     return `
       <div class="agency-slider" data-agency-slider data-slider-index="0" data-slider-total="${items.length}">
