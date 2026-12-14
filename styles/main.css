@@ -6259,3 +6259,43 @@ main#top {
   display: block;
   pointer-events: none;
 }
+
+.agency-media-grid--motions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+  width: 100%;
+}
+
+.agency-media-grid--motions .agency-video {
+  width: 100%;
+  margin: 0;
+}
+
+.agency-media-grid--motions .agency-video__trigger {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  display: block;
+}
+
+.agency-media-grid--motions .agency-video__trigger video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.agency-media-grid--motions .agency-video:last-child {
+  grid-column: 1 / -1;
+}
+
+.agency-media-grid--motions .agency-video:last-child .agency-video__trigger {
+  aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 720px) {
+  .agency-media-grid--motions {
+    grid-template-columns: 1fr;
+  }
+}

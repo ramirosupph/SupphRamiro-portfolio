@@ -33,6 +33,7 @@ export default {
               id: 'motions',
               nombre: 'MOTIONS',
               mediaType: 'video',
+              displayMode: 'motions-grid',
               hideCaptions: true,
               carpeta: '/assets/brands/motions/',
               items: [],

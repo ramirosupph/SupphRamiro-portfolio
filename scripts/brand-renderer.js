@@ -601,8 +601,12 @@ function renderAgencyCategoryMedia(category, clientName, unitTitle) {
   }
 
   if (isVideo) {
+    const gridClass =
+      category.displayMode === 'motions-grid'
+        ? 'agency-media-grid agency-media-grid--videos agency-media-grid--motions'
+        : 'agency-media-grid agency-media-grid--videos';
     return `
-      <div class="agency-media-grid agency-media-grid--videos">
+      <div class="${gridClass}">
         ${items
           .map((item, idx) => {
             const src = typeof item === 'string' ? item : item.src;
