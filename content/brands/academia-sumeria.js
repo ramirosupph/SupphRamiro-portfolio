@@ -37,14 +37,14 @@ export default {
   ],
   clientes: [
     {
-      id: 'posteos',
-      nombre: 'POSTEOS',
+      id: 'carruseles',
+      nombre: 'CARRUSELES',
       descripcion: '',
       categorias: [
         {
           id: 'general',
-          nombre: 'POSTEOS',
-          carpeta: '/assets/brands/academia-sumeria/posteos/',
+          nombre: 'CARRUSELES',
+          carpeta: '/assets/brands/academia-sumeria/carruseles/',
           items: [],
         },
       ],
@@ -63,14 +63,14 @@ export default {
       ],
     },
     {
-      id: 'carruseles',
-      nombre: 'CARRUSELES',
+      id: 'posteos',
+      nombre: 'POSTEOS',
       descripcion: '',
       categorias: [
         {
           id: 'general',
-          nombre: 'CARRUSELES',
-          carpeta: '/assets/brands/academia-sumeria/carruseles/',
+          nombre: 'POSTEOS',
+          carpeta: '/assets/brands/academia-sumeria/posteos/',
           items: [],
         },
       ],
