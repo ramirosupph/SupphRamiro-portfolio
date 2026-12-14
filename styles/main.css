@@ -886,9 +886,27 @@ main#top {
 }
 
 .about {
+  position: relative;
+  overflow: hidden;
   padding-top: clamp(2.25rem, 4.5vw, 3.5rem);
   padding-bottom: clamp(5rem, 10vw, 8.5rem);
   background-color: var(--bg-paper);
+}
+
+.about::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/assets/about-texture.jpg') center / cover no-repeat;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about > * {
+  position: relative;
+  z-index: 1;
 }
 
 .about__editorial-grid {
