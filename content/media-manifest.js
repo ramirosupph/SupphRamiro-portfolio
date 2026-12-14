@@ -210,7 +210,20 @@ export const VIDEO_MANIFEST = {
     "/assets/brands/macabi/videos/redes-sociales/":  [
                                                          "/assets/brands/macabi/videos/redes-sociales/CAMPUS%20DE%20B%C3%81SQUET.mp4",
                                                          "/assets/brands/macabi/videos/redes-sociales/Inauguramos%20Tel%20Nitzan.mp4"
-                                                     ]
+                                                     ],
+    "/assets/brands/puey/efectivo-si/reels/":  [
+                                                   "/assets/brands/puey/efectivo-si/reels/Vacaciones%20de%20invierno.mp4",
+                                                   "/assets/brands/puey/efectivo-si/reels/%F0%9F%8D%82%20Renov%C3%A1%20tu%20hogar%20este%20oto%C3%B1o%20con%20Efectivo%20S%C3%AD%20.mp4"
+                                               ],
+    "/assets/brands/puey/la-caja-seguros/reels/":  [
+                                                       "/assets/brands/puey/la-caja-seguros/reels/Cobertura.mp4",
+                                                       "/assets/brands/puey/la-caja-seguros/reels/Descarg%C3%A1%20nuestra%20app%20y%20fijate.mp4",
+                                                       "/assets/brands/puey/la-caja-seguros/reels/Mascota.mp4",
+                                                       "/assets/brands/puey/la-caja-seguros/reels/Mitos%20y%20verdades%20sobre%20el%20Seguro%20de%20Hogar%20%F0%9F%91%80%F0%9F%8F%A1_%C2%BFTe%20sirvi%C3%B3%20este%20video%20Dejannos%20en%20comentarios%20si%20.mp4",
+                                                       "/assets/brands/puey/la-caja-seguros/reels/Renault%20tc%20.mp4",
+                                                       "/assets/brands/puey/la-caja-seguros/reels/Vacaciones.mp4",
+                                                       "/assets/brands/puey/la-caja-seguros/reels/Vehiculos%20mv.mp4"
+                                                   ]
 };
 
 export const TRUSTED_LOGOS = [
