@@ -6236,7 +6236,7 @@ main#top {
 }
 
 .agency-hero__logo-img--large {
-  height: clamp(95px, 12vw, 155px);
+  height: clamp(200px, 26vw, 320px);
   max-height: none;
   width: auto;
   max-width: 100%;
