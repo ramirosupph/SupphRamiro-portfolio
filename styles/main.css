@@ -6063,9 +6063,9 @@ main#top {
 }
 
 .trusted-bar__logo {
-  height: clamp(54px, 6vw, 78px);
+  height: clamp(81px, 9vw, 117px);
   width: auto;
-  max-width: 190px;
+  max-width: 285px;
   object-fit: contain;
   opacity: 0.95;
   filter: brightness(0) invert(1);
