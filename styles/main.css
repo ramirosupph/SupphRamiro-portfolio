@@ -5589,27 +5589,28 @@ main#top {
   color: var(--pw-muted);
 }
 
-/* Videos con mismo alto uniforme y ancho proporcional según formato */
+/* Videos ocupando todo el ancho disponible de forma uniforme sin importar proporción */
 .agency-media-grid--videos {
   display: flex;
   flex-wrap: wrap;
   gap: clamp(1rem, 2vw, 1.75rem);
-  align-items: flex-start;
+  width: 100%;
+  align-items: stretch;
 }
 
 .agency-media-grid--videos .agency-video {
-  flex: 0 0 auto;
+  flex: 1 1 clamp(200px, 22%, 280px);
+  min-width: 0;
   max-width: 100%;
 }
 
 .agency-video__trigger {
   position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  height: clamp(230px, 28vw, 360px);
-  width: auto;
-  max-width: 100%;
+  height: clamp(280px, 34vw, 420px);
+  width: 100%;
   padding: 0;
   overflow: hidden;
   background-color: #050505;
@@ -5628,9 +5629,8 @@ main#top {
 
 .agency-video__trigger video {
   height: 100%;
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
+  width: 100%;
+  object-fit: cover;
   display: block;
 }
 
