@@ -7,22 +7,22 @@ const PUEY_CLIENTES = [
   {
     id: 'jeep',
     nombre: 'JEEP',
-    logo: '/assets/brands/puey/logos/jeep.webp',
+    logo: '/assets/logos/puey/jeep.webp',
   },
   {
     id: 'la-caja-seguros',
     nombre: 'LA CAJA SEGUROS',
-    logo: '/assets/brands/puey/logos/la-caja.png',
+    logo: '/assets/logos/puey/la-caja.png',
   },
   {
     id: 'efectivo-si',
     nombre: 'EFECTIVO SÍ',
-    logo: '/assets/brands/puey/logos/efectivo-si.png',
+    logo: '/assets/logos/puey/efectivo-si.png',
   },
   {
     id: 'hospital-italiano',
     nombre: 'HOSPITAL ITALIANO',
-    logo: '/assets/brands/puey/logos/hospital-italiano.png',
+    logo: '/assets/logos/puey/hospital-italiano.png',
   },
 ];
 
