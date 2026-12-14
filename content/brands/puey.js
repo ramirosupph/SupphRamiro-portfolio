@@ -92,6 +92,7 @@ export default {
           {
             id: 'reels',
             nombre: 'REELS',
+            mediaType: 'video',
             carpeta: `/assets/brands/puey/${cli.id}/reels/`,
             items: [],
           },
