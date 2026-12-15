@@ -21,6 +21,18 @@ export const MEDIA_MANIFEST = {
                                                      "/assets/brands/academia-sumeria/posteos/copy.png",
                                                      "/assets/brands/academia-sumeria/posteos/Somos%20sumeria.jpg"
                                                  ],
+    "/assets/brands/capitano-agency/brochures-dt/matias-diaz/":  [
+                                                                     "/assets/brands/capitano-agency/brochures-dt/matias-diaz/1.png",
+                                                                     "/assets/brands/capitano-agency/brochures-dt/matias-diaz/2.png",
+                                                                     "/assets/brands/capitano-agency/brochures-dt/matias-diaz/3.png",
+                                                                     "/assets/brands/capitano-agency/brochures-dt/matias-diaz/4.png",
+                                                                     "/assets/brands/capitano-agency/brochures-dt/matias-diaz/5.png",
+                                                                     "/assets/brands/capitano-agency/brochures-dt/matias-diaz/6.png",
+                                                                     "/assets/brands/capitano-agency/brochures-dt/matias-diaz/7.png",
+                                                                     "/assets/brands/capitano-agency/brochures-dt/matias-diaz/8.png",
+                                                                     "/assets/brands/capitano-agency/brochures-dt/matias-diaz/9.png",
+                                                                     "/assets/brands/capitano-agency/brochures-dt/matias-diaz/10.png"
+                                                                 ],
     "/assets/brands/capitano-agency/jugadores-profesionales/post/":  [
                                                                          "/assets/brands/capitano-agency/jugadores-profesionales/post/2031.jpg",
                                                                          "/assets/brands/capitano-agency/jugadores-profesionales/post/Castillo.jpg",
@@ -211,6 +223,7 @@ export const VIDEO_MANIFEST = {
     "/assets/brands/capitano-agency/contenido-de-capitano/reels/":  [
                                                                         "/assets/brands/capitano-agency/contenido-de-capitano/reels/cap.mp4",
                                                                         "/assets/brands/capitano-agency/contenido-de-capitano/reels/Casillas.mp4",
+                                                                        "/assets/brands/capitano-agency/contenido-de-capitano/reels/lfa.mp4",
                                                                         "/assets/brands/capitano-agency/contenido-de-capitano/reels/mdp.mp4"
                                                                     ],
     "/assets/brands/capitano-agency/jugadores-profesionales/reels/":  [
