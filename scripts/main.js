@@ -348,17 +348,6 @@ document.querySelectorAll('.island__trigger').forEach((triggerBtn) => {
     if (!island) return;
 
     const willOpen = !island.classList.contains('is-open');
-    if (willOpen) {
-      document.querySelectorAll('.island.is-open').forEach((other) => {
-        if (other === island) return;
-        other.classList.remove('is-open');
-        const otherTrigger = other.querySelector('.island__trigger');
-        const otherPanelId = otherTrigger?.getAttribute('aria-controls');
-        const otherPanel = otherPanelId ? document.getElementById(otherPanelId) : null;
-        otherTrigger?.setAttribute('aria-expanded', 'false');
-        otherPanel?.setAttribute('aria-hidden', 'true');
-      });
-    }
     island.classList.toggle('is-open', willOpen);
     triggerBtn.setAttribute('aria-expanded', String(willOpen));
     panel?.setAttribute('aria-hidden', String(!willOpen));
