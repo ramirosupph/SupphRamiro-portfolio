@@ -5,6 +5,9 @@
    ========================================================================== */
 
 export const MEDIA_MANIFEST = {
+    "/assets/brands/puey/la-caja-seguros/contenido-grafico/":  [
+                                                                    "/assets/brands/puey/la-caja-seguros/contenido-grafico/1-la-caja.jpg"
+                                                                ],
     "/assets/brands/puey/jeep/contenido-grafico/":  [
                                                          "/assets/brands/puey/jeep/contenido-grafico/1-jeep.jpg"
                                                      ],
