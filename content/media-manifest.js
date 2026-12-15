@@ -21,6 +21,14 @@ export const MEDIA_MANIFEST = {
                                                      "/assets/brands/academia-sumeria/posteos/copy.png",
                                                      "/assets/brands/academia-sumeria/posteos/Somos%20sumeria.jpg"
                                                  ],
+    "/assets/brands/capitano-agency/jugadores-profesionales/post/":  [
+                                                                         "/assets/brands/capitano-agency/jugadores-profesionales/post/2031.jpg",
+                                                                         "/assets/brands/capitano-agency/jugadores-profesionales/post/Castillo.jpg",
+                                                                         "/assets/brands/capitano-agency/jugadores-profesionales/post/seth-10-B3K-XJGn.jpg",
+                                                                         "/assets/brands/capitano-agency/jugadores-profesionales/post/stu.jpg",
+                                                                         "/assets/brands/capitano-agency/jugadores-profesionales/post/toranzo.jpg",
+                                                                         "/assets/brands/capitano-agency/jugadores-profesionales/post/vegetti.jpg"
+                                                                     ],
     "/assets/brands/faith-studio/":  [
                                          "/assets/brands/faith-studio/01.jpg",
                                          "/assets/brands/faith-studio/02.jpg",
