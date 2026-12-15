@@ -6633,9 +6633,9 @@ main#top {
    Grano fino continuo sin costuras ni estiramiento (no afecta la página principal)
    ========================================================================== */
 .project-window .project-scroller {
-  background-color: #f9f7f2;
+  background-color: #f6f4ef;
   background-image: url('/assets/paper-texture.png');
   background-repeat: repeat;
-  background-size: 300px 300px;
+  background-size: 512px 512px;
   background-attachment: local;
 }
