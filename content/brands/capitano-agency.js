@@ -135,7 +135,8 @@ export default {
                 },
                 {
                   src: '/assets/brands/capitano-agency/agencias-de-scouting/diseno-de-logos/2-ts-management.png',
-                  alt: 'TS Management',
+                  previewSrc: '/assets/logos/scouting/tobal-manual.jpg',
+                  alt: 'Tobal Sport Management',
                 },
                 {
                   src: '/assets/brands/capitano-agency/agencias-de-scouting/diseno-de-logos/3-next-agency.png',
