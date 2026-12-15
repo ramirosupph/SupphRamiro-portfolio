@@ -126,8 +126,22 @@ export default {
             {
               id: 'diseno-de-logos',
               nombre: 'Diseño de logos',
+              displayMode: 'logos-trio',
               carpeta: '/assets/brands/capitano-agency/agencias-de-scouting/diseno-de-logos/',
-              items: [],
+              items: [
+                {
+                  src: '/assets/brands/capitano-agency/agencias-de-scouting/diseno-de-logos/1-n-scouting.png',
+                  alt: 'Logo Agencia de Scouting 1',
+                },
+                {
+                  src: '/assets/brands/capitano-agency/agencias-de-scouting/diseno-de-logos/2-ts-management.png',
+                  alt: 'TS Management',
+                },
+                {
+                  src: '/assets/brands/capitano-agency/agencias-de-scouting/diseno-de-logos/3-next-agency.png',
+                  alt: 'NEXT Agency',
+                },
+              ],
             },
           ],
         },

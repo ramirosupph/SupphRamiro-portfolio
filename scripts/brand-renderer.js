@@ -638,15 +638,19 @@ function renderAgencyCategoryMedia(category, clientName, unitTitle) {
   }
 
   const isCarousel = /carrusel/i.test(`${category.id || ''} ${category.nombre || ''} ${category.carpeta || ''}`);
-  const gridModClass = isCarousel
-    ? 'agency-media-grid--single'
-    : 'agency-media-grid--duo-mobile';
+  const gridModClass =
+    category.displayMode === 'logos-trio'
+      ? 'agency-media-grid--logos-trio'
+      : isCarousel
+        ? 'agency-media-grid--single'
+        : 'agency-media-grid--duo-mobile';
 
   return `
     <div class="agency-media-grid ${gridModClass}">
       ${items
         .map((item, idx) => {
           const src = typeof item === 'string' ? item : item.src;
+          const previewSrc = (typeof item === 'object' && item.previewSrc) || src;
           const alt =
             (typeof item === 'object' && (item.alt || item.label)) ||
             `${clientName} — ${category.nombre} ${idx + 1}`;
@@ -656,7 +660,7 @@ function renderAgencyCategoryMedia(category, clientName, unitTitle) {
                 type="button"
                 class="agency-media__trigger"
                 data-media-preview="image"
-                data-media-src="${escapeHtml(src)}"
+                data-media-src="${escapeHtml(previewSrc)}"
                 data-media-title="${escapeHtml(alt)}"
                 data-media-sub="${escapeHtml(subLabel)} · ${escapeHtml(category.nombre)}"
               >
