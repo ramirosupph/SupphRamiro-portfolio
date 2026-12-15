@@ -6633,9 +6633,9 @@ main#top {
    Grano fino continuo sin costuras ni estiramiento (no afecta la página principal)
    ========================================================================== */
 .project-window .project-scroller {
-  background-color: #faf8f5;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.45  0 0 0 0 0.42  0 0 0 0 0.36  0 0 0 0.30 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23paper)'/%3E%3C/svg%3E");
+  background-color: #f9f7f2;
+  background-image: url('/assets/paper-texture.png');
   background-repeat: repeat;
-  background-size: 240px 240px;
+  background-size: 300px 300px;
   background-attachment: local;
 }
