@@ -593,7 +593,25 @@ function renderLightboxImageAt(index) {
 
   lightboxTitle.textContent = title;
   lightboxSub.textContent = sub;
+  lightboxBody.classList.remove('is-tall', 'is-zoomed');
   lightboxBody.innerHTML = `<img src="${src}" alt="${title}" />`;
+
+  const img = lightboxBody.querySelector('img');
+  if (img) {
+    const checkTall = () => {
+      if (img.naturalWidth && img.naturalHeight > img.naturalWidth * 1.5) {
+        lightboxBody.classList.add('is-tall');
+        lightboxBody.scrollTop = 0;
+      }
+    };
+    if (img.complete) checkTall();
+    else img.addEventListener('load', checkTall, { once: true });
+    img.addEventListener('click', () => {
+      if (lightboxBody.classList.contains('is-tall')) {
+        lightboxBody.classList.toggle('is-zoomed');
+      }
+    });
+  }
 
   const hasMultiple = lightboxItems.length > 1;
   if (lightboxCounter) {

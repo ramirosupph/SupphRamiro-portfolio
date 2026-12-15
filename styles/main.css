@@ -6334,3 +6334,25 @@ main#top {
     grid-template-columns: 1fr;
   }
 }
+
+.media-lightbox__body.is-tall {
+  max-height: 76vh;
+  overflow: auto;
+  display: block;
+}
+
+.media-lightbox__body.is-tall img {
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  max-height: none;
+  margin-inline: auto;
+  display: block;
+  cursor: zoom-in;
+}
+
+.media-lightbox__body.is-tall.is-zoomed img {
+  max-width: none;
+  width: 150%;
+  cursor: zoom-out;
+}

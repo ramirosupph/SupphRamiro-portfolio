@@ -9,7 +9,7 @@ export default {
   name: 'CAPITANO AGENCY',
   layout: 'agency-case',
   roleLabel: 'MI ROL',
-  role: 'DISEÑADOR FREELANCE',
+  role: 'DISEÑADOR Y EDITOR DE VIDEOS FREELANCE',
   indexLabel: 'APARTADOS',
   context: 'Agencia de Marketing Deportivo',
   intro:
