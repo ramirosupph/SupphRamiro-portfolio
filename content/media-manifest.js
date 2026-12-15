@@ -200,6 +200,19 @@ export const MEDIA_MANIFEST = {
 };
 
 export const VIDEO_MANIFEST = {
+    "/assets/brands/capitano-agency/contenido-de-capitano/reels/":  [
+                                                                        "/assets/brands/capitano-agency/contenido-de-capitano/reels/cap.mp4",
+                                                                        "/assets/brands/capitano-agency/contenido-de-capitano/reels/Casillas.mp4",
+                                                                        "/assets/brands/capitano-agency/contenido-de-capitano/reels/mdp.mp4"
+                                                                    ],
+    "/assets/brands/capitano-agency/jugadores-profesionales/reels/":  [
+                                                                          "/assets/brands/capitano-agency/jugadores-profesionales/reels/infran%202.mp4",
+                                                                          "/assets/brands/capitano-agency/jugadores-profesionales/reels/mateo%20denis.mp4",
+                                                                          "/assets/brands/capitano-agency/jugadores-profesionales/reels/NACHO%20RODR%C3%8DGUEZ-%20EL%20BALANCE%20DE%20MARZO%20%E2%9A%A1%EF%B8%8F%E2%9A%BDUn%20repaso%20por%20lo%20mejor%20del%2010%20del%20Bohemio%20en%20la%20Primera.mp4",
+                                                                          "/assets/brands/capitano-agency/jugadores-profesionales/reels/RESUMEN%20DE%20FEBRERO-%20TALENTO%20CAPITANO%20%E2%9A%BD%EF%B8%8F%F0%9F%93%8ARepasamos%20lo%20mejor%20de%20Edisson%20Restrepo%2C%20Alejo%20Tello%2C%20Fe.mp4",
+                                                                          "/assets/brands/capitano-agency/jugadores-profesionales/reels/Una%20forma%20distinta%20de%20conectar%20con%20jugadores%2C%20proyectos%20deportivos%20y%20conocerlos%20desde%20otro%20lugar.mp4",
+                                                                          "/assets/brands/capitano-agency/jugadores-profesionales/reels/%F0%9F%8E%99%EF%B8%8F%E2%9A%BD%EF%B8%8F%E2%9D%A4%EF%B8%8F%20El%20primer%20gol%20en%20Deportivo%20Cuenca%2C%20el%20debut%20en%20racing%20y%20el%20desaf%C3%ADo%20personal%20de%20vivir%20y%20j.mp4"
+                                                                      ],
     "/assets/brands/kevingston-alto-palermo/":  [
                                                     "/assets/brands/kevingston-alto-palermo/Video%20IA.mp4"
                                                 ],
