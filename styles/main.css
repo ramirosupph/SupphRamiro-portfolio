@@ -6385,3 +6385,245 @@ main#top {
   display: block;
   pointer-events: none;
 }
+
+/* ==========================================================================
+   AUDITORÍA Y PULIDO INTEGRAL MOBILE (Solo <= 900px / <= 760px / <= 640px)
+   No altera la vista desktop.
+   ========================================================================== */
+@media (max-width: 900px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  .about__editorial-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .portrait-col {
+    position: static;
+    grid-column: 1 / -1;
+    max-width: 340px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .about__content-col,
+  .about__right-col {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .brands-grid,
+  .brands-grid--3 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .brands-grid > .brand-card,
+  .brands-grid--3 > .brand-card {
+    grid-column: 1 / -1;
+    min-height: 195px;
+  }
+
+  .agency-client__header--with-logo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .agency-client__logo {
+    align-self: flex-start;
+    justify-content: flex-start;
+  }
+
+  .agency-client__logo img {
+    max-height: 52px;
+    max-width: 170px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .agency-client__title-row {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .project-header__inner {
+    padding-inline: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-inline: 1.15rem;
+  }
+
+  .about {
+    padding-top: 1.75rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .about__lead {
+    font-size: clamp(1.35rem, 6vw, 1.75rem);
+    line-height: 1.25;
+  }
+
+  .island__trigger {
+    padding: 1rem 1.1rem;
+    min-height: 52px;
+  }
+
+  .island__body-inner {
+    padding: 0 1.1rem 1.25rem;
+  }
+
+  .trusted-bar {
+    padding-block: 1.15rem;
+  }
+
+  .trusted-bar__title {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.75rem;
+  }
+
+  .trusted-bar__group {
+    gap: 2.25rem;
+    padding-right: 2.25rem;
+  }
+
+  .trusted-bar__logo {
+    height: 48px;
+    max-width: 140px;
+  }
+
+  .works {
+    padding-block: 3.5rem;
+  }
+
+  .works__title {
+    font-size: clamp(2.1rem, 10vw, 2.9rem);
+  }
+
+  .brand-card__davinci-logo {
+    height: 28px;
+  }
+
+  .agency-hero {
+    padding-block: 1.5rem 2rem;
+    gap: 1.5rem;
+  }
+
+  .agency-hero__title {
+    font-size: clamp(1.85rem, 8.5vw, 2.6rem);
+    line-height: 0.98;
+    overflow-wrap: break-word;
+  }
+
+  .agency-hero__title--compact {
+    font-size: clamp(1.45rem, 6.8vw, 2.05rem);
+    line-height: 1.02;
+  }
+
+  .agency-hero__logo-img--large {
+    height: clamp(110px, 32vw, 165px);
+  }
+
+  .agency-hero__palette-box {
+    grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+    gap: 0.4rem;
+  }
+
+  .agency-client__title {
+    font-size: clamp(1.35rem, 6.2vw, 1.85rem);
+    line-height: 1.08;
+    overflow-wrap: break-word;
+  }
+
+  .agency-tabs {
+    gap: 0.35rem 1rem;
+  }
+
+  .agency-tab {
+    min-height: 40px;
+    padding-block: 0.45rem;
+    font-size: 0.78rem;
+  }
+
+  .agency-client-index {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .agency-client-index__links {
+    gap: 0.45rem 0.9rem;
+  }
+
+  .agency-media-grid--paired {
+    gap: 0.65rem;
+  }
+
+  .agency-media-grid--videos .agency-video {
+    flex: 1 1 100%;
+  }
+
+  .agency-video__trigger {
+    height: clamp(210px, 56vw, 290px);
+  }
+
+  .agency-slider__arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .agency-slider__arrow--prev {
+    left: 0.5rem;
+  }
+
+  .agency-slider__arrow--next {
+    right: 0.5rem;
+  }
+
+  .contact {
+    padding-block: 3.5rem;
+  }
+
+  .contact__title {
+    font-size: clamp(2.1rem, 10vw, 2.9rem);
+  }
+
+  .contact__grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .contact-form__submit {
+    width: 100%;
+    text-align: center;
+  }
+
+  .media-lightbox__dialog {
+    width: 96vw;
+    padding: 0.85rem;
+  }
+
+  .media-lightbox__body.is-tall {
+    max-height: 78vh;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .brand-card:hover,
+  .agency-media__trigger:hover,
+  .agency-media__trigger:hover img,
+  .agency-video__trigger:hover,
+  .agency-video__trigger:hover .agency-video__play,
+  .contact-form__submit:hover {
+    transform: none;
+  }
+}
