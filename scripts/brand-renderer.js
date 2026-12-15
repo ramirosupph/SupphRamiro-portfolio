@@ -643,13 +643,23 @@ function renderAgencyCategoryMedia(category, clientName, unitTitle) {
   const gridModClass =
     category.displayMode === 'logos-trio'
       ? 'agency-media-grid--logos-trio'
-      : isSingleWidth
-        ? 'agency-media-grid--single'
-        : 'agency-media-grid--duo-mobile';
+      : category.displayMode === 'posts-plus-carousel'
+        ? 'agency-media-grid--posts-carousel'
+        : isSingleWidth
+          ? 'agency-media-grid--single'
+          : 'agency-media-grid--duo-mobile';
+
+  const orderedItems =
+    category.displayMode === 'posts-plus-carousel'
+      ? [
+          ...items.filter((it) => !/carru/i.test(typeof it === 'string' ? it : it.src)),
+          ...items.filter((it) => /carru/i.test(typeof it === 'string' ? it : it.src)),
+        ]
+      : items;
 
   return `
     <div class="agency-media-grid ${gridModClass}">
-      ${items
+      ${orderedItems
         .map((item, idx) => {
           const src = typeof item === 'string' ? item : item.src;
           const previewSrc = (typeof item === 'object' && item.previewSrc) || src;

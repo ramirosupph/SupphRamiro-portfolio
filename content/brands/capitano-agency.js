@@ -40,6 +40,7 @@ export default {
             {
               id: 'post',
               nombre: 'Post',
+              displayMode: 'posts-plus-carousel',
               carpeta: '/assets/brands/capitano-agency/contenido-de-capitano/post/',
               items: [],
             },
