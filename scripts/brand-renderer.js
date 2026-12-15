@@ -746,7 +746,7 @@ function renderAgencyCaseHtml(brand, adjacent) {
   const socials = Array.isArray(brand.socials) ? brand.socials : [];
 
   const logoHtml = brand.caseLogo
-    ? `<img src="${escapeHtml(brand.caseLogo)}" alt="${escapeHtml(brand.name)}" class="agency-hero__logo-img ${brand.slug === 'landings-tesis' ? 'agency-hero__logo-img--compact' : ''} ${brand.slug === 'academia-sumeria' || brand.slug === 'capitano-agency' ? 'agency-hero__logo-img--large' : ''}" />`
+    ? `<img src="${escapeHtml(brand.caseLogo)}" alt="${escapeHtml(brand.name)}" class="agency-hero__logo-img ${brand.slug === 'landings-tesis' ? 'agency-hero__logo-img--compact' : ''} ${brand.slug === 'academia-sumeria' ? 'agency-hero__logo-img--large' : ''}" />`
     : renderBrandLogo(brand);
 
   const clientNavHtml = clientes
