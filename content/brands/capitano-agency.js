@@ -100,12 +100,6 @@ export default {
               items: [],
             },
             {
-              id: 'historias',
-              nombre: 'Historias',
-              carpeta: '/assets/brands/capitano-agency/3v3-basquet/historias/',
-              items: [],
-            },
-            {
               id: 'carruseles',
               nombre: 'Carruseles',
               carpeta: '/assets/brands/capitano-agency/3v3-basquet/carruseles/',
