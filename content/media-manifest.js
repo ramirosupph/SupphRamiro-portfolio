@@ -27,6 +27,9 @@ export const MEDIA_MANIFEST = {
                                                                    "/assets/brands/capitano-agency/3v3-basquet/carruseles/mundo.png"
                                                                ],
     "/assets/brands/capitano-agency/3v3-basquet/posteos/":  [
+                                                                "/assets/brands/capitano-agency/3v3-basquet/posteos/la-legion-2-B53n-5og.jpg",
+                                                                "/assets/brands/capitano-agency/3v3-basquet/posteos/la-legion-3-C4bOswCu.jpg",
+                                                                "/assets/brands/capitano-agency/3v3-basquet/posteos/la-legion-6-BDpOPk_H.jpg",
                                                                 "/assets/brands/capitano-agency/3v3-basquet/posteos/legion%20(2).png",
                                                                 "/assets/brands/capitano-agency/3v3-basquet/posteos/legion%20(3).png",
                                                                 "/assets/brands/capitano-agency/3v3-basquet/posteos/legion%20(4).png",
