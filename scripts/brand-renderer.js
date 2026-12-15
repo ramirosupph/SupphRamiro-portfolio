@@ -775,7 +775,7 @@ function renderAgencyCaseHtml(brand, adjacent) {
         <div class="agency-hero__main ${brand.phoneMockup ? 'agency-hero__main--with-phone' : ''}">
           <div class="agency-hero__identity">
             <div class="agency-hero__logo">${logoHtml}</div>
-            ${brand.hideHeroTitle ? '' : `<h2 class="agency-hero__title" id="projectTitle">${brand.titleHtml || escapeHtml(brand.name)}</h2>`}
+            ${brand.hideHeroTitle ? '' : `<h2 class="agency-hero__title ${brand.name && brand.name.length > 14 ? 'agency-hero__title--compact' : ''}" id="projectTitle">${brand.titleHtml || escapeHtml(brand.name)}</h2>`}
             <p class="agency-hero__sub">${escapeHtml(brand.context)}</p>
             ${
               Array.isArray(brand.heroPalette) && brand.heroPalette.length
