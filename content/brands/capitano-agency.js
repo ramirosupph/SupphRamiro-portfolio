@@ -16,7 +16,18 @@ export default {
     'Agencia de Marketing especializada en diseño y creación de contenido orientado al deporte. Durante mi lapso como diseñador freelance, realicé trabajos para jugadores y directores técnicos profesionales, agencias de scouting y diversos torneos amateur de fútbol y básquet.',
   logo: null,
   caseLogo: '/assets/logos/capitano-agency.png',
-  socials: [],
+  socials: [
+    {
+      label: 'Instagram',
+      url: 'https://www.instagram.com/capitanoagency/?hl=es',
+      type: 'instagram',
+    },
+    {
+      label: 'Sitio Web',
+      url: 'https://capitanoagency.com.ar/',
+      type: 'web',
+    },
+  ],
   clientes: [
     {
       id: 'contenido-de-capitano',
