@@ -6,16 +6,16 @@
 
 export const MEDIA_MANIFEST = {
     "/assets/brands/puey/hospital-italiano/contenido-grafico/":  [
-                                                                      "/assets/brands/puey/hospital-italiano/contenido-grafico/1-hospital-italiano.jpg"
+                                                                      "/assets/brands/puey/hospital-italiano/contenido-grafico/hosp.jpg"
                                                                   ],
     "/assets/brands/puey/la-caja-seguros/contenido-grafico/":  [
-                                                                    "/assets/brands/puey/la-caja-seguros/contenido-grafico/1-la-caja.jpg"
+                                                                    "/assets/brands/puey/la-caja-seguros/contenido-grafico/la%20caja.jpg"
                                                                 ],
     "/assets/brands/puey/jeep/contenido-grafico/":  [
-                                                         "/assets/brands/puey/jeep/contenido-grafico/1-jeep.jpg"
+                                                         "/assets/brands/puey/jeep/contenido-grafico/jeep.jpg"
                                                      ],
     "/assets/brands/puey/efectivo-si/contenido-grafico/":  [
-                                                                "/assets/brands/puey/efectivo-si/contenido-grafico/1-efectivo-si.jpg"
+                                                                "/assets/brands/puey/efectivo-si/contenido-grafico/efectivo%20si.jpg"
                                                             ],
     "/assets/brands/academia-sumeria/carruseles/":  [
                                                         "/assets/brands/academia-sumeria/carruseles/Carrusel%20-%20sumeria.png",
