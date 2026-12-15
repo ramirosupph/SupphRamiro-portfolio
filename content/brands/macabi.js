@@ -16,7 +16,7 @@ export default {
   hideHeroTitle: true,
   context: '',
   intro:
-    'Institución social, cultural y deportiva ubicada en Buenos Aires, con sede central y campo de deportes. Mi rol fue el de diseñador multimedia, elaborando piezas gráficas y edición de videos para redes sociales y pauta publicitaria.',
+    'Institución social, cultural y deportiva ubicada en Buenos Aires, con sede central y campo de deportes. Mi rol fue el de diseñador multimedia, elaborando cartelería y piezas estáticas/animadas para redes sociales y pauta publicitaria. Trabajé tanto en la comunicación institucional como en dos de sus 4 áreas más importantes: Deportes y Cultura.',
   logo: null,
   caseLogo: '/assets/experience/macabi.png',
   heroPalette: [
