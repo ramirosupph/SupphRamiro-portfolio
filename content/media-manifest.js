@@ -5,19 +5,6 @@
    ========================================================================== */
 
 export const MEDIA_MANIFEST = {
-    "/assets/brands/puey/hospital-italiano/contenido-grafico/":  [
-                                                                      "/assets/brands/puey/hospital-italiano/contenido-grafico/hosp.jpg"
-                                                                  ],
-    "/assets/brands/puey/la-caja-seguros/contenido-grafico/":  [
-                                                                    "/assets/brands/puey/la-caja-seguros/contenido-grafico/la%20caja%201.jpg",
-                                                                    "/assets/brands/puey/la-caja-seguros/contenido-grafico/la%20caja%202.jpg"
-                                                                ],
-    "/assets/brands/puey/jeep/contenido-grafico/":  [
-                                                         "/assets/brands/puey/jeep/contenido-grafico/jeep.jpg"
-                                                     ],
-    "/assets/brands/puey/efectivo-si/contenido-grafico/":  [
-                                                                "/assets/brands/puey/efectivo-si/contenido-grafico/efectivo%20si.jpg"
-                                                            ],
     "/assets/brands/academia-sumeria/carruseles/":  [
                                                         "/assets/brands/academia-sumeria/carruseles/Carrusel%20-%20sumeria.png",
                                                         "/assets/brands/academia-sumeria/carruseles/CARRUSEL%20MOCKUP.png"
@@ -88,6 +75,13 @@ export const MEDIA_MANIFEST = {
                                                                      "/assets/brands/capitano-agency/brochures-dt/matias-diaz/9.png",
                                                                      "/assets/brands/capitano-agency/brochures-dt/matias-diaz/10.png"
                                                                  ],
+    "/assets/brands/capitano-agency/contenido-de-capitano/post/":  [
+                                                                       "/assets/brands/capitano-agency/contenido-de-capitano/post/carru-capitano.jpg",
+                                                                       "/assets/brands/capitano-agency/contenido-de-capitano/post/post-capitano.jpg",
+                                                                       "/assets/brands/capitano-agency/contenido-de-capitano/post/post-capitano-2.jpg",
+                                                                       "/assets/brands/capitano-agency/contenido-de-capitano/post/post-capitano-3.jpg",
+                                                                       "/assets/brands/capitano-agency/contenido-de-capitano/post/unnamed.jpg"
+                                                                   ],
     "/assets/brands/capitano-agency/jugadores-profesionales/post/":  [
                                                                          "/assets/brands/capitano-agency/jugadores-profesionales/post/2031.jpg",
                                                                          "/assets/brands/capitano-agency/jugadores-profesionales/post/CAMARDA.jpg",
@@ -101,6 +95,8 @@ export const MEDIA_MANIFEST = {
     "/assets/brands/capitano-agency/jugadores-profesionales/stories/":  [
                                                                             "/assets/brands/capitano-agency/jugadores-profesionales/stories/653876971_18188688838364583_8876424401070732872_n.jpg",
                                                                             "/assets/brands/capitano-agency/jugadores-profesionales/stories/653949590_18188688061364583_6671165475287229811_n.jpg",
+                                                                            "/assets/brands/capitano-agency/jugadores-profesionales/stories/buceo.jpg",
+                                                                            "/assets/brands/capitano-agency/jugadores-profesionales/stories/cuenca.jpg",
                                                                             "/assets/brands/capitano-agency/jugadores-profesionales/stories/sellechia.jpeg",
                                                                             "/assets/brands/capitano-agency/jugadores-profesionales/stories/welcome.jpeg"
                                                                         ],
@@ -262,6 +258,19 @@ export const MEDIA_MANIFEST = {
                                                             "/assets/brands/pluxi/rehau/ventanas/carruseles/Synego%20portugues.jpg",
                                                             "/assets/brands/pluxi/rehau/ventanas/carruseles/Ventanas%20passivhaus.jpg"
                                                         ],
+    "/assets/brands/puey/efectivo-si/contenido-grafico/":  [
+                                                               "/assets/brands/puey/efectivo-si/contenido-grafico/efectivo%20si.jpg"
+                                                           ],
+    "/assets/brands/puey/hospital-italiano/contenido-grafico/":  [
+                                                                     "/assets/brands/puey/hospital-italiano/contenido-grafico/hosp.jpg"
+                                                                 ],
+    "/assets/brands/puey/jeep/contenido-grafico/":  [
+                                                        "/assets/brands/puey/jeep/contenido-grafico/jeep.jpg"
+                                                    ],
+    "/assets/brands/puey/la-caja-seguros/contenido-grafico/":  [
+                                                                   "/assets/brands/puey/la-caja-seguros/contenido-grafico/la%20caja%201.jpg",
+                                                                   "/assets/brands/puey/la-caja-seguros/contenido-grafico/la%20caja%202.jpg"
+                                                               ],
     "/assets/brands/tecnologia-m/":  [
                                          "/assets/brands/tecnologia-m/1.jpg",
                                          "/assets/brands/tecnologia-m/2.jpg",
