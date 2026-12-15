@@ -5412,12 +5412,24 @@ main#top {
 }
 
 .agency-unit__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
   margin: 0;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(1.1rem, 1.8vw, 1.45rem);
   letter-spacing: -0.02em;
   color: var(--pw-ink);
+}
+
+.agency-unit__title::before {
+  content: '';
+  width: 4px;
+  height: 1.05em;
+  background-color: var(--accent);
+  border-radius: 2px;
+  flex-shrink: 0;
 }
 
 .agency-unit__desc {
