@@ -5,6 +5,9 @@
    ========================================================================== */
 
 export const MEDIA_MANIFEST = {
+    "/assets/brands/puey/efectivo-si/contenido-grafico/":  [
+                                                                "/assets/brands/puey/efectivo-si/contenido-grafico/1-efectivo-si.jpg"
+                                                            ],
     "/assets/brands/academia-sumeria/carruseles/":  [
                                                         "/assets/brands/academia-sumeria/carruseles/Carrusel%20-%20sumeria.png",
                                                         "/assets/brands/academia-sumeria/carruseles/CARRUSEL%20MOCKUP.png"
