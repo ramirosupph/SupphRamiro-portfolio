@@ -5,6 +5,9 @@
    ========================================================================== */
 
 export const MEDIA_MANIFEST = {
+    "/assets/brands/puey/jeep/contenido-grafico/":  [
+                                                         "/assets/brands/puey/jeep/contenido-grafico/1-jeep.jpg"
+                                                     ],
     "/assets/brands/puey/efectivo-si/contenido-grafico/":  [
                                                                 "/assets/brands/puey/efectivo-si/contenido-grafico/1-efectivo-si.jpg"
                                                             ],
