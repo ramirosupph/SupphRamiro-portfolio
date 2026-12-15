@@ -22,7 +22,8 @@ export default {
     {
       id: 'personal',
       nombre: 'PERSONAL',
-      descripcion: '',
+      descripcion:
+        'Para este parcial, la consigna fue la realización de una campaña para destacar el beneficio de datos móviles ilimitados de Personal. Para ello, se llevaron a cabo diversas piezas tragi-cómicas, para demostrar la importancia de tener una compañia que te brinde conexión en todo momento y en todo lugar.',
       unidades: [
         {
           id: 'personal-brochure',
