@@ -72,21 +72,10 @@ export default {
         id: `${cli.id}-contenido`,
         categorias: [
           {
-            id: 'posteos',
-            nombre: 'POSTEOS',
-            carpeta: `/assets/brands/puey/${cli.id}/posteos/`,
-            items: [],
-          },
-          {
-            id: 'historias',
-            nombre: 'HISTORIAS',
-            carpeta: `/assets/brands/puey/${cli.id}/historias/`,
-            items: [],
-          },
-          {
-            id: 'carruseles',
-            nombre: 'CARRUSELES',
-            carpeta: `/assets/brands/puey/${cli.id}/carruseles/`,
+            id: 'contenido-grafico',
+            nombre: 'CONTENIDO GRÁFICO',
+            displayMode: 'single',
+            carpeta: `/assets/brands/puey/${cli.id}/contenido-grafico/`,
             items: [],
           },
           {

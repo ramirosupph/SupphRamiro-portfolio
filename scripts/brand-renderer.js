@@ -637,11 +637,13 @@ function renderAgencyCategoryMedia(category, clientName, unitTitle) {
     `;
   }
 
-  const isCarousel = /carrusel/i.test(`${category.id || ''} ${category.nombre || ''} ${category.carpeta || ''}`);
+  const isSingleWidth =
+    category.displayMode === 'single' ||
+    /carrusel/i.test(`${category.id || ''} ${category.nombre || ''} ${category.carpeta || ''}`);
   const gridModClass =
     category.displayMode === 'logos-trio'
       ? 'agency-media-grid--logos-trio'
-      : isCarousel
+      : isSingleWidth
         ? 'agency-media-grid--single'
         : 'agency-media-grid--duo-mobile';
 
