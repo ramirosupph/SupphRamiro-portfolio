@@ -5239,6 +5239,10 @@ main#top {
   border-top: 1px solid var(--pw-line);
 }
 
+.agency-client[hidden] {
+  display: none !important;
+}
+
 .agency-client:first-child {
   padding-top: 0;
   border-top: none;
