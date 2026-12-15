@@ -21,6 +21,16 @@ export const MEDIA_MANIFEST = {
                                                      "/assets/brands/academia-sumeria/posteos/copy.png",
                                                      "/assets/brands/academia-sumeria/posteos/Somos%20sumeria.jpg"
                                                  ],
+    "/assets/brands/campanas-publicitarias/personal/":  [
+                                                            "/assets/brands/campanas-publicitarias/personal/23.png",
+                                                            "/assets/brands/campanas-publicitarias/personal/24.png",
+                                                            "/assets/brands/campanas-publicitarias/personal/25.png",
+                                                            "/assets/brands/campanas-publicitarias/personal/26.png",
+                                                            "/assets/brands/campanas-publicitarias/personal/27.png",
+                                                            "/assets/brands/campanas-publicitarias/personal/28.png",
+                                                            "/assets/brands/campanas-publicitarias/personal/29.png",
+                                                            "/assets/brands/campanas-publicitarias/personal/30.png"
+                                                        ],
     "/assets/brands/campanas-publicitarias/uber/":  [
                                                         "/assets/brands/campanas-publicitarias/uber/1.png",
                                                         "/assets/brands/campanas-publicitarias/uber/2.png",
