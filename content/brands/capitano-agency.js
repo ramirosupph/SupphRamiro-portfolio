@@ -139,12 +139,15 @@ export default {
       descripcion: '',
       unidades: [
         {
-          id: 'brochures-dt-piezas',
+          id: 'brochures-dt-matias-diaz',
+          titulo: 'Matías Díaz',
+          descripcion: 'Director técnico con larga trayectoria en el ascenso',
           categorias: [
             {
               id: 'brochures',
               nombre: 'Brochures',
-              carpeta: '/assets/brands/capitano-agency/brochures-dt/brochures/',
+              displayMode: 'slider',
+              carpeta: '/assets/brands/capitano-agency/brochures-dt/matias-diaz/',
               items: [],
             },
           ],
