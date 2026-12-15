@@ -65,7 +65,9 @@ export const MEDIA_MANIFEST = {
                                                                      ],
     "/assets/brands/capitano-agency/jugadores-profesionales/stories/":  [
                                                                             "/assets/brands/capitano-agency/jugadores-profesionales/stories/653876971_18188688838364583_8876424401070732872_n.jpg",
-                                                                            "/assets/brands/capitano-agency/jugadores-profesionales/stories/653949590_18188688061364583_6671165475287229811_n.jpg"
+                                                                            "/assets/brands/capitano-agency/jugadores-profesionales/stories/653949590_18188688061364583_6671165475287229811_n.jpg",
+                                                                            "/assets/brands/capitano-agency/jugadores-profesionales/stories/sellechia.jpeg",
+                                                                            "/assets/brands/capitano-agency/jugadores-profesionales/stories/welcome.jpeg"
                                                                         ],
     "/assets/brands/faith-studio/":  [
                                          "/assets/brands/faith-studio/01.jpg",
