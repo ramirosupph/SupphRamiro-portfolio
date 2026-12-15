@@ -9,7 +9,8 @@ export const MEDIA_MANIFEST = {
                                                                       "/assets/brands/puey/hospital-italiano/contenido-grafico/hosp.jpg"
                                                                   ],
     "/assets/brands/puey/la-caja-seguros/contenido-grafico/":  [
-                                                                    "/assets/brands/puey/la-caja-seguros/contenido-grafico/la%20caja.jpg"
+                                                                    "/assets/brands/puey/la-caja-seguros/contenido-grafico/la%20caja%201.jpg",
+                                                                    "/assets/brands/puey/la-caja-seguros/contenido-grafico/la%20caja%202.jpg"
                                                                 ],
     "/assets/brands/puey/jeep/contenido-grafico/":  [
                                                          "/assets/brands/puey/jeep/contenido-grafico/jeep.jpg"
