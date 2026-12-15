@@ -757,7 +757,15 @@ function renderAgencyCaseHtml(brand, adjacent) {
 
   const clientNavHtml = clientes
     .map(
-      (cli, idx) => `
+      (cli, idx) =>
+        brand.clientSwitchMode
+          ? `
+      <button type="button" class="agency-client-tab ${idx === 0 ? 'is-active' : ''}" data-client-switch="${escapeHtml(cli.id)}">
+        ${cli.logo ? `<img src="${escapeHtml(cli.logo)}" alt="" class="agency-client-tab__logo" loading="lazy" decoding="async" />` : ''}
+        <span class="agency-client-tab__name">${escapeHtml(cli.nombre)}</span>
+      </button>
+    `
+          : `
       <button type="button" class="agency-index-link" data-project-jump="client-${escapeHtml(cli.id)}">
         ${brand.hideNumbers ? '' : `<span class="agency-index-link__num">${String(idx + 1).padStart(2, '0')}</span>`}
         <span>${escapeHtml(cli.nombre)}</span>
@@ -858,9 +866,9 @@ function renderAgencyCaseHtml(brand, adjacent) {
         ${
           clientes.some((c) => c.nombre)
             ? `
-        <nav class="agency-client-index" aria-label="Secciones de ${escapeHtml(brand.name)}">
+        <nav class="agency-client-index ${brand.clientSwitchMode ? 'agency-client-index--cards' : ''}" aria-label="Secciones de ${escapeHtml(brand.name)}">
           ${brand.hideClientsBadge ? '' : `<span class="agency-client-index__badge">${escapeHtml(brand.indexLabel || 'CLIENTES')}:</span>`}
-          <div class="agency-client-index__links">
+          <div class="agency-client-index__links ${brand.clientSwitchMode ? 'agency-client-index__links--cards' : ''}">
             ${clientNavHtml}
           </div>
         </nav>
@@ -877,7 +885,7 @@ function renderAgencyCaseHtml(brand, adjacent) {
               .flatMap((u) => u.categorias || [])
               .find((c) => c.embedUrl)?.embedUrl;
             return `
-            <section class="agency-client" id="client-${escapeHtml(client.id)}" aria-labelledby="clientTitle-${escapeHtml(client.id)}">
+            <section class="agency-client" id="client-${escapeHtml(client.id)}" data-client-panel="${escapeHtml(client.id)}" ${brand.clientSwitchMode && idx !== 0 ? 'hidden' : ''} aria-labelledby="clientTitle-${escapeHtml(client.id)}">
               ${
                 client.nombre || client.logo
                   ? `

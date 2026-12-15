@@ -32,6 +32,7 @@ export default {
   name: 'PUEY',
   layout: 'agency-case',
   hideNumbers: true,
+  clientSwitchMode: true,
   context: 'Agencia de Publicidad',
   intro:
     'Agencia de publicidad donde me desempeñé como diseñador gráfico y creador de reels, teniendo a cargo clientes importantes.',

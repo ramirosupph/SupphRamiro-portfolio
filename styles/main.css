@@ -6639,3 +6639,72 @@ main#top {
   background-size: 512px 512px;
   background-attachment: local;
 }
+
+/* Selector horizontal de clientes lado a lado (Puey) */
+.agency-client-index--cards {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.agency-client-index__links--cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.agency-client-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1.1rem 0.85rem;
+  background-color: #ffffff;
+  border: 1px solid var(--pw-line);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease-expo);
+}
+
+.agency-client-tab:hover {
+  border-color: rgba(17, 17, 17, 0.35);
+  transform: translateY(-2px);
+}
+
+.agency-client-tab.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.agency-client-tab__logo {
+  height: 36px;
+  width: auto;
+  max-width: 130px;
+  object-fit: contain;
+}
+
+.agency-client-tab__name {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--pw-ink);
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .agency-client-index__links--cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .agency-client-tab {
+    padding: 0.85rem 0.65rem;
+  }
+
+  .agency-client-tab__logo {
+    height: 28px;
+  }
+}

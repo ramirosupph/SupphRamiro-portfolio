@@ -907,6 +907,20 @@ projectStage?.addEventListener('click', (e) => {
     return;
   }
 
+  const clientSwitchBtn = e.target.closest('[data-client-switch]');
+  if (clientSwitchBtn) {
+    const clientId = clientSwitchBtn.dataset.clientSwitch;
+    const scope = clientSwitchBtn.closest('.agency-case');
+    if (!scope || !clientId) return;
+    scope.querySelectorAll('[data-client-switch]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn === clientSwitchBtn);
+    });
+    scope.querySelectorAll('[data-client-panel]').forEach((panel) => {
+      panel.hidden = panel.dataset.clientPanel !== clientId;
+    });
+    return;
+  }
+
   const jumpSectionBtn = e.target.closest('[data-project-jump]');
   if (jumpSectionBtn) {
     const targetId = jumpSectionBtn.dataset.projectJump;
