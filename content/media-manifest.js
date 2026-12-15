@@ -22,8 +22,17 @@ export const MEDIA_MANIFEST = {
                                                      "/assets/brands/academia-sumeria/posteos/Somos%20sumeria.jpg"
                                                  ],
     "/assets/brands/capitano-agency/3v3-basquet/carruseles/":  [
-                                                                   "/assets/brands/capitano-agency/3v3-basquet/carruseles/historia.png"
+                                                                   "/assets/brands/capitano-agency/3v3-basquet/carruseles/chicas.png",
+                                                                   "/assets/brands/capitano-agency/3v3-basquet/carruseles/historia.png",
+                                                                   "/assets/brands/capitano-agency/3v3-basquet/carruseles/mundo.png"
                                                                ],
+    "/assets/brands/capitano-agency/3v3-basquet/posteos/":  [
+                                                                "/assets/brands/capitano-agency/3v3-basquet/posteos/legion%20(2).png",
+                                                                "/assets/brands/capitano-agency/3v3-basquet/posteos/legion%20(3).png",
+                                                                "/assets/brands/capitano-agency/3v3-basquet/posteos/legion%20(4).png",
+                                                                "/assets/brands/capitano-agency/3v3-basquet/posteos/legion%20(5).png",
+                                                                "/assets/brands/capitano-agency/3v3-basquet/posteos/legion.png"
+                                                            ],
     "/assets/brands/capitano-agency/agencias-de-scouting/diseno-de-logos/":  [
                                                                                  "/assets/brands/capitano-agency/agencias-de-scouting/diseno-de-logos/1-n-scouting.png",
                                                                                  "/assets/brands/capitano-agency/agencias-de-scouting/diseno-de-logos/2-ts-management.png",
