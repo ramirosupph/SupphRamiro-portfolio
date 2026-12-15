@@ -14,6 +14,7 @@ import kevingstonAltoPalermo from './brands/kevingston-alto-palermo.js';
 import academiaSumeria from './brands/academia-sumeria.js';
 import landingsTesis from './brands/landings-tesis.js';
 import motions from './brands/motions.js';
+import campanasPublicitarias from './brands/campanas-publicitarias.js';
 
 export const BRANDS = [
   macabi,
@@ -27,6 +28,7 @@ export const BRANDS = [
   academiaSumeria,
   landingsTesis,
   motions,
+  campanasPublicitarias,
 ];
 
 export function getBrandBySlug(slug) {
