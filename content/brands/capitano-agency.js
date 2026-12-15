@@ -87,7 +87,7 @@ export default {
     },
     {
       id: '3v3-basquet',
-      nombre: '3V3 — TORNEO DE BÁSQUET AMATEUR',
+      nombre: '3X3 — TORNEO DE BÁSQUET AMATEUR',
       descripcion: '',
       unidades: [
         {
