@@ -1,5 +1,6 @@
 /* ==========================================================================
    ESCUELA DA VINCI — CAMPAÑAS PUBLICITARIAS
+   Dos campañas: Personal y Uber (brochure deslizable a ancho completo)
    ========================================================================== */
 
 export default {
@@ -17,5 +18,46 @@ export default {
   logo: null,
   caseLogo: '/assets/education/escuela-da-vinci.png',
   socials: [],
-  clientes: [],
+  clientes: [
+    {
+      id: 'personal',
+      nombre: 'PERSONAL',
+      descripcion: '',
+      unidades: [
+        {
+          id: 'personal-brochure',
+          titulo: null,
+          categorias: [
+            {
+              id: 'personal',
+              nombre: 'PERSONAL',
+              displayMode: 'slider',
+              carpeta: '/assets/brands/campanas-publicitarias/personal/',
+              items: [],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'uber',
+      nombre: 'UBER',
+      descripcion: '',
+      unidades: [
+        {
+          id: 'uber-brochure',
+          titulo: null,
+          categorias: [
+            {
+              id: 'uber',
+              nombre: 'UBER',
+              displayMode: 'slider',
+              carpeta: '/assets/brands/campanas-publicitarias/uber/',
+              items: [],
+            },
+          ],
+        },
+      ],
+    },
+  ],
 };
