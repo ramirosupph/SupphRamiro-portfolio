@@ -21,6 +21,14 @@ export const MEDIA_MANIFEST = {
                                                      "/assets/brands/academia-sumeria/posteos/copy.png",
                                                      "/assets/brands/academia-sumeria/posteos/Somos%20sumeria.jpg"
                                                  ],
+    "/assets/brands/capitano-agency/3v3-basquet/carruseles/":  [
+                                                                   "/assets/brands/capitano-agency/3v3-basquet/carruseles/historia.png"
+                                                               ],
+    "/assets/brands/capitano-agency/agencias-de-scouting/diseno-de-logos/":  [
+                                                                                 "/assets/brands/capitano-agency/agencias-de-scouting/diseno-de-logos/1-n-scouting.png",
+                                                                                 "/assets/brands/capitano-agency/agencias-de-scouting/diseno-de-logos/2-ts-management.png",
+                                                                                 "/assets/brands/capitano-agency/agencias-de-scouting/diseno-de-logos/3-next-agency.png"
+                                                                             ],
     "/assets/brands/capitano-agency/brochures-dt/matias-diaz/":  [
                                                                      "/assets/brands/capitano-agency/brochures-dt/matias-diaz/1.png",
                                                                      "/assets/brands/capitano-agency/brochures-dt/matias-diaz/2.png",
@@ -35,12 +43,18 @@ export const MEDIA_MANIFEST = {
                                                                  ],
     "/assets/brands/capitano-agency/jugadores-profesionales/post/":  [
                                                                          "/assets/brands/capitano-agency/jugadores-profesionales/post/2031.jpg",
+                                                                         "/assets/brands/capitano-agency/jugadores-profesionales/post/CAMARDA.jpg",
                                                                          "/assets/brands/capitano-agency/jugadores-profesionales/post/Castillo.jpg",
+                                                                         "/assets/brands/capitano-agency/jugadores-profesionales/post/IDENTIDAD%20MODERNA%20PARA%20AFA%20PLAY%20__%E2%9C%94%EF%B8%8F%20La%20jerarqu%C3%ADa%20deportiva%20comienza%20en%20la%20imagen.%20Dise%C3%B1amos%20u%20(1).jpg",
                                                                          "/assets/brands/capitano-agency/jugadores-profesionales/post/seth-10-B3K-XJGn.jpg",
                                                                          "/assets/brands/capitano-agency/jugadores-profesionales/post/stu.jpg",
                                                                          "/assets/brands/capitano-agency/jugadores-profesionales/post/toranzo.jpg",
                                                                          "/assets/brands/capitano-agency/jugadores-profesionales/post/vegetti.jpg"
                                                                      ],
+    "/assets/brands/capitano-agency/jugadores-profesionales/stories/":  [
+                                                                            "/assets/brands/capitano-agency/jugadores-profesionales/stories/653876971_18188688838364583_8876424401070732872_n.jpg",
+                                                                            "/assets/brands/capitano-agency/jugadores-profesionales/stories/653949590_18188688061364583_6671165475287229811_n.jpg"
+                                                                        ],
     "/assets/brands/faith-studio/":  [
                                          "/assets/brands/faith-studio/01.jpg",
                                          "/assets/brands/faith-studio/02.jpg",
