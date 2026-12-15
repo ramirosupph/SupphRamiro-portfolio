@@ -5,6 +5,9 @@
    ========================================================================== */
 
 export const MEDIA_MANIFEST = {
+    "/assets/brands/puey/hospital-italiano/contenido-grafico/":  [
+                                                                      "/assets/brands/puey/hospital-italiano/contenido-grafico/1-hospital-italiano.jpg"
+                                                                  ],
     "/assets/brands/puey/la-caja-seguros/contenido-grafico/":  [
                                                                     "/assets/brands/puey/la-caja-seguros/contenido-grafico/1-la-caja.jpg"
                                                                 ],
