@@ -32,16 +32,22 @@ export function normalizeFolderPath(folderPath = '') {
   return clean;
 }
 
+function sortNaturally(list) {
+  return [...list].sort((a, b) =>
+    String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' })
+  );
+}
+
 export function getImagesInFolder(folderPath) {
   const key = normalizeFolderPath(folderPath);
   if (!key) return [];
-  return Array.isArray(MEDIA_MANIFEST[key]) ? MEDIA_MANIFEST[key] : [];
+  return Array.isArray(MEDIA_MANIFEST[key]) ? sortNaturally(MEDIA_MANIFEST[key]) : [];
 }
 
 export function getVideosInFolder(folderPath) {
   const key = normalizeFolderPath(folderPath);
   if (!key) return [];
-  return Array.isArray(VIDEO_MANIFEST?.[key]) ? VIDEO_MANIFEST[key] : [];
+  return Array.isArray(VIDEO_MANIFEST?.[key]) ? sortNaturally(VIDEO_MANIFEST[key]) : [];
 }
 
 export function formatFolderLabel(segment = '') {
