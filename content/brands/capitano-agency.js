@@ -132,12 +132,12 @@ export default {
               items: [
                 {
                   src: '/assets/brands/capitano-agency/agencias-de-scouting/diseno-de-logos/1-n-scouting.png',
-                  previewSrc: '/assets/logos/scouting/n2-manual.jpg',
+                  previewSrc: '/assets/logos/scouting/N2%20MANUAL%20DE%20MARCA.png',
                   alt: 'N2 — Agencia Deportiva',
                 },
                 {
                   src: '/assets/brands/capitano-agency/agencias-de-scouting/diseno-de-logos/2-ts-management.png',
-                  previewSrc: '/assets/logos/scouting/tobal-manual.jpg',
+                  previewSrc: '/assets/logos/scouting/TOBAL%20-%20MANUAL.png',
                   alt: 'Tobal Sport Management',
                 },
                 {
