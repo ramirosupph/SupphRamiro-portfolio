@@ -132,7 +132,8 @@ export default {
               items: [
                 {
                   src: '/assets/brands/capitano-agency/agencias-de-scouting/diseno-de-logos/1-n-scouting.png',
-                  alt: 'Logo Agencia de Scouting 1',
+                  previewSrc: '/assets/logos/scouting/n2-manual.jpg',
+                  alt: 'N2 — Agencia Deportiva',
                 },
                 {
                   src: '/assets/brands/capitano-agency/agencias-de-scouting/diseno-de-logos/2-ts-management.png',
