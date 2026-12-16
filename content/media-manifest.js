@@ -75,8 +75,13 @@ export const MEDIA_MANIFEST = {
                                                                      "/assets/brands/capitano-agency/brochures-dt/matias-diaz/9.png",
                                                                      "/assets/brands/capitano-agency/brochures-dt/matias-diaz/10.png"
                                                                  ],
+    "/assets/brands/capitano-agency/contenido-de-capitano/carruseles/":  [
+                                                                             "/assets/brands/capitano-agency/contenido-de-capitano/carruseles/capitanes-carrusel.jpg",
+                                                                             "/assets/brands/capitano-agency/contenido-de-capitano/carruseles/carru-capitano.jpg",
+                                                                             "/assets/brands/capitano-agency/contenido-de-capitano/carruseles/CARRUSEL-INTERIOR.jpg"
+                                                                         ],
     "/assets/brands/capitano-agency/contenido-de-capitano/post/":  [
-                                                                       "/assets/brands/capitano-agency/contenido-de-capitano/post/carru-capitano.jpg",
+                                                                       "/assets/brands/capitano-agency/contenido-de-capitano/post/EL%20NUEVO%20EST%C3%81NDAR%20DEL%20MARKETING%20DEPORTIVO%20%F0%9F%94%99%E2%9A%BD%F0%9F%8E%A5%20Anunciar%20a%20los%20convocados%20dej%C3%B3%20de%20ser%20una%20simple%20l.jpg",
                                                                        "/assets/brands/capitano-agency/contenido-de-capitano/post/post-capitano.jpg",
                                                                        "/assets/brands/capitano-agency/contenido-de-capitano/post/post-capitano-2.jpg",
                                                                        "/assets/brands/capitano-agency/contenido-de-capitano/post/post-capitano-3.jpg",
