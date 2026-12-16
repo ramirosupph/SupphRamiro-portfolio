@@ -45,6 +45,12 @@ export default {
               items: [],
             },
             {
+              id: 'carruseles',
+              nombre: 'Carruseles',
+              carpeta: '/assets/brands/capitano-agency/contenido-de-capitano/carruseles/',
+              items: [],
+            },
+            {
               id: 'reels',
               nombre: 'Reels',
               mediaType: 'video',
