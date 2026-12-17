@@ -20,7 +20,18 @@ export default {
     'Me encargo de la edición y producción de Reels para Instagram, creando contenido audiovisual pensado para mostrar las prendas, comunicar las propuestas del negocio y captar la atención de potenciales clientes.',
   logo: null,
   caseLogo: '/assets/logos/galicia-indumentaria.png',
-  socials: [],
+  socials: [
+    {
+      label: 'Instagram',
+      url: 'https://www.instagram.com/galicia.indumentaria/?hl=es',
+      type: 'instagram',
+    },
+    {
+      label: 'Sitio Web',
+      url: 'https://galiciaindumentaria.com.ar/?srsltid=AY6E962t6dljOkx4KmxTaA96fJvztsuvyvHvG9_LgP-G0MrrYwMV6CiI',
+      type: 'web',
+    },
+  ],
   clientes: [
     {
       id: 'contenido-para-redes-sociales',
