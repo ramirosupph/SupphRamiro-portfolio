@@ -9,6 +9,7 @@ export default {
   name: 'GALICIA INDUMENTARIA',
   layout: 'agency-case',
   hideNumbers: true,
+  hideHeroTitle: true,
   hideClientsBadge: true,
   roleLabel: 'MI ROL',
   role: 'EDITOR DE VIDEO',
@@ -18,6 +19,7 @@ export default {
   introSecondary:
     'Me encargo de la edición y producción de Reels para Instagram, creando contenido audiovisual pensado para mostrar las prendas, comunicar las propuestas del negocio y captar la atención de potenciales clientes.',
   logo: null,
+  caseLogo: '/assets/logos/galicia-indumentaria.png',
   socials: [],
   clientes: [
     {
