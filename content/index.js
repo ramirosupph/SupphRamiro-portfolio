@@ -15,6 +15,7 @@ import academiaSumeria from './brands/academia-sumeria.js';
 import landingsTesis from './brands/landings-tesis.js';
 import motions from './brands/motions.js';
 import campanasPublicitarias from './brands/campanas-publicitarias.js';
+import galiciaIndumentaria from './brands/galicia-indumentaria.js';
 
 export const BRANDS = [
   macabi,
@@ -26,6 +27,7 @@ export const BRANDS = [
   capitanoAgency,
   kevingstonAltoPalermo,
   academiaSumeria,
+  galiciaIndumentaria,
   landingsTesis,
   motions,
   campanasPublicitarias,
