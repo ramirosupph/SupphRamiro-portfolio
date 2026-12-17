@@ -311,6 +311,15 @@ export const VIDEO_MANIFEST = {
                                                                           "/assets/brands/capitano-agency/jugadores-profesionales/reels/Una%20forma%20distinta%20de%20conectar%20con%20jugadores%2C%20proyectos%20deportivos%20y%20conocerlos%20desde%20otro%20lugar.mp4",
                                                                           "/assets/brands/capitano-agency/jugadores-profesionales/reels/%F0%9F%8E%99%EF%B8%8F%E2%9A%BD%EF%B8%8F%E2%9D%A4%EF%B8%8F%20El%20primer%20gol%20en%20Deportivo%20Cuenca%2C%20el%20debut%20en%20racing%20y%20el%20desaf%C3%ADo%20personal%20de%20vivir%20y%20j.mp4"
                                                                       ],
+    "/assets/brands/galicia-indumentaria/reels/":  [
+                                                       "/assets/brands/galicia-indumentaria/reels/EL%20B%C3%81SICO%20QUE%20NO%20TE%20VAS%20A%20QUERER%20SACAR%20ESTE%20VERANO%F0%9F%98%8E%F0%9F%9A%80%E2%98%80%EF%B8%8FLa%20muscu%20over%20que%20aman%2C%20pero%20con%20el%20efecto.mp4",
+                                                       "/assets/brands/galicia-indumentaria/reels/Galicia%20es%20tu%20proveedor%20de%20confianza%20por%20estas%205%20cosas%20%F0%9F%98%89.mp4",
+                                                       "/assets/brands/galicia-indumentaria/reels/Jason%20sabe%20cosas%20%F0%9F%9A%AC.mp4",
+                                                       "/assets/brands/galicia-indumentaria/reels/Si%20pensabas%20que%20vestir%20bien%20es%20caro%2C%20este%20video%20es%20para%20vos.%20B%C3%A1sicos%20de%20calidad%20faciles%20de%20combi.mp4",
+                                                       "/assets/brands/galicia-indumentaria/reels/Si%20te%20dormiste%20con%20el%20regalo%20de%20navidad%F0%9F%8E%84%20Tranqui%20que%20lleg%C3%B3%20el%20gordo%20Galicia%20%F0%9F%8E%85%20a%20salvarte%20las%20pap.mp4",
+                                                       "/assets/brands/galicia-indumentaria/reels/Solo%20los%20que%20lo%20probamos%20podemos%20confirmarlo%F0%9F%98%8EConsegu%C3%ADlos%20en%20nuestra%20web%20a%20%2425.000!.mp4",
+                                                       "/assets/brands/galicia-indumentaria/reels/%F0%9D%90%91%F0%9D%90%9E%F0%9D%90%A9%F0%9D%90%A8%F0%9D%90%AB%F0%9D%90%AD%F0%9D%90%9E%F0%9D%90%A7%F0%9D%90%AC%F0%9D%90%9E%20%F0%9D%90%A5%F0%9D%90%A8%F0%9D%90%AC%20%F0%9D%90%AC%F0%9D%90%A8%F0%9D%90%A5%F0%9D%90%9D%F0%9D%90%9A%F0%9D%90%9D%F0%9D%90%A8%F0%9D%90%AC%20%F0%9D%90%9D%F0%9D%90%9E%20%F0%9D%90%A5%F0%9D%90%9A%F0%9D%90%AC%20%F0%9D%90%A9%F0%9D%90%AB%F0%9D%90%9E%F0%9D%90%A7%F0%9D%90%9D%F0%9D%90%9A%F0%9D%90%AC%20%F0%9D%90%9B%C3%A1%F0%9D%90%AC%F0%9D%90%A2%F0%9D%90%9C%F0%9D%90%9A%F0%9D%90%AC%20%F0%9F%AB%A1Consegu%C3%AD%20todos%20los%20b%C3%A1sicos%20que%20necesitan%20tus%20out.mp4"
+                                                   ],
     "/assets/brands/kevingston-alto-palermo/":  [
                                                     "/assets/brands/kevingston-alto-palermo/Video%20IA.mp4"
                                                 ],
