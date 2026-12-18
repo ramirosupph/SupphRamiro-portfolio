@@ -6787,22 +6787,3 @@ main#top {
 .works .brand-card {
   border: 3px solid rgba(255, 255, 255, 0.85);
 }
-
-/* Marca de agua graffiti transparente en el fondo claro de Sobre mí (desktop y mobile) */
-.about::after {
-  content: 'RAMIRO SUPPH';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: clamp(0.4rem, 1.8vw, 1.35rem);
-  font-family: 'Rubik Spray Paint', system-ui, sans-serif;
-  font-size: clamp(2.4rem, 11vw, 10.5rem);
-  line-height: 0.92;
-  letter-spacing: 0.02em;
-  text-align: center;
-  color: rgba(17, 17, 17, 0.075);
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
-  z-index: 0;
-}
