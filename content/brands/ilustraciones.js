@@ -31,6 +31,7 @@ export default {
             {
               id: 'the-incredibles',
               nombre: 'THE INCREDIBLES',
+              displayMode: 'duo-equal',
               carpeta: '/assets/brands/ilustraciones/the-incredibles/',
               items: [],
             },
@@ -50,6 +51,7 @@ export default {
             {
               id: 'loki',
               nombre: 'LOKI',
+              displayMode: 'duo-equal',
               carpeta: '/assets/brands/ilustraciones/loki/',
               items: [],
             },

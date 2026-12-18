@@ -643,11 +643,13 @@ function renderAgencyCategoryMedia(category, clientName, unitTitle) {
   const gridModClass =
     category.displayMode === 'logos-trio'
       ? 'agency-media-grid--logos-trio'
-      : category.displayMode === 'posts-plus-carousel'
-        ? 'agency-media-grid--posts-carousel'
-        : isSingleWidth
-          ? 'agency-media-grid--single'
-          : 'agency-media-grid--duo-mobile';
+      : category.displayMode === 'duo-equal'
+        ? 'agency-media-grid--duo-equal'
+        : category.displayMode === 'posts-plus-carousel'
+          ? 'agency-media-grid--posts-carousel'
+          : isSingleWidth
+            ? 'agency-media-grid--single'
+            : 'agency-media-grid--duo-mobile';
 
   const orderedItems =
     category.displayMode === 'posts-plus-carousel'
@@ -795,7 +797,7 @@ function renderAgencyCaseHtml(brand, adjacent) {
         <div class="agency-hero__main ${brand.phoneMockup ? 'agency-hero__main--with-phone' : ''}">
           <div class="agency-hero__identity">
             <div class="agency-hero__logo">${logoHtml}</div>
-            ${brand.hideHeroTitle ? '' : `<h2 class="agency-hero__title ${brand.name && brand.name.length > 14 ? 'agency-hero__title--compact' : ''}" id="projectTitle">${brand.titleHtml || escapeHtml(brand.name)}</h2>`}
+            ${brand.hideHeroTitle ? '' : `<h2 class="agency-hero__title ${brand.name && brand.name.length > 11 ? 'agency-hero__title--compact' : ''}" id="projectTitle">${brand.titleHtml || escapeHtml(brand.name)}</h2>`}
             <p class="agency-hero__sub">${escapeHtml(brand.context)}</p>
             ${
               Array.isArray(brand.heroPalette) && brand.heroPalette.length

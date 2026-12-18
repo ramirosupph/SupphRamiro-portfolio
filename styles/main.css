@@ -6739,3 +6739,29 @@ main#top {
     0 18px 42px rgba(17, 17, 17, 0.28),
     0 6px 16px rgba(17, 17, 17, 0.16);
 }
+
+/* Comparativa 2 columnas del mismo tamaño a ancho completo (Ilustraciones) */
+.agency-media-grid--duo-equal {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+  width: 100%;
+}
+
+.agency-media-grid--duo-equal .agency-media__trigger {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.agency-media-grid--duo-equal .agency-media__trigger img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 640px) {
+  .agency-media-grid--duo-equal {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
