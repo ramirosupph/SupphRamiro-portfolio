@@ -668,8 +668,14 @@ function renderAgencyCategoryMedia(category, clientName, unitTitle) {
           const alt =
             (typeof item === 'object' && (item.alt || item.label)) ||
             `${clientName} — ${category.nombre} ${idx + 1}`;
+          let topLabel = '';
+          if (category.displayMode === 'duo-equal') {
+            if (/original/i.test(src)) topLabel = 'IMAGEN ORIGINAL';
+            else if (/ilustraci/i.test(src)) topLabel = 'ILUSTRACIÓN PROPIA';
+          }
           return `
             <figure class="agency-media">
+              ${topLabel ? `<span class="agency-media__eyebrow">${topLabel}</span>` : ''}
               <button
                 type="button"
                 class="agency-media__trigger"
