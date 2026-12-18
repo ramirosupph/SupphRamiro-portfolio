@@ -6745,20 +6745,22 @@ main#top {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1rem, 2vw, 1.75rem);
+  align-items: start;
   width: 100%;
 }
 
 .agency-media-grid--duo-equal .agency-media__trigger {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  background-color: transparent;
-  box-shadow: none;
+  height: auto;
+  aspect-ratio: auto;
+  background-color: #ffffff;
 }
 
 .agency-media-grid--duo-equal .agency-media__trigger img {
   width: 100%;
-  height: 100%;
-  object-fit: contain;
+  height: auto;
+  object-fit: initial;
+  display: block;
 }
 
 .agency-media__eyebrow {
