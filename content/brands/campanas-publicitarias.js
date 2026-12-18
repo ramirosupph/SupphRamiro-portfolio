@@ -13,15 +13,6 @@ export default {
   hideNumbers: true,
   hideClientsBadge: true,
   context: 'Escuela Da Vinci · Campañas Publicitarias I',
-  caseSummary: {
-    cliente: 'Escuela Da Vinci (Personal / Uber)',
-    rubro: 'Campañas Publicitarias',
-    rol: 'Estrategia y Diseño Gráfico',
-    herramientas: 'Photoshop, Illustrator, Inteligencia Artificial',
-    desafio: '[COMPLETAR: Desafío principal de 1-2 líneas en Campañas Publicitarias]',
-    queHice: 'Desarrollo conceptual y piezas gráficas de campañas para Personal y Uber.',
-    resultado: '[COMPLETAR: Resultado o devolución de la materia]',
-  },
   intro:
     'Campañas realizadas para Campañas Publicitarias I del quinto cuatrimestre. Llevadas a cabo mediante pensamiento estratégico y diseño gráfico, implementando inteligencia artificial para el desarrollo de las piezas gráficas.',
   logo: null,

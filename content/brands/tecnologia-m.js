@@ -10,15 +10,6 @@ export default {
   name: 'Tecnología M',
   layout: 'brand-manual',
   subtitle: 'Desarrollo de identidad visual',
-  caseSummary: {
-    cliente: 'Tecnología M (Bahía Blanca)',
-    rubro: 'Venta de equipos electrónicos',
-    rol: 'Diseñador Gráfico Freelance',
-    herramientas: 'Illustrator, Photoshop',
-    desafio: '[COMPLETAR: Desafío principal de 1-2 líneas en Tecnología M]',
-    queHice: 'Desarrollo completo de identidad visual, logotipo, sistema cromático y aplicaciones gráficas.',
-    resultado: '[COMPLETAR: Resultado o impacto de la identidad para Tecnología M]',
-  },
   intro:
     'Desarrollo completo de identidad visual de Tecnología M, negocio dedicado a la venta de equipos electrónicos ubicado en la ciudad de Bahía Blanca.',
   partnerLogos: [

@@ -13,15 +13,6 @@ export default {
   hideNumbers: true,
   hideClientsBadge: true,
   context: 'Escuela Da Vinci · Desarrollo Multimedial',
-  caseSummary: {
-    cliente: 'Escuela Da Vinci (Desarrollo Multimedial)',
-    rubro: 'Animación y Motion Graphics Deportivo',
-    rol: 'Diseñador y Animador',
-    herramientas: 'After Effects, Illustrator, Photoshop',
-    desafio: '[COMPLETAR: Desafío principal de 1-2 líneas en Motions]',
-    queHice: 'Animaciones cortas de temáticas deportivas realizadas en After Effects.',
-    resultado: '[COMPLETAR: Resultado o devolución de la materia]',
-  },
   intro:
     'Animaciones cortas realizadas en After Effects de temáticas deportivas para la materia de Desarrollo Multimedial del último cuatrimestre.',
   logo: null,

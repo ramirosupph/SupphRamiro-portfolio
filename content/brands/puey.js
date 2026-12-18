@@ -34,15 +34,6 @@ export default {
   hideNumbers: true,
   clientSwitchMode: true,
   context: 'Agencia de Publicidad',
-  caseSummary: {
-    cliente: 'Puey (Jeep, La Caja Seguros, Efectivo Sí, Hospital Italiano)',
-    rubro: 'Agencia de Publicidad',
-    rol: 'Diseñador Gráfico y Creador de Reels',
-    herramientas: 'Photoshop, Illustrator, Premiere Pro, After Effects, CapCut',
-    desafio: '[COMPLETAR: Desafío principal de 1-2 líneas en Puey]',
-    queHice: 'Diseño de piezas gráficas para feed/vía pública y edición de Reels para cuentas de alto alcance.',
-    resultado: '[COMPLETAR: Resultado o impacto del trabajo en Puey]',
-  },
   intro:
     'Agencia de publicidad donde me desempeñé como diseñador gráfico y creador de reels, teniendo a cargo clientes importantes.',
   logo: null,

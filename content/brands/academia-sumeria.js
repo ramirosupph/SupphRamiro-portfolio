@@ -14,15 +14,6 @@ export default {
   context: '',
   roleLabel: 'MI ROL',
   role: 'Diseñador Gráfico Freelance',
-  caseSummary: {
-    cliente: 'Academia Sumeria',
-    rubro: 'Educación, Redacción Digital y Copywriting',
-    rol: 'Diseñador Gráfico Freelance',
-    herramientas: 'Photoshop, Illustrator, Canva',
-    desafio: '[COMPLETAR: Desafío principal de 1-2 líneas en Academia Sumeria]',
-    queHice: 'Diseño de carruseles, historias y posteos para Instagram alineados a la identidad de la plataforma.',
-    resultado: '[COMPLETAR: Resultado o impacto en Academia Sumeria]',
-  },
   intro:
     'Academia Sumeria es una plataforma de formación especializada en comunicación, redacción digital y copywriting. Ofrece cursos, mentorías y capacitaciones para personas que buscan desarrollar habilidades profesionales en escritura, marketing de contenidos y posicionamiento SEO. A través de una metodología práctica y la experiencia de profesionales del sector, brinda herramientas para potenciar el desarrollo laboral y mejorar la comunicación de marcas y empresas.',
   logo: null,

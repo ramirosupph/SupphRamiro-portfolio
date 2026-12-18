@@ -14,15 +14,6 @@ export default {
   roleLabel: 'MI ROL',
   role: 'EDITOR DE VIDEO',
   context: 'Proyecto Freelance · Indumentaria',
-  caseSummary: {
-    cliente: 'Galicia Indumentaria',
-    rubro: 'Indumentaria masculina y femenina',
-    rol: 'Editor de Video Freelance',
-    herramientas: 'Premiere Pro, After Effects, CapCut',
-    desafio: '[COMPLETAR: Desafío principal de 1-2 líneas en Galicia Indumentaria]',
-    queHice: 'Edición y producción de Reels para Instagram mostrando prendas y propuestas comerciales.',
-    resultado: '[COMPLETAR: Resultado o impacto en Galicia Indumentaria]',
-  },
   intro:
     'Galicia Indumentaria es un negocio dedicado a la comercialización de indumentaria para hombres y mujeres, con una propuesta que combina variedad, estilo y precios accesibles.',
   introSecondary:

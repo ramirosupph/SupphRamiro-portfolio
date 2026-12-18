@@ -575,7 +575,7 @@ function jumpToWorkInsideBrand(workId) {
 /* --- Lightbox para imágenes y placeholders de video --- */
 function collectVisibleImageTriggers(activeTrigger) {
   const scope =
-    activeTrigger.closest('.agency-panel, .auto-gallery-group, .work-gallery, .contact-sheet-grid, .manual-plates') ||
+    activeTrigger.closest('.agency-panel, .auto-gallery-group, .work-gallery, .contact-sheet-grid') ||
     projectStage ||
     document;
   return Array.from(scope.querySelectorAll('[data-media-preview="image"][data-media-src]')).filter(
@@ -629,11 +629,8 @@ function stepLightbox(delta) {
   renderLightboxImageAt(lightboxIndex + delta);
 }
 
-let lastLightboxFocus = null;
-
 function openMediaLightbox(trigger) {
   if (!mediaLightbox || !lightboxBody || !lightboxTitle || !lightboxSub) return;
-  lastLightboxFocus = document.activeElement instanceof HTMLElement ? document.activeElement : trigger;
 
   const mode = trigger.dataset.mediaPreview;
   const title = trigger.dataset.mediaTitle || 'Pieza visual';
@@ -678,7 +675,6 @@ function openMediaLightbox(trigger) {
   isLightboxOpen = true;
   mediaLightbox.classList.add('is-open');
   mediaLightbox.setAttribute('aria-hidden', 'false');
-  mediaLightbox.querySelector('.media-lightbox__close')?.focus();
 }
 
 function closeMediaLightbox() {
@@ -687,15 +683,7 @@ function closeMediaLightbox() {
   lightboxItems = [];
   mediaLightbox.classList.remove('is-open');
   mediaLightbox.setAttribute('aria-hidden', 'true');
-  if (lightboxBody) {
-    lightboxBody.querySelectorAll('video').forEach((v) => v.pause());
-    lightboxBody.innerHTML = '';
-    lightboxBody.classList.remove('is-tall', 'is-zoomed');
-  }
-  if (lastLightboxFocus && typeof lastLightboxFocus.focus === 'function') {
-    lastLightboxFocus.focus();
-  }
-  lastLightboxFocus = null;
+  if (lightboxBody) lightboxBody.innerHTML = '';
 }
 
 if (lightboxPrevBtn) lightboxPrevBtn.addEventListener('click', () => stepLightbox(-1));
@@ -1115,29 +1103,14 @@ if (contactForm) {
     const nombre = String(data.get('nombre') || '').trim();
     const email = String(data.get('email') || '').trim();
     const telefono = String(data.get('telefono') || '').trim();
-    const mensaje = String(data.get('mensaje') || '').trim();
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-    if (contactFormStatus) {
-      contactFormStatus.textContent = '';
-      contactFormStatus.classList.remove('is-error', 'is-success');
-    }
-
-    if (!nombre || !emailOk || !mensaje) {
-      if (contactFormStatus) {
-        contactFormStatus.classList.add('is-error');
-        contactFormStatus.textContent = !nombre
-          ? 'Por favor, ingresá tu nombre.'
-          : !emailOk
-            ? 'Por favor, ingresá un email válido.'
-            : 'Por favor, escribí tu mensaje antes de enviar.';
-      }
-      return;
-    }
+    const proyecto = String(data.get('proyecto') || '').trim();
 
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = 'ENVIANDO...';
+    }
+    if (contactFormStatus) {
+      contactFormStatus.textContent = '';
     }
 
     try {
@@ -1151,38 +1124,26 @@ if (contactForm) {
           nombre,
           email,
           telefono: telefono || 'No especificado',
-          mensaje,
+          proyecto,
           _subject: `Nueva consulta de ${nombre} — Portfolio`,
         }),
       });
       if (!res.ok) throw new Error('Error de envío');
       contactForm.reset();
       if (contactFormStatus) {
-        contactFormStatus.classList.add('is-success');
-        contactFormStatus.textContent = '¡Mensaje enviado correctamente! Te respondo a la brevedad.';
+        contactFormStatus.textContent = 'Consulta enviada correctamente. ¡Gracias por escribir!';
       }
     } catch {
       if (contactFormStatus) {
-        contactFormStatus.classList.add('is-error');
-        contactFormStatus.textContent = 'No se pudo enviar el mensaje. Podés escribir directo a rami2001supph@gmail.com.';
+        contactFormStatus.textContent = 'No se pudo enviar. Podés escribir directo a rami2001supph@gmail.com.';
       }
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'ESCRIBIME';
+        submitBtn.textContent = 'ENVIAR CONSULTA';
       }
     }
   });
-}
-
-/* Ocultar Testimonios si no hay testimonios reales cargados (vacío) */
-const testimonialsSection = document.getElementById('testimonials');
-if (testimonialsSection) {
-  const quotes = Array.from(testimonialsSection.querySelectorAll('.testimonial-card__quote'));
-  const hasRealContent = quotes.some((q) => q.textContent.replace(/["“”\s]/g, '').length > 0);
-  if (!hasRealContent) {
-    testimonialsSection.hidden = true;
-  }
 }
 
 /* Renderizado automático de logos en barra CONFIARON EN MIS SERVICIOS */
