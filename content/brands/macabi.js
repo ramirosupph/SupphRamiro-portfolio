@@ -78,14 +78,6 @@ export default {
               carpeta: '/assets/brands/macabi/comunicacion-institucional/campanas/proyecto-dorot/',
               items: [],
             },
-            {
-              id: 'verano-2027',
-              nombre: 'VERANO 2027',
-              displayMode: 'slider',
-              descripcion: '',
-              carpeta: '/assets/brands/macabi/comunicacion-institucional/campanas/verano-2027/',
-              items: [],
-            },
           ],
         },
         {
