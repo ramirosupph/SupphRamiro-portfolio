@@ -6780,3 +6780,33 @@ main#top {
     gap: 1rem;
   }
 }
+
+/* ==========================================================================
+   CONTORNO GLOBAL FINO (1PX) PARA TODAS LAS PIEZAS DE PROYECTOS
+   Adapta contraste según fondo claro (línea sutil oscura) u oscuro (borde blanco)
+   ========================================================================== */
+.project-window .agency-media__trigger,
+.project-window .agency-video__trigger,
+.project-window .media-card__frame,
+.project-window .media-img-trigger,
+.project-window .contact-sheet-item,
+.project-window .agency-slider__viewport {
+  border: 1px solid rgba(17, 17, 17, 0.14);
+  box-sizing: border-box;
+  box-shadow: 0 4px 14px rgba(17, 17, 17, 0.05);
+}
+
+.project-window .agency-slider__slide .agency-media__trigger {
+  border: 0;
+  box-shadow: none;
+}
+
+.works .brand-card {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.media-lightbox__body img,
+.lightbox-video {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-sizing: border-box;
+}
