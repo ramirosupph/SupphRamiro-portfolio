@@ -16,6 +16,7 @@ import landingsTesis from './brands/landings-tesis.js';
 import motions from './brands/motions.js';
 import campanasPublicitarias from './brands/campanas-publicitarias.js';
 import galiciaIndumentaria from './brands/galicia-indumentaria.js';
+import ilustraciones from './brands/ilustraciones.js';
 
 export const BRANDS = [
   macabi,
@@ -31,6 +32,7 @@ export const BRANDS = [
   landingsTesis,
   motions,
   campanasPublicitarias,
+  ilustraciones,
 ];
 
 export function getBrandBySlug(slug) {
