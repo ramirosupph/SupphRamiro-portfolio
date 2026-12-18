@@ -128,6 +128,14 @@ export const MEDIA_MANIFEST = {
                                          "/assets/brands/faith-studio/20.jpg",
                                          "/assets/brands/faith-studio/21.jpg"
                                      ],
+    "/assets/brands/ilustraciones/loki/":  [
+                                               "/assets/brands/ilustraciones/loki/Loki%20ilustracion.jpg",
+                                               "/assets/brands/ilustraciones/loki/LOki%20original.jpeg"
+                                           ],
+    "/assets/brands/ilustraciones/the-incredibles/":  [
+                                                          "/assets/brands/ilustraciones/the-incredibles/The%20Incredibles%20ilustracion.png",
+                                                          "/assets/brands/ilustraciones/the-incredibles/The%20Incredibles%20imagen%20original.jpg"
+                                                      ],
     "/assets/brands/kevingston-alto-palermo/":  [
                                                     "/assets/brands/kevingston-alto-palermo/1.png",
                                                     "/assets/brands/kevingston-alto-palermo/2%20(2).png",
@@ -153,6 +161,11 @@ export const MEDIA_MANIFEST = {
                                                                                             "/assets/brands/macabi/comunicacion-institucional/campanas/nombre-de-las-calles/5.png",
                                                                                             "/assets/brands/macabi/comunicacion-institucional/campanas/nombre-de-las-calles/6.png"
                                                                                         ],
+    "/assets/brands/macabi/comunicacion-institucional/campanas/proyecto-dorot/":  [
+                                                                                      "/assets/brands/macabi/comunicacion-institucional/campanas/proyecto-dorot/1%20(1).png",
+                                                                                      "/assets/brands/macabi/comunicacion-institucional/campanas/proyecto-dorot/2%20(2).png",
+                                                                                      "/assets/brands/macabi/comunicacion-institucional/campanas/proyecto-dorot/3%20(3).png"
+                                                                                  ],
     "/assets/brands/macabi/comunicacion-institucional/piezas-individuales/carruseles/":  [
                                                                                              "/assets/brands/macabi/comunicacion-institucional/piezas-individuales/carruseles/CARRU%20WPP.png",
                                                                                              "/assets/brands/macabi/comunicacion-institucional/piezas-individuales/carruseles/CARRU-INVIERNO-2026.jpg",
@@ -266,14 +279,6 @@ export const MEDIA_MANIFEST = {
     "/assets/brands/puey/efectivo-si/contenido-grafico/":  [
                                                                "/assets/brands/puey/efectivo-si/contenido-grafico/efectivo%20si.jpg"
                                                            ],
-    "/assets/brands/ilustraciones/loki/":  [
-                                                "/assets/brands/ilustraciones/loki/LOki%20original.jpeg",
-                                                "/assets/brands/ilustraciones/loki/Loki%20ilustracion.jpg"
-                                            ],
-    "/assets/brands/ilustraciones/the-incredibles/":  [
-                                                           "/assets/brands/ilustraciones/the-incredibles/The%20Incredibles%20imagen%20original.jpg",
-                                                           "/assets/brands/ilustraciones/the-incredibles/The%20Incredibles%20ilustracion.png"
-                                                       ],
     "/assets/brands/puey/hospital-italiano/contenido-grafico/":  [
                                                                      "/assets/brands/puey/hospital-italiano/contenido-grafico/hosp.jpg"
                                                                  ],
