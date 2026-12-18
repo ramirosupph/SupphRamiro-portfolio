@@ -266,6 +266,14 @@ export const MEDIA_MANIFEST = {
     "/assets/brands/puey/efectivo-si/contenido-grafico/":  [
                                                                "/assets/brands/puey/efectivo-si/contenido-grafico/efectivo%20si.jpg"
                                                            ],
+    "/assets/brands/ilustraciones/loki/":  [
+                                                "/assets/brands/ilustraciones/loki/LOki%20original.jpeg",
+                                                "/assets/brands/ilustraciones/loki/Loki%20ilustracion.jpg"
+                                            ],
+    "/assets/brands/ilustraciones/the-incredibles/":  [
+                                                           "/assets/brands/ilustraciones/the-incredibles/The%20Incredibles%20imagen%20original.jpg",
+                                                           "/assets/brands/ilustraciones/the-incredibles/The%20Incredibles%20ilustracion.png"
+                                                       ],
     "/assets/brands/puey/hospital-italiano/contenido-grafico/":  [
                                                                      "/assets/brands/puey/hospital-italiano/contenido-grafico/hosp.jpg"
                                                                  ],
