@@ -91,7 +91,7 @@ export default {
         {
           id: 'macabi-piezas-individuales',
           titulo: 'PIEZAS INDIVIDUALES',
-          descripcion: 'Diseños y piezas gráficas individuales fuera de campaña.',
+          descripcion: '',
           categorias: [
             {
               id: 'posteos',
