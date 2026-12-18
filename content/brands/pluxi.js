@@ -60,8 +60,7 @@ export default {
       logo: '/assets/logos/pampero.png',
       palette: ['#000000', '#ffdd00'],
       subtitulo: '',
-      descripcion:
-        'Espacio reservado para presentar la línea visual y los contenidos gráficos desarrollados para Pampero Catamarca.',
+      descripcion: 'Marca dedicada a la producción de indumentaria de todo tipo para oficios y trabajos.',
       unidades: [
         {
           id: 'pampero-general',
