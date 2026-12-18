@@ -6733,3 +6733,9 @@ main#top {
     gap: 0.75rem;
   }
 }
+
+.manual-hero__logo-item {
+  box-shadow:
+    0 18px 42px rgba(17, 17, 17, 0.28),
+    0 6px 16px rgba(17, 17, 17, 0.16);
+}
