@@ -765,6 +765,35 @@ function renderAgencyUnit(unit, clientName) {
   `;
 }
 
+function renderCaseSummaryHtml(summary) {
+  if (!summary) return '';
+  const rows = [
+    { label: 'Cliente', value: summary.cliente },
+    { label: 'Rubro', value: summary.rubro },
+    { label: 'Mi rol', value: summary.rol },
+    { label: 'Herramientas', value: summary.herramientas },
+    { label: 'Desafío', value: summary.desafio, wide: true },
+    { label: 'Qué hice', value: summary.queHice, wide: true },
+    { label: 'Resultado', value: summary.resultado, wide: true },
+  ].filter((r) => r.value);
+  if (!rows.length) return '';
+
+  return `
+    <dl class="case-summary" aria-label="Ficha del proyecto">
+      ${rows
+        .map(
+          (r) => `
+        <div class="case-summary__item ${r.wide ? 'case-summary__item--wide' : ''}">
+          <dt class="case-summary__label">${escapeHtml(r.label)}</dt>
+          <dd class="case-summary__value">${escapeHtml(r.value)}</dd>
+        </div>
+      `
+        )
+        .join('')}
+    </dl>
+  `;
+}
+
 function renderAgencyCaseHtml(brand, adjacent) {
   const clientes = Array.isArray(brand.clientes) ? brand.clientes : [];
   const socials = Array.isArray(brand.socials) ? brand.socials : [];
@@ -880,6 +909,8 @@ function renderAgencyCaseHtml(brand, adjacent) {
               : ''
           }
         </div>
+
+        ${renderCaseSummaryHtml(brand.caseSummary)}
 
         ${
           clientes.some((c) => c.nombre)
@@ -1102,6 +1133,7 @@ function renderBrandManualHtml(brand, adjacent) {
               : ''
           }
         </div>
+        ${renderCaseSummaryHtml(brand.caseSummary)}
       </section>
 
       <section class="manual-showcase" id="projGallery" aria-label="Manual de marca de ${escapeHtml(brand.name)}">

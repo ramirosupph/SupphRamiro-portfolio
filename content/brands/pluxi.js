@@ -14,6 +14,15 @@ export default {
   role: 'DISEÑADOR GRÁFICO',
   hideNumbers: true,
   context: 'Agencia de Marketing Digital',
+  caseSummary: {
+    cliente: 'Pluxi (Rehau, Pampero Catamarca, Cita)',
+    rubro: 'Agencia de Marketing Digital',
+    rol: 'Diseñador Gráfico',
+    herramientas: 'Photoshop, Illustrator, Canva, Notion, Drive',
+    desafio: '[COMPLETAR: Desafío principal de 1-2 líneas en Pluxi]',
+    queHice: 'Desarrollo de piezas gráficas, carruseles e historias adaptadas a la identidad visual y sedes de cada cliente.',
+    resultado: '[COMPLETAR: Resultado o impacto del trabajo en Pluxi]',
+  },
   intro:
     'Pluxi es una agencia de marketing digital enfocada en el desarrollo de estrategias y comunicación visual para marcas. Dentro de la agencia me desempeño en el desarrollo de piezas gráficas y contenidos visuales adaptados a las necesidades y plataformas de cada cliente.',
   logo: null, // Logo de portada en Selected Works

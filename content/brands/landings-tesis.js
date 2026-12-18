@@ -13,6 +13,15 @@ export default {
   indexLabel: 'LANDINGS',
   hideNumbers: true,
   context: 'Escuela Da Vinci · Tesis',
+  caseSummary: {
+    cliente: 'Tesis — Escuela Da Vinci (Desborde, Vanguard, Vértice)',
+    rubro: 'Diseño y Desarrollo Web',
+    rol: 'Diseñador y Desarrollador Frontend',
+    herramientas: 'Claude, Antigravity, GitHub, Vercel, HTML/CSS/JS',
+    desafio: '[COMPLETAR: Desafío principal de 1-2 líneas en las landings de tesis]',
+    queHice: 'Diseño y desarrollo de tres landing pages funcionales (agencia digital, e-commerce y libre) publicadas en Vercel.',
+    resultado: '[COMPLETAR: Resultado o devolución de la tesis]',
+  },
   intro:
     'Desarrollo de tres landing pages para la entrega de la tesis. Una sobre agencia digital, otra estilo E Commerce y otra de carácter libre.',
   introSecondaryHtml:

@@ -10,6 +10,15 @@ export default {
   name: 'FAITH STUDIO',
   layout: 'brand-manual',
   subtitle: 'Proyecto freelance · Desarrollo de identidad visual',
+  caseSummary: {
+    cliente: 'Faith Studio',
+    rubro: 'Estudio de diseño / Marca',
+    rol: 'Diseñador Gráfico Freelance',
+    herramientas: 'Illustrator, Photoshop',
+    desafio: '[COMPLETAR: Desafío principal de 1-2 líneas en Faith Studio]',
+    queHice: 'Desarrollo de identidad visual completa y manual de marca.',
+    resultado: '[COMPLETAR: Resultado o impacto en Faith Studio]',
+  },
   intro: 'Desarrollo de identidad visual para Faith Studio, realizado como proyecto freelance.',
   partnerLogos: [
     { src: '/assets/logos/faith-studio.png', alt: 'Logo Faith Studio' },

@@ -13,6 +13,15 @@ export default {
   hideNumbers: true,
   hideClientsBadge: true,
   context: 'Escuela Da Vinci · Ilustración Digital',
+  caseSummary: {
+    cliente: 'Escuela Da Vinci (The Incredibles / Loki)',
+    rubro: 'Ilustración Digital',
+    rol: 'Ilustrador Digital',
+    herramientas: 'Adobe Illustrator',
+    desafio: 'Replicar con la mayor fidelidad posible las ilustraciones originales aplicando herramientas vectoriales.',
+    queHice: 'Ilustraciones vectoriales completas de The Incredibles y Loki.',
+    resultado: '[COMPLETAR: Resultado o devolución de la materia]',
+  },
   intro:
     'Ilustraciones realizadas en Adobe Illustrator para la materia de Ilustración Digital. El objetivo fue imitar una imagen existente y mediante las herramientas aprendidas intentar respetar con la mayor fidelidad posible la ilustración original.',
   logo: null,

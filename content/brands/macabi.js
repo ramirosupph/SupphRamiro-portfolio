@@ -15,6 +15,15 @@ export default {
   hideNumbers: true,
   hideHeroTitle: true,
   context: '',
+  caseSummary: {
+    cliente: 'Macabi Buenos Aires',
+    rubro: 'Institución Social, Deportiva y Cultural',
+    rol: 'Diseñador Multimedia',
+    herramientas: 'Photoshop, Illustrator, Premiere Pro, After Effects',
+    desafio: '[COMPLETAR: Desafío principal de 1-2 líneas en Macabi]',
+    queHice: 'Elaboración de cartelería, afiches y piezas estáticas/animadas para redes sociales y pauta en áreas institucionales, Deportes y Cultura.',
+    resultado: '[COMPLETAR: Resultado o impacto del trabajo en Macabi]',
+  },
   intro:
     'Institución social, cultural y deportiva ubicada en Buenos Aires, con sede central y campo de deportes. Mi rol fue el de diseñador multimedia, elaborando cartelería y piezas estáticas/animadas para redes sociales y pauta publicitaria. Trabajé tanto en la comunicación institucional como en dos de sus 4 áreas más importantes: Deportes y Cultura.',
   logo: null,

@@ -11,6 +11,15 @@ export default {
   titleHtml: '<span style="color: var(--pw-accent)">Alto Palermo</span><br />Kevingston',
   layout: 'brand-manual',
   subtitle: 'Campaña realizada con IA',
+  caseSummary: {
+    cliente: 'Kevingston — Alto Palermo',
+    rubro: 'Indumentaria / Retail',
+    rol: 'Diseñador y Creador de Contenido con IA Freelance',
+    herramientas: 'Higgsfield, ChatGPT',
+    desafio: '[COMPLETAR: Desafío principal de 1-2 líneas en Kevingston - Alto Palermo]',
+    queHice: 'Campaña visual y pieza audiovisual generadas con inteligencia artificial.',
+    resultado: '[COMPLETAR: Resultado o impacto de la campaña]',
+  },
   intro: 'Campaña realizada con inteligencia artificial para Kevingston - Alto Palermo.',
   toolsUsed: 'Higgsfield y ChatGPT',
   partnerLogos: [
