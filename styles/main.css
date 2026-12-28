@@ -7390,6 +7390,25 @@ main#top {
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
+/* Campo de iconos flotantes exclusivo de #about */
+.about-float-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.about-float-icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  user-select: none;
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
+}
+
 .trusted-bar {
   position: relative;
   overflow-x: clip;

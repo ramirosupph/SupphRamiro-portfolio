@@ -1737,3 +1737,169 @@ if (!prefersReducedMotion) {
     });
   }
 }
+
+/* ==========================================================================
+   ICONOS FLOTANTES DE HERRAMIENTAS (EXCLUSIVO DE #about)
+   ========================================================================== */
+const aboutFloatField = document.getElementById('aboutFloatField');
+const aboutSectionEl = document.getElementById('about');
+if (aboutFloatField && aboutSectionEl && !prefersReducedMotion) {
+  const TOOL_ICONS = [
+    'photoshop.svg',
+    'illustrator.svg',
+    'aftereffects.svg',
+    'premiere.svg',
+    'capcut.svg',
+    'canva.svg',
+    'chatgpt.svg',
+    'claude.svg',
+    'gemini.svg',
+    'antigravity.svg',
+    'higgsfield.svg',
+    'midjourney.svg',
+    'elevenlabs.svg',
+    'trello.svg',
+    'asana.svg',
+    'clickup.svg',
+    'notion.svg',
+    'googlesheets.svg',
+    'googleappsscript.svg',
+    'vercel.svg',
+    'github.svg',
+  ];
+
+  const isMobileViewport = window.innerWidth < 680;
+  const iconPool = isMobileViewport
+    ? [...TOOL_ICONS, ...TOOL_ICONS.slice(0, 7)]
+    : [...TOOL_ICONS, ...TOOL_ICONS];
+
+  const rand = (min, max) => min + Math.random() * (max - min);
+  const pickDir = () => (Math.random() < 0.5 ? -1 : 1);
+
+  let fieldW = aboutFloatField.clientWidth || window.innerWidth;
+  let fieldH = aboutFloatField.clientHeight || 720;
+
+  const getBounds = () => {
+    const aboutRect = aboutSectionEl.getBoundingClientRect();
+    const headerRect = siteHeader?.getBoundingClientRect();
+    const ceiling = headerRect ? Math.max(0, headerRect.bottom - aboutRect.top) : 0;
+    return {
+      w: aboutFloatField.clientWidth || fieldW,
+      h: aboutFloatField.clientHeight || fieldH,
+      minY: Math.min(ceiling, Math.max(0, (aboutFloatField.clientHeight || fieldH) - 120)),
+    };
+  };
+
+  const initialBounds = getBounds();
+  const particles = iconPool.map((file) => {
+    const size = isMobileViewport ? rand(24, 34) : rand(28, 44);
+    const img = document.createElement('img');
+    img.src = `/assets/tools/${file}`;
+    img.alt = '';
+    img.className = 'about-float-icon';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.style.width = `${size.toFixed(0)}px`;
+    img.style.height = `${size.toFixed(0)}px`;
+    img.style.opacity = rand(0.09, 0.165).toFixed(3);
+    aboutFloatField.appendChild(img);
+
+    const maxInitY = Math.max(initialBounds.minY + 10, initialBounds.h - size);
+    const vr = pickDir() * rand(10, 26);
+
+    return {
+      el: img,
+      size,
+      x: rand(0, Math.max(60, initialBounds.w - size)),
+      y: rand(initialBounds.minY, maxInitY),
+      vx: pickDir() * rand(16, 36),
+      vy: pickDir() * rand(14, 32),
+      rot: rand(0, 360),
+      vr,
+      targetVr: vr,
+      nextSpinChange: rand(2.5, 6.5),
+    };
+  });
+
+  let floatRaf = 0;
+  let lastTs = 0;
+  let isAboutVisible = true;
+
+  const stepFloatField = (ts) => {
+    if (!isAboutVisible || document.hidden) {
+      floatRaf = 0;
+      lastTs = 0;
+      return;
+    }
+
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+
+    const { w, h, minY } = getBounds();
+    fieldW = w;
+    fieldH = h;
+
+    for (let i = 0; i < particles.length; i += 1) {
+      const p = particles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+
+      // Giro sin sentido fijo: cambia de dirección/velocidad suavemente con el tiempo
+      p.nextSpinChange -= dt;
+      if (p.nextSpinChange <= 0) {
+        p.targetVr = pickDir() * rand(10, 30);
+        p.nextSpinChange = rand(2.8, 7.0);
+      }
+      p.vr += (p.targetVr - p.vr) * Math.min(1, dt * 1.4);
+      p.rot = (p.rot + p.vr * dt) % 360;
+
+      // Al salir por un lado de la pantalla, aparece por el lado opuesto
+      if (p.x > fieldW) {
+        p.x = -p.size;
+      } else if (p.x < -p.size) {
+        p.x = fieldW;
+      }
+
+      // Rebote contra el header (techo) y contra la barra naranja inferior (piso)
+      const maxY = Math.max(minY, fieldH - p.size);
+      if (p.y <= minY) {
+        p.y = minY;
+        p.vy = Math.abs(p.vy);
+        p.targetVr = pickDir() * rand(12, 32);
+      } else if (p.y >= maxY) {
+        p.y = maxY;
+        p.vy = -Math.abs(p.vy);
+        p.targetVr = pickDir() * rand(12, 32);
+      }
+
+      p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) rotate(${p.rot.toFixed(1)}deg)`;
+    }
+
+    floatRaf = requestAnimationFrame(stepFloatField);
+  };
+
+  const startFloatField = () => {
+    if (!floatRaf && isAboutVisible && !document.hidden) {
+      lastTs = 0;
+      floatRaf = requestAnimationFrame(stepFloatField);
+    }
+  };
+
+  if ('IntersectionObserver' in window) {
+    const aboutObs = new IntersectionObserver(
+      (entries) => {
+        isAboutVisible = Boolean(entries[0]?.isIntersecting);
+        if (isAboutVisible) startFloatField();
+      },
+      { threshold: 0.02 }
+    );
+    aboutObs.observe(aboutSectionEl);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) startFloatField();
+  });
+
+  startFloatField();
+}
