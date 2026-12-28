@@ -1313,9 +1313,19 @@ let pdfJsPromise = null;
 function loadPdfJs() {
   if (!pdfJsPromise) {
     pdfJsPromise = import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.8.69/pdf.min.mjs').then(
-      (pdfjsLib) => {
-        pdfjsLib.GlobalWorkerOptions.workerSrc =
-          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.8.69/pdf.worker.min.mjs';
+      async (pdfjsLib) => {
+        try {
+          const workerRes = await fetch(
+            'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.8.69/pdf.worker.min.mjs'
+          );
+          const workerCode = await workerRes.text();
+          const blobUrl = URL.createObjectURL(
+            new Blob([workerCode], { type: 'application/javascript' })
+          );
+          pdfjsLib.GlobalWorkerOptions.workerSrc = blobUrl;
+        } catch {
+          // Si falla el worker por Blob, PDF.js usa el hilo principal automáticamente
+        }
         return pdfjsLib;
       }
     );
