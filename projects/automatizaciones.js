@@ -22,7 +22,7 @@ export const AUTOMATIZACIONES = [
     // Reemplazar esta descripción corta en la tarjeta:
     descripcionCorta: 'Proyecto personal para registrar las estadísticas de Kadima de forma automatizada.',
     // Reemplazar por tu imagen de portada en /assets/automatizacion/kadima/
-    portada: '/assets/automatizacion/kadima/portada.svg',
+    portada: '/assets/automatizacion/kadima/portada.jpg',
     // PDF de presentación (renderiza cada página como slide deslizable con enlaces clickeables)
     pdf: '/assets/automatizacion/kadima/presentacion.pdf',
     pantallas: [
