@@ -46,8 +46,9 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
-  background-color: var(--bg-paper);
+  background-color: var(--bg-carbon);
   color: var(--ink-dark);
+  overscroll-behavior-y: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -55,10 +56,11 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  background-color: var(--bg-paper);
+  background-color: var(--bg-carbon);
   color: var(--ink-dark);
   line-height: 1.55;
   overflow-x: clip;
+  overscroll-behavior-y: none;
 }
 
 body.is-locked {
@@ -7353,6 +7355,10 @@ main#top {
 .about > .container {
   position: relative;
   z-index: 2;
+}
+
+.landing-shell {
+  overflow: clip;
 }
 
 .dark-stage {
