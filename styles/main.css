@@ -7677,3 +7677,47 @@ main#top {
   border-radius: 10px;
   background-color: #ffffff;
 }
+
+.auto-pdf__video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background-color: #0c0c0c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auto-pdf__video-overlay[hidden] {
+  display: none;
+}
+
+.auto-pdf__video-player {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #000000;
+}
+
+.auto-pdf__video-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 6;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background-color: rgba(12, 12, 12, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.auto-pdf__video-close:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}

@@ -73,57 +73,67 @@ export const AUTOMATIZACIONES = [
     titulo: 'Camisetómetro',
     tag: 'Automatización',
     // Reemplazar esta descripción corta en la tarjeta:
-    descripcionCorta: 'Sistema automatizado para gestión, análisis y seguimiento con IA.',
+    descripcionCorta: 'Proyecto personal para contar camisetas de clubes en Brasil y generar un ranking automático.',
     // Reemplazar por tu imagen de portada en /assets/automatizacion/camisetometro/
     portada: '/assets/automatizacion/camisetometro/portada.svg',
+    // PDF de presentación (renderiza cada página como slide deslizable con enlaces clickeables)
+    pdf: '/assets/automatizacion/camisetometro/presentacion.pdf',
     pantallas: [
       {
         numero: '01',
         etapa: 'Portada',
-        titulo: 'Camisetómetro — Automatización con IA',
-        texto: '[COMPLETAR: Resumen breve del proyecto Camisetómetro.]',
-        imagen: null, // Ej: '/assets/automatizacion/camisetometro/01-portada.jpg'
-        video: null,
+        titulo: 'CAMISETÓMETRO',
+        texto: 'Proyecto personal de automatización. Contar camisetas de clubes en Brasil y generar un ranking total que se ordene automáticamente.',
       },
       {
         numero: '02',
-        etapa: 'El problema',
-        titulo: 'El problema',
-        texto: '[COMPLETAR: Qué dificultad operativa o de seguimiento resolvía este sistema.]',
-        imagen: null, // Ej: '/assets/automatizacion/camisetometro/02-problema.jpg'
-        video: null,
+        etapa: 'Prompt inicial',
+        titulo: 'Prompt inicial a Claude',
+        texto: 'Especificación de carga de clubes, conteo (+1 / -1), ranking automático e identidad visual por club en Google Sheets y Apps Script.',
       },
       {
         numero: '03',
-        etapa: 'La solución',
-        titulo: 'La solución',
-        texto: '[COMPLETAR: Qué solución automatizada se implementó para resolverlo.]',
-        imagen: null, // Ej: '/assets/automatizacion/camisetometro/03-solucion.jpg'
-        video: null,
+        etapa: 'Resultado',
+        titulo: 'Resultado',
+        texto: 'Hoja de cálculo funcional con los objetivos solicitados.',
+        link: 'https://docs.google.com/spreadsheets/d/1J0rtx4P-yC13W4fTxJv-x2ACWRCPSWxbkalY5J7bkFU/edit?usp=sharing',
+        linkLabel: 'Abrir Contador de Camisetas (Sheets)',
       },
       {
         numero: '04',
-        etapa: 'Cómo funciona',
-        titulo: 'Cómo funciona (diagrama)',
-        texto: '[COMPLETAR: Descripción del flujo de datos o imagen del diagrama.]',
-        imagen: null, // Ej: '/assets/automatizacion/camisetometro/04-diagrama.png'
-        video: null,
+        etapa: 'Agregar club',
+        titulo: 'Función: Agregar club',
+        texto: 'Al poner el nombre de un club en la celda amarilla se agrega directamente al ranking.',
+        // Subí el video MP4 a /assets/automatizacion/camisetometro/agregar-club.mp4 y activalo acá:
+        video: null, // Ej: '/assets/automatizacion/camisetometro/agregar-club.mp4'
+        videoLabel: 'Ver video: Agregar club',
       },
       {
         numero: '05',
-        etapa: 'Resultado',
-        titulo: 'Resultado',
-        texto: '[COMPLETAR: Resultado o beneficio concreto logrado con Camisetómetro.]',
-        imagen: null, // Ej: '/assets/automatizacion/camisetometro/05-resultado.jpg'
-        video: null,
+        etapa: 'Cambiar cantidad',
+        titulo: 'Función: Cambiar cantidad',
+        texto: 'Al apretar +1 suma una camiseta vista por equipo; al apretar -1, resta.',
+        // Subí el video MP4 a /assets/automatizacion/camisetometro/cambiar-cantidad.mp4 y activalo acá:
+        video: null, // Ej: '/assets/automatizacion/camisetometro/cambiar-cantidad.mp4'
+        videoLabel: 'Ver video: Cambiar cantidad',
       },
       {
         numero: '06',
-        etapa: 'Herramientas usadas',
-        titulo: 'Herramientas usadas',
-        texto: '[COMPLETAR: Herramientas, integraciones y modelos de IA utilizados.]',
-        imagen: null, // Ej: '/assets/automatizacion/camisetometro/06-herramientas.jpg'
-        video: null,
+        etapa: 'Segundo prompt',
+        titulo: 'Segundo prompt',
+        texto: 'Solapa Estadísticas con registro diario automático, torta por cantidad/porcentaje y gráfico de líneas.',
+      },
+      {
+        numero: '07',
+        etapa: 'Gráfico de torta',
+        titulo: 'Gráfico de torta',
+        texto: 'Cantidad por club y porcentaje por club manteniendo el color de cada camiseta.',
+      },
+      {
+        numero: '08',
+        etapa: 'Tendencias',
+        titulo: 'Tendencias y crecimiento diario',
+        texto: 'Seguimiento de tendencia diaria (% del día) por club.',
       },
     ],
   },

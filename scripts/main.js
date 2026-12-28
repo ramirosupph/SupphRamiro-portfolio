@@ -1366,6 +1366,8 @@ async function renderPdfPresentation(proj, token) {
         titulo: meta.titulo || `${proj.titulo} — Página ${i + 1}`,
         link: meta.link || null,
         linkLabel: meta.linkLabel || 'Abrir enlace',
+        video: meta.video || null,
+        videoLabel: meta.videoLabel || 'Ver video demo',
       };
     });
 
@@ -1378,14 +1380,33 @@ async function renderPdfPresentation(proj, token) {
             <div class="auto-pdf__frame" data-pdf-frame="${i}">
               <canvas class="auto-pdf__canvas" data-pdf-canvas="${i}"></canvas>
               <div class="auto-pdf__links" data-pdf-links="${i}"></div>
+              ${
+                slide.video
+                  ? `<div class="auto-pdf__video-overlay" data-pdf-video-overlay="${i}" hidden>
+                       <video src="${escapeAttr(slide.video)}" controls playsinline preload="metadata" class="auto-pdf__video-player"></video>
+                       <button type="button" class="auto-pdf__video-close" data-close-pdf-video="${i}" aria-label="Volver a la diapositiva">Volver ✕</button>
+                     </div>`
+                  : ''
+              }
             </div>
             ${
-              slide.link
+              slide.link || slide.video
                 ? `<div class="auto-pdf__actions">
-                     <a href="${escapeAttr(slide.link)}" target="_blank" rel="noopener noreferrer" class="auto-pdf__action-btn">
-                       <span>${escapeAttr(slide.linkLabel)}</span>
-                       <span aria-hidden="true">↗</span>
-                     </a>
+                     ${
+                       slide.video
+                         ? `<button type="button" class="auto-pdf__action-btn" data-open-pdf-video="${i}">
+                              <span>▶ ${escapeAttr(slide.videoLabel)}</span>
+                            </button>`
+                         : ''
+                     }
+                     ${
+                       slide.link
+                         ? `<a href="${escapeAttr(slide.link)}" target="_blank" rel="noopener noreferrer" class="auto-pdf__action-btn">
+                              <span>${escapeAttr(slide.linkLabel)}</span>
+                              <span aria-hidden="true">↗</span>
+                            </a>`
+                         : ''
+                     }
                    </div>`
                 : ''
             }
@@ -1583,6 +1604,30 @@ autoModalNext?.addEventListener('click', () => stepAutoSlide(1));
 autoModalDots?.addEventListener('click', (e) => {
   const dot = e.target.closest('[data-auto-dot]');
   if (dot) goToAutoSlide(Number(dot.dataset.autoDot));
+});
+
+autoModalTrack?.addEventListener('click', (e) => {
+  const openBtn = e.target.closest('[data-open-pdf-video]');
+  if (openBtn) {
+    const idx = openBtn.getAttribute('data-open-pdf-video');
+    const overlay = autoModalTrack.querySelector(`[data-pdf-video-overlay="${idx}"]`);
+    if (overlay) {
+      overlay.hidden = false;
+      overlay.querySelector('video')?.play?.().catch(() => {});
+    }
+    return;
+  }
+
+  const closeBtn = e.target.closest('[data-close-pdf-video]');
+  if (closeBtn) {
+    const idx = closeBtn.getAttribute('data-close-pdf-video');
+    const overlay = autoModalTrack.querySelector(`[data-pdf-video-overlay="${idx}"]`);
+    if (overlay) {
+      const vid = overlay.querySelector('video');
+      vid?.pause();
+      overlay.hidden = true;
+    }
+  }
 });
 
 autoModal?.querySelectorAll('[data-close-auto-modal]').forEach((el) => {
