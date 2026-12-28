@@ -7343,8 +7343,8 @@ main#top {
   overflow-x: clip;
   overflow-y: visible;
   background:
-    radial-gradient(58% 110% at 50% 50%, rgba(255, 59, 29, 0.055) 0%, transparent 72%),
-    var(--bg-paper);
+    radial-gradient(60% 130% at 50% 50%, rgba(255, 138, 92, 0.28) 0%, rgba(255, 59, 29, 0) 70%),
+    var(--accent);
 }
 
 .trusted-bar > *,
