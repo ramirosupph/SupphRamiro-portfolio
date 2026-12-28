@@ -142,57 +142,58 @@ export const AUTOMATIZACIONES = [
     titulo: 'Lista de invitados',
     tag: 'Automatización',
     // Reemplazar esta descripción corta en la tarjeta:
-    descripcionCorta: 'Automatización inteligente para registro, validación y organización de invitados.',
+    descripcionCorta: 'Registro de invitados y menú sin carga manual, con cálculo automático de porciones.',
     // Reemplazar por tu imagen de portada en /assets/automatizacion/lista-de-invitados/
     portada: '/assets/automatizacion/lista-de-invitados/portada.svg',
+    // PDF de presentación (renderiza cada página como slide deslizable)
+    pdf: '/assets/automatizacion/lista-de-invitados/presentacion.pdf',
     pantallas: [
       {
         numero: '01',
         etapa: 'Portada',
-        titulo: 'Lista de invitados — Flujo automatizado',
-        texto: '[COMPLETAR: Resumen breve de la automatización de Lista de invitados.]',
-        imagen: null, // Ej: '/assets/automatizacion/lista-de-invitados/01-portada.jpg'
-        video: null,
+        titulo: 'Registro de invitados y menú, sin carga manual',
+        texto: 'Caso práctico: invitar personas a un evento y calcular cantidades automáticamente.',
       },
       {
         numero: '02',
-        etapa: 'El problema',
-        titulo: 'El problema',
-        texto: '[COMPLETAR: Qué fricción existía en la carga o control manual de invitados.]',
-        imagen: null, // Ej: '/assets/automatizacion/lista-de-invitados/02-problema.jpg'
-        video: null,
+        etapa: 'Problema y solución',
+        titulo: 'Problema a resolver y flujo automático',
+        texto: 'Cada envío desde el formulario se valida sin duplicados y se guarda automáticamente.',
       },
       {
         numero: '03',
-        etapa: 'La solución',
-        titulo: 'La solución',
-        texto: '[COMPLETAR: Cómo se automatizó la recepción, validación y registro.]',
-        imagen: null, // Ej: '/assets/automatizacion/lista-de-invitados/03-solucion.jpg'
-        video: null,
+        etapa: 'Pedido inicial',
+        titulo: 'Prompt — Pedido inicial',
+        texto: 'Google Forms, Sheets y Apps Script para registrar entradas, platos principales y postres.',
       },
       {
         numero: '04',
-        etapa: 'Cómo funciona',
-        titulo: 'Cómo funciona (diagrama)',
-        texto: '[COMPLETAR: Recorrido técnico del flujo o captura del diagrama.]',
-        imagen: null, // Ej: '/assets/automatizacion/lista-de-invitados/04-diagrama.png'
-        video: null,
+        etapa: 'Formulario',
+        titulo: 'Formulario — Demostración',
+        texto: 'Carga guiada de nombre, apellido, edad y selección obligatoria de menú.',
+        // Si tenés un video de esta demostración, subilo a /assets/automatizacion/lista-de-invitados/ y ponelo acá:
+        video: null, // Ej: '/assets/automatizacion/lista-de-invitados/formulario.mp4'
+        videoLabel: 'Ver video: Formulario',
       },
       {
         numero: '05',
-        etapa: 'Resultado',
-        titulo: 'Resultado',
-        texto: '[COMPLETAR: Impacto práctico en organización, velocidad o precisión.]',
-        imagen: null, // Ej: '/assets/automatizacion/lista-de-invitados/05-resultado.jpg'
+        etapa: 'Lista total',
+        titulo: 'Lista total — Carga automática',
+        texto: 'Resultado eficiente: invitados y preferencias alimenticias registradas automáticamente.',
         video: null,
+        videoLabel: 'Ver video: Lista total',
       },
       {
         numero: '06',
-        etapa: 'Herramientas usadas',
-        titulo: 'Herramientas usadas',
-        texto: '[COMPLETAR: Plataformas, formularios, planillas e IA utilizadas.]',
-        imagen: null, // Ej: '/assets/automatizacion/lista-de-invitados/06-herramientas.jpg'
-        video: null,
+        etapa: 'Pedido adicional',
+        titulo: 'Prompt — Gráficos y resumen',
+        texto: 'Hoja Resumen automatizada con cálculo de porciones por entrada, plato principal y postre.',
+      },
+      {
+        numero: '07',
+        etapa: 'Resumen',
+        titulo: 'Cálculo automático de porciones',
+        texto: 'Conteo total de invitados confirmados y porciones exactas para eventos masivos.',
       },
     ],
   },
