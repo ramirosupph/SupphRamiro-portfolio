@@ -1146,6 +1146,12 @@ main#top {
   gap: 2.25rem;
 }
 
+.about__statement-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
 .about__statement {
   margin: 0;
   font-family: var(--font-display);
@@ -1154,6 +1160,16 @@ main#top {
   line-height: 1.2;
   letter-spacing: -0.03em;
   color: var(--ink-dark);
+}
+
+.about__subtitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(0.78rem, 1.05vw, 0.95rem);
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
 }
 
 .about__statement-highlight {
@@ -6786,4 +6802,527 @@ main#top {
    ========================================================================== */
 .works .brand-card {
   border: 3px solid rgba(255, 255, 255, 0.85);
+}
+
+/* ==========================================================================
+   PROYECTOS DESTACADOS — ACORDEONES PRINCIPALES & AUTOMATIZACIONES (MOBILE-FIRST)
+   ========================================================================== */
+.works-accordions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.works-accordion {
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  background-color: #111111;
+  transition: border-color 0.3s ease;
+}
+
+.works-accordion.is-open {
+  border-color: var(--accent);
+}
+
+.works-accordion__heading {
+  margin: 0;
+}
+
+.works-accordion__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.35rem 1.15rem;
+  background: transparent;
+  border: 0;
+  color: var(--ink-light);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.works-accordion__trigger:hover,
+.works-accordion__trigger:focus-visible {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.works-accordion__title-wrap {
+  min-width: 0;
+  flex: 1;
+}
+
+.works-accordion__title {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.22rem, 5.2vw, 2.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  overflow-wrap: break-word;
+}
+
+.works-accordion__icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: inline-grid;
+  place-items: center;
+  color: var(--ink-light);
+  transition: transform 0.3s var(--ease-expo), background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.works-accordion__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.works-accordion.is-open .works-accordion__icon {
+  transform: rotate(45deg);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.works-accordion__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.32s var(--ease-expo), opacity 0.28s ease;
+}
+
+.works-accordion.is-open .works-accordion__panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.works-accordion__panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.works-accordion__content {
+  padding: 0.5rem 1.15rem 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Tarjetas de Automatización de Procesos con IA */
+.auto-projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+  padding-top: 1.25rem;
+}
+
+.auto-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background-color: #161616;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  color: var(--ink-light);
+  transition: border-color 0.25s ease, transform 0.3s var(--ease-expo);
+}
+
+.auto-card:hover,
+.auto-card:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.auto-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #101010;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.auto-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.auto-card__arrow {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 800;
+  display: inline-grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.auto-card__body {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.auto-card__tag {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 0.24rem 0.55rem;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background-color: rgba(255, 59, 29, 0.12);
+  border: 1px solid rgba(255, 59, 29, 0.45);
+  border-radius: 3px;
+}
+
+.auto-card__title {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  line-height: 1.15;
+  color: var(--ink-light);
+}
+
+.auto-card__desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: rgba(244, 242, 236, 0.78);
+}
+
+/* Modal carrusel brochure a pantalla completa para Automatizaciones */
+.auto-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.auto-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.auto-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(10, 10, 10, 0.94);
+  backdrop-filter: blur(6px);
+}
+
+.auto-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #0c0c0c;
+  color: var(--ink-light);
+}
+
+.auto-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.auto-modal__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.auto-modal__tag {
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.auto-modal__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1rem, 3.8vw, 1.4rem);
+  color: var(--ink-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.auto-modal__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.auto-modal__counter {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(244, 242, 236, 0.7);
+}
+
+.auto-modal__stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.auto-modal__viewport {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.auto-modal__track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.35s var(--ease-expo);
+}
+
+.auto-modal__slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-content: center;
+  padding: 0.25rem;
+}
+
+.auto-slide__visual {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  background-color: #141414;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auto-slide__media {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.auto-slide__placeholder {
+  padding: 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.auto-slide__placeholder-num {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.auto-slide__placeholder-stage {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
+
+.auto-slide__placeholder-hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.78rem;
+  color: rgba(244, 242, 236, 0.55);
+  max-width: 34ch;
+}
+
+.auto-slide__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.auto-slide__eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.auto-slide__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.35rem, 5vw, 2.2rem);
+  line-height: 1.1;
+  color: var(--ink-light);
+}
+
+.auto-slide__text {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: rgba(244, 242, 236, 0.85);
+}
+
+.auto-modal__arrow {
+  display: none;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background-color: rgba(20, 20, 20, 0.85);
+  color: var(--ink-light);
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.auto-modal__arrow:hover,
+.auto-modal__arrow:focus-visible {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.auto-modal__footer {
+  padding: 0.9rem 1rem 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  justify-content: center;
+}
+
+.auto-modal__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.auto-modal__dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.auto-modal__dot.is-active {
+  width: 28px;
+  background-color: var(--accent);
+}
+
+/* Breakpoints Tablet & Desktop (Mobile-first) */
+@media (min-width: 680px) {
+  .works-accordion__trigger {
+    padding: 1.75rem 1.85rem;
+  }
+
+  .works-accordion__content {
+    padding: 0.75rem 1.85rem 2.25rem;
+  }
+
+  .auto-projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+
+  .auto-modal__header {
+    padding: 1rem 1.75rem;
+  }
+
+  .auto-modal__stage {
+    padding: 1.5rem 2rem;
+    gap: 1.25rem;
+  }
+
+  .auto-modal__arrow {
+    display: inline-grid;
+    place-items: center;
+  }
+}
+
+@media (min-width: 1020px) {
+  .auto-projects-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .auto-modal__slide {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: center;
+    padding-inline: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .works-accordion__panel,
+  .works-accordion__icon,
+  .auto-modal,
+  .auto-modal__track,
+  .auto-card {
+    transition: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .auto-card:hover {
+    transform: none;
+  }
 }

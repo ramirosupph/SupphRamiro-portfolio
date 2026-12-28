@@ -623,6 +623,32 @@
           Para colocar el logo oficial de una marca, reemplazar el <svg> dentro de
           .brand-card__logo-slot por <img src="assets/logos/nombre-logo.svg" alt="NOMBRE" />
         -->
+        <div class="works-accordions">
+          <!-- BLOQUE 1: DISEÑO MULTIMEDIA E IA -->
+          <article class="works-accordion reveal" data-work-accordion="diseno">
+            <h3 class="works-accordion__heading">
+              <button
+                type="button"
+                class="works-accordion__trigger"
+                data-work-trigger
+                aria-expanded="false"
+                aria-controls="workPanelDiseno"
+                id="workTriggerDiseno"
+              >
+                <span class="works-accordion__title-wrap">
+                  <span class="works-accordion__title">DISEÑO MULTIMEDIA E IA</span>
+                </span>
+                <span class="works-accordion__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19" class="works-accordion__plus-v" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                </span>
+              </button>
+            </h3>
+            <div class="works-accordion__panel" id="workPanelDiseno" role="region" aria-labelledby="workTriggerDiseno" aria-hidden="true">
+              <div class="works-accordion__panel-inner">
+                <div class="works-accordion__content">
         <div class="works-groups">
           <!-- 1. Agencias de Marketing Digital y Equipos de Comunicación -->
           <div class="works-group">
@@ -878,16 +904,16 @@
               >
                 <div class="brand-card__triptych-bg brand-card__triptych-bg--quad" aria-hidden="true">
                   <div class="brand-card__triptych-col">
-                    <video src="/assets/brands/motions/0429(1).mp4" autoplay muted loop playsinline preload="metadata"></video>
+                    <video src="/assets/brands/motions/0429(1).mp4" autoplay muted loop playsinline preload="none"></video>
                   </div>
                   <div class="brand-card__triptych-col">
-                    <video src="/assets/brands/motions/djokovic.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                    <video src="/assets/brands/motions/djokovic.mp4" autoplay muted loop playsinline preload="none"></video>
                   </div>
                   <div class="brand-card__triptych-col">
-                    <video src="/assets/brands/motions/lib.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                    <video src="/assets/brands/motions/lib.mp4" autoplay muted loop playsinline preload="none"></video>
                   </div>
                   <div class="brand-card__triptych-col">
-                    <video src="/assets/brands/motions/lpf(1).mp4" autoplay muted loop playsinline preload="metadata"></video>
+                    <video src="/assets/brands/motions/lpf(1).mp4" autoplay muted loop playsinline preload="none"></video>
                   </div>
                 </div>
                 <div class="brand-card__surface">
@@ -939,6 +965,42 @@
               </button>
             </div>
           </div>
+        </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- BLOQUE 2: AUTOMATIZACIÓN DE PROCESOS CON IA -->
+          <article class="works-accordion reveal" data-work-accordion="automatizacion">
+            <h3 class="works-accordion__heading">
+              <button
+                type="button"
+                class="works-accordion__trigger"
+                data-work-trigger
+                aria-expanded="false"
+                aria-controls="workPanelAutomatizacion"
+                id="workTriggerAutomatizacion"
+              >
+                <span class="works-accordion__title-wrap">
+                  <span class="works-accordion__title">AUTOMATIZACIÓN DE PROCESOS CON IA</span>
+                </span>
+                <span class="works-accordion__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19" class="works-accordion__plus-v" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                </span>
+              </button>
+            </h3>
+            <div class="works-accordion__panel" id="workPanelAutomatizacion" role="region" aria-labelledby="workTriggerAutomatizacion" aria-hidden="true">
+              <div class="works-accordion__panel-inner">
+                <div class="works-accordion__content">
+                  <div class="auto-projects-grid" id="autoProjectsGrid" role="list"></div>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1138,6 +1200,67 @@
         <div class="media-lightbox__body" id="lightboxBody"></div>
       </div>
     </div>
+  </div>
+
+  <!-- Visor a pantalla completa (brochure deslizable) para proyectos de Automatización -->
+  <div
+    class="auto-modal"
+    id="autoModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="autoModalTitle"
+    aria-hidden="true"
+  >
+    <div class="auto-modal__backdrop" data-close-auto-modal></div>
+    <article class="auto-modal__dialog">
+      <header class="auto-modal__header">
+        <div class="auto-modal__meta">
+          <span class="auto-modal__tag" id="autoModalTag">AUTOMATIZACIÓN</span>
+          <h2 class="auto-modal__title" id="autoModalTitle">Proyecto</h2>
+        </div>
+        <div class="auto-modal__header-actions">
+          <span class="auto-modal__counter" id="autoModalCounter">01 / 06</span>
+          <button
+            type="button"
+            class="project-close-btn auto-modal__close"
+            id="autoModalCloseBtn"
+            data-close-auto-modal
+            aria-label="Cerrar presentación (Escape)"
+          >
+            <span>CERRAR</span>
+            <span class="project-close-btn__x" aria-hidden="true">✕</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="auto-modal__stage">
+        <button
+          type="button"
+          class="auto-modal__arrow auto-modal__arrow--prev"
+          id="autoModalPrev"
+          aria-label="Pantalla anterior"
+        >
+          ←
+        </button>
+
+        <div class="auto-modal__viewport" id="autoModalViewport">
+          <div class="auto-modal__track" id="autoModalTrack"></div>
+        </div>
+
+        <button
+          type="button"
+          class="auto-modal__arrow auto-modal__arrow--next"
+          id="autoModalNext"
+          aria-label="Pantalla siguiente"
+        >
+          →
+        </button>
+      </div>
+
+      <footer class="auto-modal__footer">
+        <div class="auto-modal__dots" id="autoModalDots" role="tablist" aria-label="Pantallas de la presentación"></div>
+      </footer>
+    </article>
   </div>
 
   <!-- Notificación sutil para enlaces aún sin configurar o enlace copiado -->

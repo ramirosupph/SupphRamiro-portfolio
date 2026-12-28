@@ -5,6 +5,7 @@
 import { BRANDS, getBrandBySlug, getAdjacentBrands } from '/content/index.js';
 import { TRUSTED_LOGOS } from '/content/media-manifest.js';
 import { renderBrandPageHtml, renderBrandLogo } from '/scripts/brand-renderer.js';
+import { AUTOMATIZACIONES } from '/projects/automatizaciones.js';
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -1019,6 +1020,11 @@ function getFocusableInsideStage() {
 
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
+    if (isAutoModalOpen) {
+      e.preventDefault();
+      closeAutoModal();
+      return;
+    }
     if (isLightboxOpen) {
       e.preventDefault();
       closeMediaLightbox();
@@ -1031,6 +1037,17 @@ window.addEventListener('keydown', (e) => {
     }
     if (mobileMenu?.classList.contains('is-open')) {
       setMobileMenu(false);
+    }
+    return;
+  }
+
+  if (isAutoModalOpen) {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      stepAutoSlide(1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      stepAutoSlide(-1);
     }
     return;
   }
@@ -1185,4 +1202,260 @@ if (projectStage) {
     const counter = slider.querySelector('[data-slider-current]');
     if (counter) counter.textContent = String(next + 1).padStart(2, '0');
   });
+}
+
+/* ==========================================================================
+   PROYECTOS DESTACADOS — Acordeones principales & Visor de Automatizaciones
+   ========================================================================== */
+function escapeAttr(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+const workTriggers = document.querySelectorAll('[data-work-trigger]');
+workTriggers.forEach((trigger) => {
+  trigger.addEventListener('click', () => {
+    const accordion = trigger.closest('[data-work-accordion]');
+    const panelId = trigger.getAttribute('aria-controls');
+    const panel = panelId ? document.getElementById(panelId) : null;
+    if (!accordion || !panel) return;
+
+    const willOpen = !accordion.classList.contains('is-open');
+
+    // Modo acordeón: al abrir uno, cerrar automáticamente el otro
+    if (willOpen) {
+      document.querySelectorAll('[data-work-accordion].is-open').forEach((other) => {
+        if (other === accordion) return;
+        other.classList.remove('is-open');
+        const otherBtn = other.querySelector('[data-work-trigger]');
+        const otherPanelId = otherBtn?.getAttribute('aria-controls');
+        const otherPanel = otherPanelId ? document.getElementById(otherPanelId) : null;
+        otherBtn?.setAttribute('aria-expanded', 'false');
+        otherPanel?.setAttribute('aria-hidden', 'true');
+      });
+    }
+
+    accordion.classList.toggle('is-open', willOpen);
+    trigger.setAttribute('aria-expanded', String(willOpen));
+    panel.setAttribute('aria-hidden', String(!willOpen));
+
+    if (willOpen) {
+      // Asegurar que las tarjetas revelables y videos dentro del acordeón se activen
+      panel.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in'));
+      panel.querySelectorAll('video[autoplay]').forEach((vid) => {
+        vid.play?.().catch(() => {});
+      });
+
+      const rect = trigger.getBoundingClientRect();
+      const headerOffset = 88;
+      if (rect.top < headerOffset || rect.top > window.innerHeight * 0.72) {
+        const targetY = window.scrollY + rect.top - headerOffset;
+        window.scrollTo({
+          top: Math.max(0, targetY),
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        });
+      }
+    }
+  });
+});
+
+/* Renderizado dinámico de tarjetas de Automatización desde /projects/automatizaciones.js */
+const autoProjectsGrid = document.getElementById('autoProjectsGrid');
+if (autoProjectsGrid && Array.isArray(AUTOMATIZACIONES)) {
+  autoProjectsGrid.innerHTML = AUTOMATIZACIONES.map(
+    (proj) => `
+      <button
+        type="button"
+        class="auto-card"
+        role="listitem"
+        data-auto-project="${escapeAttr(proj.id)}"
+        aria-label="Abrir presentación de ${escapeAttr(proj.titulo)}"
+      >
+        <div class="auto-card__media">
+          <img
+            src="${escapeAttr(proj.portada)}"
+            alt="Portada de ${escapeAttr(proj.titulo)}"
+            class="auto-card__img"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="auto-card__arrow" aria-hidden="true">↗</span>
+        </div>
+        <div class="auto-card__body">
+          <span class="auto-card__tag">${escapeAttr(proj.tag || 'Automatización')}</span>
+          <h4 class="auto-card__title">${escapeAttr(proj.titulo)}</h4>
+          <p class="auto-card__desc">${escapeAttr(proj.descripcionCorta || '')}</p>
+        </div>
+      </button>
+    `
+  ).join('');
+}
+
+/* Modal carrusel tipo brochure a pantalla completa para Automatizaciones */
+const autoModal = document.getElementById('autoModal');
+const autoModalTag = document.getElementById('autoModalTag');
+const autoModalTitle = document.getElementById('autoModalTitle');
+const autoModalCounter = document.getElementById('autoModalCounter');
+const autoModalTrack = document.getElementById('autoModalTrack');
+const autoModalViewport = document.getElementById('autoModalViewport');
+const autoModalDots = document.getElementById('autoModalDots');
+const autoModalPrev = document.getElementById('autoModalPrev');
+const autoModalNext = document.getElementById('autoModalNext');
+
+let isAutoModalOpen = false;
+let currentAutoSlides = [];
+let currentAutoIndex = 0;
+let lastAutoFocusEl = null;
+
+function renderAutoSlideMedia(slide, projTitle) {
+  if (slide.video) {
+    return `<video src="${escapeAttr(slide.video)}" controls playsinline preload="metadata" class="auto-slide__media"></video>`;
+  }
+  if (slide.imagen) {
+    return `<img src="${escapeAttr(slide.imagen)}" alt="${escapeAttr(`${projTitle} — ${slide.titulo}`)}" class="auto-slide__media" loading="lazy" decoding="async" />`;
+  }
+  return `
+    <div class="auto-slide__placeholder" aria-hidden="true">
+      <span class="auto-slide__placeholder-num">${escapeAttr(slide.numero || '')}</span>
+      <span class="auto-slide__placeholder-stage">${escapeAttr(slide.etapa || '')}</span>
+      <p class="auto-slide__placeholder-hint">Espacio preparado para cargar imagen, diagrama o video en <code>/projects/automatizaciones.js</code></p>
+    </div>
+  `;
+}
+
+function goToAutoSlide(idx) {
+  if (!currentAutoSlides.length || !autoModalTrack) return;
+  const total = currentAutoSlides.length;
+  currentAutoIndex = ((idx % total) + total) % total;
+
+  autoModalTrack.querySelectorAll('video').forEach((v) => v.pause());
+  autoModalTrack.style.transform = `translate3d(-${currentAutoIndex * 100}%, 0, 0)`;
+
+  if (autoModalCounter) {
+    autoModalCounter.textContent = `${String(currentAutoIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+  }
+
+  if (autoModalDots) {
+    autoModalDots.querySelectorAll('.auto-modal__dot').forEach((dot, i) => {
+      const active = i === currentAutoIndex;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-selected', String(active));
+    });
+  }
+}
+
+function stepAutoSlide(delta) {
+  if (!isAutoModalOpen) return;
+  goToAutoSlide(currentAutoIndex + delta);
+}
+
+function openAutoModal(projectId) {
+  const proj = AUTOMATIZACIONES.find((p) => p.id === projectId);
+  if (!proj || !autoModal || !autoModalTrack || !autoModalDots) return;
+
+  lastAutoFocusEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  currentAutoSlides = Array.isArray(proj.pantallas) ? proj.pantallas : [];
+  currentAutoIndex = 0;
+
+  if (autoModalTag) autoModalTag.textContent = proj.tag || 'AUTOMATIZACIÓN';
+  if (autoModalTitle) autoModalTitle.textContent = proj.titulo;
+
+  autoModalTrack.innerHTML = currentAutoSlides
+    .map(
+      (slide) => `
+      <div class="auto-modal__slide">
+        <div class="auto-slide__visual">
+          ${renderAutoSlideMedia(slide, proj.titulo)}
+        </div>
+        <div class="auto-slide__copy">
+          <span class="auto-slide__eyebrow">${escapeAttr(slide.numero || '')} — ${escapeAttr(slide.etapa || '')}</span>
+          <h3 class="auto-slide__title">${escapeAttr(slide.titulo || '')}</h3>
+          <p class="auto-slide__text">${escapeAttr(slide.texto || '')}</p>
+        </div>
+      </div>
+    `
+    )
+    .join('');
+
+  autoModalDots.innerHTML = currentAutoSlides
+    .map(
+      (slide, i) => `
+      <button
+        type="button"
+        class="auto-modal__dot ${i === 0 ? 'is-active' : ''}"
+        role="tab"
+        aria-selected="${i === 0 ? 'true' : 'false'}"
+        aria-label="Ir a pantalla ${i + 1}: ${escapeAttr(slide.etapa || slide.titulo)}"
+        data-auto-dot="${i}"
+      ></button>
+    `
+    )
+    .join('');
+
+  goToAutoSlide(0);
+  isAutoModalOpen = true;
+  autoModal.classList.add('is-open');
+  autoModal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('is-locked');
+  document.getElementById('autoModalCloseBtn')?.focus();
+}
+
+function closeAutoModal() {
+  if (!autoModal || !isAutoModalOpen) return;
+  isAutoModalOpen = false;
+  autoModalTrack?.querySelectorAll('video').forEach((v) => v.pause());
+  autoModal.classList.remove('is-open');
+  autoModal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('is-locked');
+  if (lastAutoFocusEl && typeof lastAutoFocusEl.focus === 'function') {
+    lastAutoFocusEl.focus();
+  }
+  lastAutoFocusEl = null;
+}
+
+autoProjectsGrid?.addEventListener('click', (e) => {
+  const card = e.target.closest('[data-auto-project]');
+  if (card) openAutoModal(card.dataset.autoProject);
+});
+
+autoModalPrev?.addEventListener('click', () => stepAutoSlide(-1));
+autoModalNext?.addEventListener('click', () => stepAutoSlide(1));
+
+autoModalDots?.addEventListener('click', (e) => {
+  const dot = e.target.closest('[data-auto-dot]');
+  if (dot) goToAutoSlide(Number(dot.dataset.autoDot));
+});
+
+autoModal?.querySelectorAll('[data-close-auto-modal]').forEach((el) => {
+  el.addEventListener('click', closeAutoModal);
+});
+
+// Soporte de swipe táctil en celular dentro del modal de Automatizaciones
+if (autoModalViewport) {
+  let touchStartX = 0;
+  let touchStartY = 0;
+  autoModalViewport.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    },
+    { passive: true }
+  );
+  autoModalViewport.addEventListener(
+    'touchend',
+    (e) => {
+      if (!isAutoModalOpen || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+        stepAutoSlide(dx < 0 ? 1 : -1);
+      }
+    },
+    { passive: true }
+  );
 }
