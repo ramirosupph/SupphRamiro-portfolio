@@ -1307,6 +1307,144 @@ let isAutoModalOpen = false;
 let currentAutoSlides = [];
 let currentAutoIndex = 0;
 let lastAutoFocusEl = null;
+let autoPdfRenderToken = 0;
+let pdfJsPromise = null;
+
+function loadPdfJs() {
+  if (!pdfJsPromise) {
+    pdfJsPromise = import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.8.69/pdf.min.mjs').then(
+      (pdfjsLib) => {
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.8.69/pdf.worker.min.mjs';
+        return pdfjsLib;
+      }
+    );
+  }
+  return pdfJsPromise;
+}
+
+function renderAutoModalDots(slides) {
+  if (!autoModalDots) return;
+  autoModalDots.innerHTML = slides
+    .map(
+      (slide, i) => `
+      <button
+        type="button"
+        class="auto-modal__dot ${i === 0 ? 'is-active' : ''}"
+        role="tab"
+        aria-selected="${i === 0 ? 'true' : 'false'}"
+        aria-label="Ir a página ${i + 1}: ${escapeAttr(slide.etapa || slide.titulo || '')}"
+        data-auto-dot="${i}"
+      ></button>
+    `
+    )
+    .join('');
+}
+
+async function renderPdfPresentation(proj, token) {
+  try {
+    const pdfjsLib = await loadPdfJs();
+    const pdfDoc = await pdfjsLib.getDocument(proj.pdf).promise;
+    if (!isAutoModalOpen || token !== autoPdfRenderToken) return;
+
+    const numPages = pdfDoc.numPages;
+    const slidesMeta = Array.from({ length: numPages }, (_, i) => {
+      const meta = (proj.pantallas && proj.pantallas[i]) || {};
+      return {
+        numero: String(i + 1).padStart(2, '0'),
+        etapa: meta.etapa || `Página ${i + 1}`,
+        titulo: meta.titulo || `${proj.titulo} — Página ${i + 1}`,
+        link: meta.link || null,
+        linkLabel: meta.linkLabel || 'Abrir enlace',
+      };
+    });
+
+    currentAutoSlides = slidesMeta;
+    autoModalTrack.innerHTML = slidesMeta
+      .map(
+        (slide, i) => `
+        <div class="auto-modal__slide auto-modal__slide--pdf">
+          <div class="auto-pdf__stage">
+            <div class="auto-pdf__frame" data-pdf-frame="${i}">
+              <canvas class="auto-pdf__canvas" data-pdf-canvas="${i}"></canvas>
+              <div class="auto-pdf__links" data-pdf-links="${i}"></div>
+            </div>
+            ${
+              slide.link
+                ? `<div class="auto-pdf__actions">
+                     <a href="${escapeAttr(slide.link)}" target="_blank" rel="noopener noreferrer" class="auto-pdf__action-btn">
+                       <span>${escapeAttr(slide.linkLabel)}</span>
+                       <span aria-hidden="true">↗</span>
+                     </a>
+                   </div>`
+                : ''
+            }
+          </div>
+        </div>
+      `
+      )
+      .join('');
+
+    renderAutoModalDots(slidesMeta);
+    goToAutoSlide(0);
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const renderScale = Math.max(1.5, dpr * 1.35);
+
+    for (let pageNum = 1; pageNum <= numPages; pageNum += 1) {
+      if (!isAutoModalOpen || token !== autoPdfRenderToken) return;
+      const page = await pdfDoc.getPage(pageNum);
+      const viewport = page.getViewport({ scale: renderScale });
+
+      const canvas = autoModalTrack.querySelector(`[data-pdf-canvas="${pageNum - 1}"]`);
+      const linksLayer = autoModalTrack.querySelector(`[data-pdf-links="${pageNum - 1}"]`);
+      const frame = autoModalTrack.querySelector(`[data-pdf-frame="${pageNum - 1}"]`);
+      if (!canvas || !frame) continue;
+
+      canvas.width = Math.floor(viewport.width);
+      canvas.height = Math.floor(viewport.height);
+      frame.style.aspectRatio = `${viewport.width} / ${viewport.height}`;
+
+      const ctx = canvas.getContext('2d', { alpha: false });
+      await page.render({ canvasContext: ctx, viewport }).promise;
+
+      if (linksLayer) {
+        const annotations = await page.getAnnotations();
+        const linkAnnots = annotations.filter((a) => a.subtype === 'Link' && a.url);
+        linksLayer.innerHTML = linkAnnots
+          .map((annot) => {
+            const [x1, y1, x2, y2] = viewport.convertToViewportRectangle(annot.rect);
+            const left = (Math.min(x1, x2) / viewport.width) * 100;
+            const top = (Math.min(y1, y2) / viewport.height) * 100;
+            const width = (Math.abs(x2 - x1) / viewport.width) * 100;
+            const height = (Math.abs(y2 - y1) / viewport.height) * 100;
+            return `<a
+              href="${escapeAttr(annot.url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="auto-pdf__link-hotspot"
+              style="left:${left.toFixed(2)}%;top:${top.toFixed(2)}%;width:${width.toFixed(2)}%;height:${height.toFixed(2)}%;"
+              aria-label="Abrir enlace externo (${escapeAttr(annot.url)})"
+            ></a>`;
+          })
+          .join('');
+      }
+    }
+  } catch (err) {
+    if (!isAutoModalOpen || token !== autoPdfRenderToken) return;
+    // Fallback limpio con iframe nativo del navegador si falla la carga remota de PDF.js
+    autoModalTrack.innerHTML = `
+      <div class="auto-modal__slide auto-modal__slide--pdf">
+        <div class="auto-pdf__stage">
+          <iframe src="${escapeAttr(proj.pdf)}" title="Presentación ${escapeAttr(proj.titulo)}" class="auto-pdf__fallback-iframe"></iframe>
+        </div>
+      </div>
+    `;
+    currentAutoSlides = [{ numero: '01', etapa: 'Presentación PDF' }];
+    renderAutoModalDots(currentAutoSlides);
+    goToAutoSlide(0);
+  }
+}
 
 function renderAutoSlideMedia(slide, projTitle) {
   if (slide.video) {
@@ -1355,11 +1493,34 @@ function openAutoModal(projectId) {
   if (!proj || !autoModal || !autoModalTrack || !autoModalDots) return;
 
   lastAutoFocusEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-  currentAutoSlides = Array.isArray(proj.pantallas) ? proj.pantallas : [];
+  autoPdfRenderToken += 1;
+  const token = autoPdfRenderToken;
   currentAutoIndex = 0;
 
   if (autoModalTag) autoModalTag.textContent = proj.tag || 'AUTOMATIZACIÓN';
   if (autoModalTitle) autoModalTitle.textContent = proj.titulo;
+
+  if (proj.pdf) {
+    currentAutoSlides = Array.isArray(proj.pantallas) && proj.pantallas.length
+      ? proj.pantallas
+      : [{ numero: '01', etapa: 'Cargando' }];
+    autoModalTrack.innerHTML = `
+      <div class="auto-modal__slide auto-modal__slide--pdf">
+        <div class="auto-pdf__loading">Cargando presentación de ${escapeAttr(proj.titulo)}...</div>
+      </div>
+    `;
+    renderAutoModalDots(currentAutoSlides);
+    goToAutoSlide(0);
+    isAutoModalOpen = true;
+    autoModal.classList.add('is-open');
+    autoModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-locked');
+    document.getElementById('autoModalCloseBtn')?.focus();
+    renderPdfPresentation(proj, token);
+    return;
+  }
+
+  currentAutoSlides = Array.isArray(proj.pantallas) ? proj.pantallas : [];
 
   autoModalTrack.innerHTML = currentAutoSlides
     .map(
@@ -1378,20 +1539,7 @@ function openAutoModal(projectId) {
     )
     .join('');
 
-  autoModalDots.innerHTML = currentAutoSlides
-    .map(
-      (slide, i) => `
-      <button
-        type="button"
-        class="auto-modal__dot ${i === 0 ? 'is-active' : ''}"
-        role="tab"
-        aria-selected="${i === 0 ? 'true' : 'false'}"
-        aria-label="Ir a pantalla ${i + 1}: ${escapeAttr(slide.etapa || slide.titulo)}"
-        data-auto-dot="${i}"
-      ></button>
-    `
-    )
-    .join('');
+  renderAutoModalDots(currentAutoSlides);
 
   goToAutoSlide(0);
   isAutoModalOpen = true;

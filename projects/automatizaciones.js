@@ -20,57 +20,51 @@ export const AUTOMATIZACIONES = [
     titulo: 'Kadima',
     tag: 'Automatización',
     // Reemplazar esta descripción corta en la tarjeta:
-    descripcionCorta: 'Automatización de flujo y procesos operativos con inteligencia artificial.',
+    descripcionCorta: 'Sistema automatizado de partidos y estadísticas, de 2024 a la fecha.',
     // Reemplazar por tu imagen de portada en /assets/automatizacion/kadima/
     portada: '/assets/automatizacion/kadima/portada.svg',
+    // PDF de presentación (renderiza cada página como slide deslizable con enlaces clickeables)
+    pdf: '/assets/automatizacion/kadima/presentacion.pdf',
     pantallas: [
       {
         numero: '01',
         etapa: 'Portada',
-        titulo: 'Kadima — Automatización de procesos',
-        texto: '[COMPLETAR: Resumen breve de la automatización desarrollada para Kadima.]',
-        imagen: null, // Ej: '/assets/automatizacion/kadima/01-portada.jpg'
-        video: null,
+        titulo: 'KADIMA — Proyecto Personal',
+        texto: 'Sistema automatizado de partidos y estadísticas, de 2024 a la fecha.',
       },
       {
         numero: '02',
-        etapa: 'El problema',
-        titulo: 'El problema',
-        texto: '[COMPLETAR: Qué tarea manual, cuello de botella o problema existía antes de automatizar.]',
-        imagen: null, // Ej: '/assets/automatizacion/kadima/02-problema.jpg'
-        video: null,
+        etapa: 'El objetivo',
+        titulo: 'El objetivo',
+        texto: 'Registrar todos los partidos y estadísticas de Kadima desde 2024 mediante un sistema automatizado de datos.',
       },
       {
         numero: '03',
-        etapa: 'La solución',
-        titulo: 'La solución',
-        texto: '[COMPLETAR: Cómo se diseñó el flujo automatizado con IA para resolverlo.]',
-        imagen: null, // Ej: '/assets/automatizacion/kadima/03-solucion.jpg'
-        video: null,
+        etapa: 'Por qué hacerlo',
+        titulo: 'Por qué hacerlo',
+        texto: 'Para tener la información a un solo click y conocer en detalle los datos de todo el plantel.',
       },
       {
         numero: '04',
-        etapa: 'Cómo funciona',
-        titulo: 'Cómo funciona (diagrama)',
-        texto: '[COMPLETAR: Explicación paso a paso del flujo o captura del diagrama.]',
-        imagen: null, // Ej: '/assets/automatizacion/kadima/04-diagrama.png'
-        video: null,
+        etapa: 'Carga automatizada',
+        titulo: 'Carga automatizada de datos',
+        texto: 'Google Sheets → Google Drive → Apps Script → La web (construido junto a Claude).',
       },
       {
         numero: '05',
-        etapa: 'Resultado',
-        titulo: 'Resultado',
-        texto: '[COMPLETAR: Qué mejora concreta, ahorro de tiempo o impacto se obtuvo.]',
-        imagen: null, // Ej: '/assets/automatizacion/kadima/05-resultado.jpg'
-        video: null,
+        etapa: 'La base de datos',
+        titulo: 'La base de datos',
+        texto: 'Una fila por partido. El resultado se calcula automáticamente.',
+        link: 'https://docs.google.com/spreadsheets/d/1Uy3Nz1iyi2dzxQeEer1P5z2B5c3oa59bMxGB2ZbfQUs/edit?usp=sharing',
+        linkLabel: 'Acceso a la base de datos en Sheets',
       },
       {
         numero: '06',
-        etapa: 'Herramientas usadas',
-        titulo: 'Herramientas usadas',
-        texto: '[COMPLETAR: Listado de plataformas, modelos de IA, APIs o integraciones utilizadas.]',
-        imagen: null, // Ej: '/assets/automatizacion/kadima/06-herramientas.jpg'
-        video: null,
+        etapa: 'La página web',
+        titulo: 'La página web',
+        texto: 'Todo en una pantalla: últimos partidos con escudos y goleadores, porcentaje de puntos, menú por año y torneo.',
+        link: 'https://script.google.com/macros/s/AKfycbx6s0x_at4BVsX7693CsMn0weevgGyFXcZy_DNI_vvNpzMrJmZuFjOETE6I8vEShS0rKQ/exec',
+        linkLabel: 'Abrir Web de Kadima',
       },
     ],
   },
