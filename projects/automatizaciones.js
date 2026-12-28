@@ -144,7 +144,7 @@ export const AUTOMATIZACIONES = [
     // Reemplazar esta descripción corta en la tarjeta:
     descripcionCorta: 'Registro de invitados y menú sin carga manual, con cálculo automático de porciones.',
     // Reemplazar por tu imagen de portada en /assets/automatizacion/lista-de-invitados/
-    portada: '/assets/automatizacion/lista-de-invitados/portada.svg',
+    portada: '/assets/automatizacion/lista-de-invitados/portada.png',
     // PDF de presentación (renderiza cada página como slide deslizable)
     pdf: '/assets/automatizacion/lista-de-invitados/presentacion.pdf',
     pantallas: [
