@@ -7419,25 +7419,16 @@ main#top {
   color: var(--ink-light-muted);
 }
 
-.works::before,
-.works::after {
+.works::before {
   content: '';
   position: absolute;
+  top: 0;
   left: 0;
   right: 0;
   height: 110px;
   pointer-events: none;
   z-index: 1;
-}
-
-.works::before {
-  top: 0;
   background: linear-gradient(180deg, rgba(255, 59, 29, 0.08) 0%, rgba(12, 12, 12, 0) 100%);
-}
-
-.works::after {
-  bottom: 0;
-  background: linear-gradient(0deg, rgba(255, 59, 29, 0.08) 0%, rgba(12, 12, 12, 0) 100%);
 }
 
 .ambient-halo {
@@ -7454,9 +7445,9 @@ main#top {
 .ambient-halo--dark {
   background: radial-gradient(
     circle closest-side at 50% 50%,
-    rgba(255, 68, 32, 0.24) 0%,
-    rgba(255, 59, 29, 0.15) 26%,
-    rgba(217, 43, 16, 0.07) 52%,
+    rgba(255, 68, 32, 0.22) 0%,
+    rgba(255, 59, 29, 0.13) 28%,
+    rgba(217, 43, 16, 0.05) 56%,
     rgba(12, 12, 12, 0) 100%
   );
 }
@@ -7464,9 +7455,8 @@ main#top {
 .ambient-halo--paper {
   background: radial-gradient(
     circle closest-side at 50% 50%,
-    rgba(255, 59, 29, 0.11) 0%,
-    rgba(255, 118, 66, 0.065) 32%,
-    rgba(255, 255, 255, 0.28) 60%,
+    rgba(255, 59, 29, 0.09) 0%,
+    rgba(255, 118, 66, 0.045) 38%,
     rgba(244, 242, 236, 0) 100%
   );
 }
