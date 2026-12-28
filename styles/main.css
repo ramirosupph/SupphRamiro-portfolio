@@ -7341,6 +7341,55 @@ main#top {
   overflow-y: visible;
 }
 
+/* Sección Sobre Mí con el mismo fondo oscuro + luces naranjas que las demás secciones */
+.about {
+  background:
+    radial-gradient(75% 42% at 50% 0%, rgba(255, 59, 29, 0.11) 0%, rgba(12, 12, 12, 0) 70%),
+    radial-gradient(70% 45% at 50% 100%, rgba(255, 59, 29, 0.09) 0%, rgba(12, 12, 12, 0) 72%),
+    var(--bg-carbon);
+  color: var(--ink-light);
+}
+
+.about::before {
+  display: none;
+}
+
+.about .section-head__eyebrow {
+  border-bottom-color: var(--line-light);
+}
+
+.about .section-tag {
+  color: var(--ink-light-muted);
+}
+
+.about__statement {
+  color: var(--ink-light);
+}
+
+.about__subtitle {
+  color: var(--ink-light-muted);
+}
+
+.about .portrait-frame {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.about .portrait-cv-btn {
+  background-color: #161616;
+  color: var(--ink-light);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.about .portrait-cv-btn:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.about .island--dark {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
 .trusted-bar {
   position: relative;
   overflow-x: clip;
