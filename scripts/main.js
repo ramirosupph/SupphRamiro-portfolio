@@ -1368,6 +1368,7 @@ async function renderPdfPresentation(proj, token) {
         linkLabel: meta.linkLabel || 'Abrir enlace',
         video: meta.video || null,
         videoLabel: meta.videoLabel || 'Ver video demo',
+        replacePdfPage: Boolean(meta.replacePdfPage),
       };
     });
 
@@ -1377,23 +1378,27 @@ async function renderPdfPresentation(proj, token) {
         (slide, i) => `
         <div class="auto-modal__slide auto-modal__slide--pdf">
           <div class="auto-pdf__stage">
-            <div class="auto-pdf__frame" data-pdf-frame="${i}">
-              <canvas class="auto-pdf__canvas" data-pdf-canvas="${i}"></canvas>
-              <div class="auto-pdf__links" data-pdf-links="${i}"></div>
+            <div class="auto-pdf__frame ${slide.video && slide.replacePdfPage ? 'auto-pdf__frame--video' : ''}" data-pdf-frame="${i}">
               ${
-                slide.video
-                  ? `<div class="auto-pdf__video-overlay" data-pdf-video-overlay="${i}" hidden>
-                       <video src="${escapeAttr(slide.video)}" controls playsinline preload="metadata" class="auto-pdf__video-player"></video>
-                       <button type="button" class="auto-pdf__video-close" data-close-pdf-video="${i}" aria-label="Volver a la diapositiva">Volver ✕</button>
-                     </div>`
-                  : ''
+                slide.video && slide.replacePdfPage
+                  ? `<video src="${escapeAttr(slide.video)}" controls playsinline preload="metadata" class="auto-pdf__video-player"></video>`
+                  : `<canvas class="auto-pdf__canvas" data-pdf-canvas="${i}"></canvas>
+                     <div class="auto-pdf__links" data-pdf-links="${i}"></div>
+                     ${
+                       slide.video
+                         ? `<div class="auto-pdf__video-overlay" data-pdf-video-overlay="${i}" hidden>
+                              <video src="${escapeAttr(slide.video)}" controls playsinline preload="metadata" class="auto-pdf__video-player"></video>
+                              <button type="button" class="auto-pdf__video-close" data-close-pdf-video="${i}" aria-label="Volver a la diapositiva">Volver ✕</button>
+                            </div>`
+                         : ''
+                     }`
               }
             </div>
             ${
-              slide.link || slide.video
+              slide.link || (slide.video && !slide.replacePdfPage)
                 ? `<div class="auto-pdf__actions">
                      ${
-                       slide.video
+                       slide.video && !slide.replacePdfPage
                          ? `<button type="button" class="auto-pdf__action-btn" data-open-pdf-video="${i}">
                               <span>▶ ${escapeAttr(slide.videoLabel)}</span>
                             </button>`
@@ -1424,6 +1429,7 @@ async function renderPdfPresentation(proj, token) {
 
     for (let pageNum = 1; pageNum <= numPages; pageNum += 1) {
       if (!isAutoModalOpen || token !== autoPdfRenderToken) return;
+      if (slidesMeta[pageNum - 1]?.replacePdfPage && slidesMeta[pageNum - 1]?.video) continue;
       const page = await pdfDoc.getPage(pageNum);
       const viewport = page.getViewport({ scale: renderScale });
 

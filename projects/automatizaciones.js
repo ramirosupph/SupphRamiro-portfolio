@@ -104,9 +104,8 @@ export const AUTOMATIZACIONES = [
         etapa: 'Agregar club',
         titulo: 'Función: Agregar club',
         texto: 'Al poner el nombre de un club en la celda amarilla se agrega directamente al ranking.',
-        // Subí el video MP4 a /assets/automatizacion/camisetometro/agregar-club.mp4 y activalo acá:
-        video: null, // Ej: '/assets/automatizacion/camisetometro/agregar-club.mp4'
-        videoLabel: 'Ver video: Agregar club',
+        video: '/assets/automatizacion/camisetometro/hoja-4.mp4',
+        replacePdfPage: true,
       },
       {
         numero: '05',
