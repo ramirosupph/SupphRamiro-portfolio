@@ -7355,22 +7355,38 @@ main#top {
   z-index: 2;
 }
 
-.works {
-  overflow-x: clip;
-  overflow-y: visible;
-  border-bottom: 0;
+.dark-stage {
+  position: relative;
+  overflow: clip;
   background:
-    radial-gradient(75% 42% at 50% 0%, rgba(255, 59, 29, 0.11) 0%, rgba(12, 12, 12, 0) 68%),
-    radial-gradient(70% 45% at 50% 100%, rgba(255, 59, 29, 0.08) 0%, rgba(12, 12, 12, 0) 70%),
+    radial-gradient(75% 24% at 50% 0%, rgba(255, 59, 29, 0.11) 0%, rgba(12, 12, 12, 0) 70%),
+    radial-gradient(70% 26% at 50% 100%, rgba(255, 59, 29, 0.09) 0%, rgba(12, 12, 12, 0) 72%),
     var(--bg-carbon);
+  color: var(--ink-light);
+}
+
+.dark-stage::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 110px;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(255, 59, 29, 0.08) 0%, rgba(12, 12, 12, 0) 100%);
+}
+
+.works {
+  overflow: visible;
+  border-bottom: 0;
+  background: transparent;
 }
 
 /* Sección Contacto conectada al mismo fondo oscuro y luces de Proyectos */
 .contact {
-  background:
-    radial-gradient(72% 45% at 50% 0%, rgba(255, 59, 29, 0.08) 0%, rgba(12, 12, 12, 0) 68%),
-    radial-gradient(65% 48% at 50% 100%, rgba(255, 59, 29, 0.09) 0%, rgba(12, 12, 12, 0) 72%),
-    var(--bg-carbon);
+  overflow: visible;
+  background: transparent;
   color: var(--ink-light);
   border-bottom: 1px solid var(--line-light);
 }
@@ -7419,18 +7435,6 @@ main#top {
   color: var(--ink-light-muted);
 }
 
-.works::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 110px;
-  pointer-events: none;
-  z-index: 1;
-  background: linear-gradient(180deg, rgba(255, 59, 29, 0.08) 0%, rgba(12, 12, 12, 0) 100%);
-}
-
 .ambient-halo {
   position: absolute;
   width: clamp(460px, 68vw, 980px);
@@ -7475,6 +7479,18 @@ main#top {
   top: 42%;
   right: clamp(-300px, -24vw, -160px);
   animation-delay: -5s;
+}
+
+.ambient-halo--junction-left {
+  top: 66%;
+  left: clamp(-260px, -20vw, -140px);
+  animation-delay: -6.5s;
+}
+
+.ambient-halo--bottom-right {
+  bottom: clamp(-220px, -18vw, -130px);
+  right: clamp(-260px, -20vw, -140px);
+  animation-delay: -9s;
 }
 
 .ambient-halo--bottom-left {
