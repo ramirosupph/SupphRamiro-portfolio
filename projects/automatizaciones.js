@@ -75,7 +75,7 @@ export const AUTOMATIZACIONES = [
     // Reemplazar esta descripción corta en la tarjeta:
     descripcionCorta: 'Proyecto personal para contar camisetas de clubes en Brasil y generar un ranking automático.',
     // Reemplazar por tu imagen de portada en /assets/automatizacion/camisetometro/
-    portada: '/assets/automatizacion/camisetometro/portada.svg',
+    portada: '/assets/automatizacion/camisetometro/portada.avif',
     // PDF de presentación (renderiza cada página como slide deslizable con enlaces clickeables)
     pdf: '/assets/automatizacion/camisetometro/presentacion.pdf',
     pantallas: [
