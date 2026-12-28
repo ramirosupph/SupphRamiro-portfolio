@@ -1215,48 +1215,46 @@ function escapeAttr(str = '') {
     .replace(/>/g, '&gt;');
 }
 
-const workTriggers = document.querySelectorAll('[data-work-trigger]');
-workTriggers.forEach((trigger) => {
-  trigger.addEventListener('click', () => {
-    const accordion = trigger.closest('[data-work-accordion]');
-    const panelId = trigger.getAttribute('aria-controls');
-    const panel = panelId ? document.getElementById(panelId) : null;
-    if (!accordion || !panel) return;
+const workTabs = Array.from(document.querySelectorAll('[data-work-tab]'));
+const workPanels = Array.from(document.querySelectorAll('[data-work-panel]'));
 
-    const willOpen = !accordion.classList.contains('is-open');
+function activateWorkTab(targetKey, { focusTab = false } = {}) {
+  workTabs.forEach((tab) => {
+    const isMatch = tab.dataset.workTab === targetKey;
+    tab.classList.toggle('is-active', isMatch);
+    tab.setAttribute('aria-selected', String(isMatch));
+    if (isMatch && focusTab) tab.focus();
+  });
 
-    // Modo acordeón: al abrir uno, cerrar automáticamente el otro
-    if (willOpen) {
-      document.querySelectorAll('[data-work-accordion].is-open').forEach((other) => {
-        if (other === accordion) return;
-        other.classList.remove('is-open');
-        const otherBtn = other.querySelector('[data-work-trigger]');
-        const otherPanelId = otherBtn?.getAttribute('aria-controls');
-        const otherPanel = otherPanelId ? document.getElementById(otherPanelId) : null;
-        otherBtn?.setAttribute('aria-expanded', 'false');
-        otherPanel?.setAttribute('aria-hidden', 'true');
-      });
-    }
-
-    accordion.classList.toggle('is-open', willOpen);
-    trigger.setAttribute('aria-expanded', String(willOpen));
-    panel.setAttribute('aria-hidden', String(!willOpen));
-
-    if (willOpen) {
-      // Asegurar que las tarjetas revelables y videos dentro del acordeón se activen
+  workPanels.forEach((panel) => {
+    const isMatch = panel.dataset.workPanel === targetKey;
+    panel.classList.toggle('is-active', isMatch);
+    panel.hidden = !isMatch;
+    if (isMatch) {
       panel.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in'));
       panel.querySelectorAll('video[autoplay]').forEach((vid) => {
         vid.play?.().catch(() => {});
       });
+    }
+  });
+}
 
-      const rect = trigger.getBoundingClientRect();
-      const headerOffset = 88;
-      if (rect.top < headerOffset || rect.top > window.innerHeight * 0.72) {
-        const targetY = window.scrollY + rect.top - headerOffset;
-        window.scrollTo({
-          top: Math.max(0, targetY),
-          behavior: prefersReducedMotion ? 'auto' : 'smooth',
-        });
+workTabs.forEach((tab, idx) => {
+  tab.addEventListener('click', () => {
+    const key = tab.dataset.workTab;
+    if (key) activateWorkTab(key);
+  });
+
+  tab.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const nextIdx =
+        e.key === 'ArrowRight'
+          ? (idx + 1) % workTabs.length
+          : (idx - 1 + workTabs.length) % workTabs.length;
+      const nextTab = workTabs[nextIdx];
+      if (nextTab?.dataset.workTab) {
+        activateWorkTab(nextTab.dataset.workTab, { focusTab: true });
       }
     }
   });
@@ -1458,4 +1456,75 @@ if (autoModalViewport) {
     },
     { passive: true }
   );
+}
+
+/* ==========================================================================
+   FONDO DINÁMICO CONECTADO — Parallax de luces en scroll & Glow de puntero
+   ========================================================================== */
+if (!prefersReducedMotion) {
+  const bgParallaxEls = Array.from(document.querySelectorAll('[data-bg-parallax]'));
+  if (bgParallaxEls.length) {
+    let parallaxRaf = 0;
+    const updateBgParallax = () => {
+      parallaxRaf = 0;
+      const vh = window.innerHeight || 900;
+      bgParallaxEls.forEach((el) => {
+        const speed = parseFloat(el.getAttribute('data-bg-parallax') || '0.06');
+        const rect = el.parentElement?.getBoundingClientRect();
+        if (!rect) return;
+        const centerOffset = rect.top + rect.height * 0.5 - vh * 0.5;
+        const shift = Math.max(-90, Math.min(90, -centerOffset * speed));
+        el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+      });
+    };
+
+    const requestBgParallax = () => {
+      if (!parallaxRaf) {
+        parallaxRaf = requestAnimationFrame(updateBgParallax);
+      }
+    };
+
+    window.addEventListener('scroll', requestBgParallax, { passive: true });
+    window.addEventListener('resize', requestBgParallax, { passive: true });
+    updateBgParallax();
+  }
+
+  const ambientCursorGlow = document.getElementById('ambientCursorGlow');
+  if (ambientCursorGlow && window.matchMedia('(pointer: fine)').matches) {
+    let targetX = window.innerWidth * 0.5;
+    let targetY = window.innerHeight * 0.5;
+    let currentX = targetX;
+    let currentY = targetY;
+    let glowRaf = 0;
+
+    const tickCursorGlow = () => {
+      currentX += (targetX - currentX) * 0.12;
+      currentY += (targetY - currentY) * 0.12;
+      ambientCursorGlow.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0)`;
+      if (Math.abs(targetX - currentX) > 0.5 || Math.abs(targetY - currentY) > 0.5) {
+        glowRaf = requestAnimationFrame(tickCursorGlow);
+      } else {
+        glowRaf = 0;
+      }
+    };
+
+    window.addEventListener(
+      'mousemove',
+      (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!ambientCursorGlow.classList.contains('is-visible')) {
+          ambientCursorGlow.classList.add('is-visible');
+        }
+        if (!glowRaf) {
+          glowRaf = requestAnimationFrame(tickCursorGlow);
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('mouseleave', () => {
+      ambientCursorGlow.classList.remove('is-visible');
+    });
+  }
 }

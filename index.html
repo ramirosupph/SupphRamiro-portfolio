@@ -74,6 +74,9 @@
   <!-- Textura sutil editorial (grano analógico) -->
   <div class="grain-overlay" aria-hidden="true"></div>
 
+  <!-- Luz ambiental interactiva conectada al puntero (solo desktop) -->
+  <div class="ambient-cursor-glow" id="ambientCursorGlow" aria-hidden="true"></div>
+
   <!-- Cursor editorial personalizado (solo desktop con mouse) -->
   <div class="custom-cursor" aria-hidden="true">
     <span class="custom-cursor__label"></span>
@@ -158,6 +161,8 @@
          SOBRE MÍ — Composición Editorial Asimétrica (Inicio directo)
     ========================================================== -->
     <section class="about" id="about" aria-labelledby="aboutTitle">
+      <div class="ambient-halo ambient-halo--paper ambient-halo--top-right" data-bg-parallax="0.06" aria-hidden="true"></div>
+      <div class="ambient-halo ambient-halo--paper ambient-halo--bottom-left" data-bg-parallax="-0.05" aria-hidden="true"></div>
       <div class="container">
         <header class="section-head section-head--compact reveal">
           <div class="section-head__eyebrow">
@@ -605,6 +610,9 @@
          TRABAJOS SELECCIONADOS — Portada con las 7 Marcas (Solo Nombre + Logo)
     ========================================================== -->
     <section class="works" id="work" aria-labelledby="worksTitle">
+      <div class="ambient-halo ambient-halo--dark ambient-halo--top-left" data-bg-parallax="0.08" aria-hidden="true"></div>
+      <div class="ambient-halo ambient-halo--dark ambient-halo--mid-right" data-bg-parallax="-0.07" aria-hidden="true"></div>
+      <div class="ambient-halo ambient-halo--dark ambient-halo--bottom-left" data-bg-parallax="0.06" aria-hidden="true"></div>
       <div class="container">
         <header class="section-head section-head--dark reveal">
           <div class="works__head-row">
@@ -623,32 +631,43 @@
           Para colocar el logo oficial de una marca, reemplazar el <svg> dentro de
           .brand-card__logo-slot por <img src="assets/logos/nombre-logo.svg" alt="NOMBRE" />
         -->
-        <div class="works-accordions">
-          <!-- BLOQUE 1: DISEÑO MULTIMEDIA E IA -->
-          <article class="works-accordion reveal" data-work-accordion="diseno">
-            <h3 class="works-accordion__heading">
-              <button
-                type="button"
-                class="works-accordion__trigger"
-                data-work-trigger
-                aria-expanded="false"
-                aria-controls="workPanelDiseno"
-                id="workTriggerDiseno"
-              >
-                <span class="works-accordion__title-wrap">
-                  <span class="works-accordion__title">DISEÑO MULTIMEDIA E IA</span>
-                </span>
-                <span class="works-accordion__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="12" y1="5" x2="12" y2="19" class="works-accordion__plus-v" />
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                  </svg>
-                </span>
-              </button>
-            </h3>
-            <div class="works-accordion__panel" id="workPanelDiseno" role="region" aria-labelledby="workTriggerDiseno" aria-hidden="true">
-              <div class="works-accordion__panel-inner">
-                <div class="works-accordion__content">
+        <div class="works-tabs reveal" role="tablist" aria-label="Áreas de proyectos">
+          <button
+            type="button"
+            class="works-tab is-active"
+            role="tab"
+            data-work-tab="diseno"
+            id="workTabDiseno"
+            aria-selected="true"
+            aria-controls="workPanelDiseno"
+          >
+            <span class="works-tab__title">DISEÑO MULTIMEDIA E IA</span>
+            <span class="works-tab__dot" aria-hidden="true"></span>
+          </button>
+
+          <button
+            type="button"
+            class="works-tab"
+            role="tab"
+            data-work-tab="automatizacion"
+            id="workTabAutomatizacion"
+            aria-selected="false"
+            aria-controls="workPanelAutomatizacion"
+          >
+            <span class="works-tab__title">AUTOMATIZACIÓN DE PROCESOS CON IA</span>
+            <span class="works-tab__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="works-panels">
+          <!-- PANEL 1: DISEÑO MULTIMEDIA E IA (Visible por defecto) -->
+          <div
+            class="works-panel is-active"
+            id="workPanelDiseno"
+            role="tabpanel"
+            aria-labelledby="workTabDiseno"
+            data-work-panel="diseno"
+          >
         <div class="works-groups">
           <!-- 1. Agencias de Marketing Digital y Equipos de Comunicación -->
           <div class="works-group">
@@ -966,41 +985,19 @@
             </div>
           </div>
         </div>
-                </div>
-              </div>
-            </div>
-          </article>
+          </div>
 
-          <!-- BLOQUE 2: AUTOMATIZACIÓN DE PROCESOS CON IA -->
-          <article class="works-accordion reveal" data-work-accordion="automatizacion">
-            <h3 class="works-accordion__heading">
-              <button
-                type="button"
-                class="works-accordion__trigger"
-                data-work-trigger
-                aria-expanded="false"
-                aria-controls="workPanelAutomatizacion"
-                id="workTriggerAutomatizacion"
-              >
-                <span class="works-accordion__title-wrap">
-                  <span class="works-accordion__title">AUTOMATIZACIÓN DE PROCESOS CON IA</span>
-                </span>
-                <span class="works-accordion__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="12" y1="5" x2="12" y2="19" class="works-accordion__plus-v" />
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                  </svg>
-                </span>
-              </button>
-            </h3>
-            <div class="works-accordion__panel" id="workPanelAutomatizacion" role="region" aria-labelledby="workTriggerAutomatizacion" aria-hidden="true">
-              <div class="works-accordion__panel-inner">
-                <div class="works-accordion__content">
-                  <div class="auto-projects-grid" id="autoProjectsGrid" role="list"></div>
-                </div>
-              </div>
-            </div>
-          </article>
+          <!-- PANEL 2: AUTOMATIZACIÓN DE PROCESOS CON IA -->
+          <div
+            class="works-panel"
+            id="workPanelAutomatizacion"
+            role="tabpanel"
+            aria-labelledby="workTabAutomatizacion"
+            data-work-panel="automatizacion"
+            hidden
+          >
+            <div class="auto-projects-grid" id="autoProjectsGrid" role="list"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1009,6 +1006,8 @@
          CONTACTO — Cierre Editorial
     ========================================================== -->
     <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="ambient-halo ambient-halo--paper ambient-halo--top-right" data-bg-parallax="-0.06" aria-hidden="true"></div>
+      <div class="ambient-halo ambient-halo--paper ambient-halo--bottom-left" data-bg-parallax="0.05" aria-hidden="true"></div>
       <div class="container">
         <div class="contact__top reveal">
           <div class="section-head__eyebrow">
