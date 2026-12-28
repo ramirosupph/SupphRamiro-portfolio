@@ -20,7 +20,7 @@ export const AUTOMATIZACIONES = [
     titulo: 'Kadima',
     tag: 'Automatización',
     // Reemplazar esta descripción corta en la tarjeta:
-    descripcionCorta: 'Sistema automatizado de partidos y estadísticas, de 2024 a la fecha.',
+    descripcionCorta: 'Proyecto personal para registrar las estadísticas de Kadima de forma automatizada.',
     // Reemplazar por tu imagen de portada en /assets/automatizacion/kadima/
     portada: '/assets/automatizacion/kadima/portada.svg',
     // PDF de presentación (renderiza cada página como slide deslizable con enlaces clickeables)
