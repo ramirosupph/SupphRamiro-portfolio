@@ -112,9 +112,8 @@ export const AUTOMATIZACIONES = [
         etapa: 'Cambiar cantidad',
         titulo: 'Función: Cambiar cantidad',
         texto: 'Al apretar +1 suma una camiseta vista por equipo; al apretar -1, resta.',
-        // Subí el video MP4 a /assets/automatizacion/camisetometro/cambiar-cantidad.mp4 y activalo acá:
-        video: null, // Ej: '/assets/automatizacion/camisetometro/cambiar-cantidad.mp4'
-        videoLabel: 'Ver video: Cambiar cantidad',
+        video: '/assets/automatizacion/camisetometro/hoja-5.mp4',
+        replacePdfPage: true,
       },
       {
         numero: '06',
