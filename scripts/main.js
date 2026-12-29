@@ -1814,12 +1814,10 @@ if (aboutFloatField && aboutSectionEl && !prefersReducedMotion) {
     img.src = `/assets/tools/${file}`;
     img.alt = '';
     img.className = 'about-float-icon';
-    img.loading = 'lazy';
     img.decoding = 'async';
     img.style.width = `${size.toFixed(0)}px`;
     img.style.height = `${size.toFixed(0)}px`;
     img.style.opacity = rand(0.09, 0.165).toFixed(3);
-    aboutFloatField.appendChild(img);
 
     // Distribución estratificada inicial en todo el ancho y todo el alto de la sección
     const col = idx % gridCols;
@@ -1834,6 +1832,9 @@ if (aboutFloatField && aboutSectionEl && !prefersReducedMotion) {
       Math.max(0, row * cellH + rand(0.08, 0.88) * cellH),
       Math.max(40, initialBounds.h - size)
     );
+    const initRot = rand(0, 360);
+    img.style.transform = `translate3d(${initX.toFixed(1)}px, ${initY.toFixed(1)}px, 0) rotate(${initRot.toFixed(1)}deg)`;
+    aboutFloatField.appendChild(img);
 
     const speed = rand(18, 38);
     const angle = pickAngle();
@@ -1849,7 +1850,7 @@ if (aboutFloatField && aboutSectionEl && !prefersReducedMotion) {
       vy: Math.sin(angle) * speed,
       turnRate: pickDir() * rand(0.04, 0.22),
       nextCourseChange: rand(2.5, 7.5),
-      rot: rand(0, 360),
+      rot: initRot,
       vr,
       targetVr: vr,
       nextSpinChange: rand(2.5, 6.5),
