@@ -1779,19 +1779,36 @@ if (aboutFloatField && aboutSectionEl && !prefersReducedMotion) {
   let fieldW = aboutFloatField.clientWidth || window.innerWidth;
   let fieldH = aboutFloatField.clientHeight || 720;
 
-  const getBounds = () => {
-    const aboutRect = aboutSectionEl.getBoundingClientRect();
-    const headerRect = siteHeader?.getBoundingClientRect();
-    const ceiling = headerRect ? Math.max(0, headerRect.bottom - aboutRect.top) : 0;
-    return {
-      w: aboutFloatField.clientWidth || fieldW,
-      h: aboutFloatField.clientHeight || fieldH,
-      minY: Math.min(ceiling, Math.max(0, (aboutFloatField.clientHeight || fieldH) - 120)),
-    };
+  // En coordenadas locales de #about, y = 0 ya coincide exactamente con la base del header
+  // y fieldH coincide con el borde superior de la barra naranja (.trusted-bar).
+  // No depende del scroll, evitando que los íconos se compriman en una misma franja al bajar.
+  const getBounds = () => ({
+    w: aboutFloatField.clientWidth || fieldW,
+    h: aboutFloatField.clientHeight || fieldH,
+    minY: 0,
+  });
+
+  // Mezclar el pool para que los íconos repetidos no queden contiguos
+  for (let i = iconPool.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [iconPool[i], iconPool[j]] = [iconPool[j], iconPool[i]];
+  }
+
+  const pickAngle = () => {
+    let a = rand(0, Math.PI * 2);
+    // Evitar ángulos casi planos para que cada ícono recorra todo el alto con independencia
+    if (Math.abs(Math.sin(a)) < 0.28) {
+      a += (Math.sin(a) >= 0 ? 1 : -1) * 0.35;
+    }
+    return a;
   };
 
   const initialBounds = getBounds();
-  const particles = iconPool.map((file) => {
+  const totalIcons = iconPool.length;
+  const gridCols = isMobileViewport ? 4 : 7;
+  const gridRows = Math.ceil(totalIcons / gridCols);
+
+  const particles = iconPool.map((file, idx) => {
     const size = isMobileViewport ? rand(24, 34) : rand(28, 44);
     const img = document.createElement('img');
     img.src = `/assets/tools/${file}`;
@@ -1804,16 +1821,34 @@ if (aboutFloatField && aboutSectionEl && !prefersReducedMotion) {
     img.style.opacity = rand(0.09, 0.165).toFixed(3);
     aboutFloatField.appendChild(img);
 
-    const maxInitY = Math.max(initialBounds.minY + 10, initialBounds.h - size);
+    // Distribución estratificada inicial en todo el ancho y todo el alto de la sección
+    const col = idx % gridCols;
+    const row = Math.floor(idx / gridCols);
+    const cellW = Math.max(80, initialBounds.w) / gridCols;
+    const cellH = Math.max(240, initialBounds.h) / gridRows;
+    const initX = Math.min(
+      Math.max(0, col * cellW + rand(0.08, 0.88) * cellW),
+      Math.max(40, initialBounds.w - size)
+    );
+    const initY = Math.min(
+      Math.max(0, row * cellH + rand(0.08, 0.88) * cellH),
+      Math.max(40, initialBounds.h - size)
+    );
+
+    const speed = rand(18, 38);
+    const angle = pickAngle();
     const vr = pickDir() * rand(10, 26);
 
     return {
       el: img,
       size,
-      x: rand(0, Math.max(60, initialBounds.w - size)),
-      y: rand(initialBounds.minY, maxInitY),
-      vx: pickDir() * rand(16, 36),
-      vy: pickDir() * rand(14, 32),
+      x: initX,
+      y: initY,
+      speed,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      turnRate: pickDir() * rand(0.04, 0.22),
+      nextCourseChange: rand(2.5, 7.5),
       rot: rand(0, 360),
       vr,
       targetVr: vr,
@@ -1837,11 +1872,29 @@ if (aboutFloatField && aboutSectionEl && !prefersReducedMotion) {
     lastTs = ts;
 
     const { w, h, minY } = getBounds();
+    // Si la sección crece (por ejemplo al abrir un acordeón), reescalar suavemente en altura
+    if (h > fieldH + 40 && fieldH > 0) {
+      const ratio = h / fieldH;
+      for (let i = 0; i < particles.length; i += 1) {
+        particles[i].y = Math.min(h - particles[i].size, particles[i].y * ratio);
+      }
+    }
     fieldW = w;
     fieldH = h;
 
     for (let i = 0; i < particles.length; i += 1) {
       const p = particles[i];
+
+      // Curvatura individual suave para que cada ícono tenga trayectoria propia e independiente
+      p.nextCourseChange -= dt;
+      if (p.nextCourseChange <= 0) {
+        p.turnRate = pickDir() * rand(0.03, 0.24);
+        p.nextCourseChange = rand(3.0, 8.0);
+      }
+      const curAngle = Math.atan2(p.vy, p.vx) + p.turnRate * dt;
+      p.vx = Math.cos(curAngle) * p.speed;
+      p.vy = Math.sin(curAngle) * p.speed;
+
       p.x += p.vx * dt;
       p.y += p.vy * dt;
 
@@ -1861,15 +1914,22 @@ if (aboutFloatField && aboutSectionEl && !prefersReducedMotion) {
         p.x = fieldW;
       }
 
-      // Rebote contra el header (techo) y contra la barra naranja inferior (piso)
+      // Rebote individual contra la base del header (techo) y la barra naranja (piso)
       const maxY = Math.max(minY, fieldH - p.size);
       if (p.y <= minY) {
         p.y = minY;
         p.vy = Math.abs(p.vy);
+        // Pequeña variación angular al rebotar para que no salgan en paralelo
+        const bounceAngle = Math.atan2(p.vy, p.vx) + rand(-0.22, 0.22);
+        p.vx = Math.cos(bounceAngle) * p.speed;
+        p.vy = Math.max(8, Math.abs(Math.sin(bounceAngle) * p.speed));
         p.targetVr = pickDir() * rand(12, 32);
       } else if (p.y >= maxY) {
         p.y = maxY;
         p.vy = -Math.abs(p.vy);
+        const bounceAngle = Math.atan2(p.vy, p.vx) + rand(-0.22, 0.22);
+        p.vx = Math.cos(bounceAngle) * p.speed;
+        p.vy = -Math.max(8, Math.abs(Math.sin(bounceAngle) * p.speed));
         p.targetVr = pickDir() * rand(12, 32);
       }
 
