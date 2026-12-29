@@ -168,16 +168,19 @@
         <div class="about__editorial-grid">
           <!-- Fotografía personal integrada -->
           <aside class="portrait-col reveal">
-            <figure class="portrait-frame portrait-frame--has-photo">
+            <figure class="portrait-frame portrait-frame--has-photo portrait-frame--video">
               <div class="portrait-frame__media">
-                <img
-                  src="/assets/portrait.jpg"
-                  alt="Retrato de Ramiro Supph"
-                  class="portrait-frame__img"
-                  loading="eager"
-                  decoding="async"
-                />
-                <div class="portrait-frame__caption" aria-hidden="true">¡Hola! Soy Ramiro Supph.</div>
+                <video
+                  id="introVideo"
+                  class="portrait-frame__video"
+                  src="/assets/video-inicio/Ramiro-Supph-motion-v4.mp4#t=1.5"
+                  playsinline
+                  preload="metadata"
+                  aria-label="Video de presentación de Ramiro Supph"
+                ></video>
+                <button type="button" class="portrait-frame__play" id="introVideoPlay" aria-label="Reproducir video de presentación">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+                </button>
               </div>
             </figure>
             <a

@@ -7390,6 +7390,56 @@ main#top {
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
+/* Video de presentación en el lugar del retrato (9:16, sin recortes) */
+.portrait-frame--video {
+  aspect-ratio: 9 / 16;
+  background-color: #000000;
+}
+
+.portrait-frame--video:hover {
+  transform: none;
+}
+
+.portrait-frame__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #000000;
+}
+
+.portrait-frame__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 -38px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s var(--ease-expo), background-color 0.25s ease;
+}
+
+.portrait-frame__play svg {
+  width: 34px;
+  height: 34px;
+  margin-left: 4px;
+}
+
+.portrait-frame__play:hover,
+.portrait-frame__play:focus-visible {
+  transform: scale(1.08);
+  background-color: var(--accent-deep);
+}
+
+.portrait-frame__play[hidden] {
+  display: none;
+}
+
 /* Campo de iconos flotantes exclusivo de #about */
 .about-float-field {
   position: absolute;

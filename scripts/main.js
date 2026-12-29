@@ -1738,6 +1738,24 @@ if (!prefersReducedMotion) {
   }
 }
 
+/* Video de presentación: arranca pausado, play central, con sonido y luego controles */
+const introVideo = document.getElementById('introVideo');
+const introVideoPlay = document.getElementById('introVideoPlay');
+if (introVideo && introVideoPlay) {
+  introVideoPlay.addEventListener('click', () => {
+    introVideo.currentTime = 0;
+    introVideo.muted = false;
+    introVideo.controls = true;
+    introVideoPlay.hidden = true;
+    introVideo.play().catch(() => {
+      introVideoPlay.hidden = false;
+    });
+  });
+  introVideo.addEventListener('pause', () => {
+    if (introVideo.ended) introVideoPlay.hidden = false;
+  });
+}
+
 /* ==========================================================================
    ICONOS FLOTANTES DE HERRAMIENTAS (EXCLUSIVO DE #about)
    ========================================================================== */
