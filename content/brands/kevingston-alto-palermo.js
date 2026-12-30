@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TRABAJO FREELANCE — KEVINGSTON - ALTO PALERMO
+   CREACIÓN DE CONTENIDO CON IA GENERATIVA — KEVINGSTON - ALTO PALERMO
    Campaña realizada con IA
    Las piezas se cargan automáticamente desde /assets/brands/kevingston-alto-palermo/
    ========================================================================== */

@@ -1140,6 +1140,66 @@ function renderBrandManualHtml(brand, adjacent) {
   `;
 }
 
+function renderPresentationDeckHtml(brand, adjacent) {
+  return `
+    <div class="brand-experience presentation-deck" data-layout="presentation-deck">
+      <section class="manual-hero" id="projOverview">
+        <div class="agency-hero__top">
+          <span class="agency-route">/proyectos/${escapeHtml(brand.slug)}</span>
+        </div>
+
+        <div class="manual-hero__main">
+          <div class="manual-hero__body">
+            <p class="manual-hero__subtitle">${escapeHtml(brand.subtitle || '')}</p>
+            <h2 class="agency-hero__title" id="projectTitle">${brand.titleHtml || escapeHtml(brand.name)}</h2>
+            <p class="manual-hero__intro">${escapeHtml(brand.intro || '')}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="presentation-deck__showcase" id="projGallery" aria-label="Presentación ${escapeHtml(brand.name)}">
+        <div class="proj-section-label">
+          <span>PRESENTACIÓN INTERACTIVA · 13 LÁMINAS</span>
+        </div>
+        <div class="presentation-deck__stage">
+          <iframe
+            class="presentation-deck__iframe"
+            src="${escapeHtml(brand.deckUrl)}"
+            title="Presentación ${escapeHtml(brand.name)}"
+            allow="autoplay; fullscreen"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+
+      <section class="proj-switcher" id="projSwitcher" aria-label="Navegar a otra marca">
+        <div class="proj-section-label">
+          <span>SIGUIENTE MARCA</span>
+        </div>
+
+        <div class="proj-switcher__grid">
+          <button type="button" class="proj-switch-card" data-switch-brand="${escapeHtml(adjacent.prev.slug)}" data-switch-dir="-1">
+            <span class="proj-switch-card__dir">← ANTERIOR</span>
+            <span class="proj-switch-card__name">${escapeHtml(adjacent.prev.name)}</span>
+          </button>
+
+          <button type="button" class="proj-switch-card proj-switch-card--next" data-switch-brand="${escapeHtml(adjacent.next.slug)}" data-switch-dir="1">
+            <span class="proj-switch-card__dir">SIGUIENTE →</span>
+            <span class="proj-switch-card__name">${escapeHtml(adjacent.next.name)}</span>
+          </button>
+        </div>
+
+        <div class="proj-switcher__return">
+          <button type="button" class="btn-editorial btn-editorial--light" data-close-project>
+            <span>VOLVER AL PORTAFOLIO</span>
+            <span aria-hidden="true">↑</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
 export function renderBrandPageHtml(rawBrand, adjacent) {
   const brand = resolveBrandWithAutoMedia(rawBrand);
   if (brand.layout === 'agency-case' || brand.layout === 'institution-case') {
@@ -1147,6 +1207,9 @@ export function renderBrandPageHtml(rawBrand, adjacent) {
   }
   if (brand.layout === 'brand-manual') {
     return renderBrandManualHtml(brand, adjacent);
+  }
+  if (brand.layout === 'presentation-deck') {
+    return renderPresentationDeckHtml(brand, adjacent);
   }
   const disciplines = getUniqueDisciplines(brand);
   const works = brand.trabajos || [];

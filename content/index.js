@@ -17,6 +17,7 @@ import motions from './brands/motions.js';
 import campanasPublicitarias from './brands/campanas-publicitarias.js';
 import galiciaIndumentaria from './brands/galicia-indumentaria.js';
 import ilustraciones from './brands/ilustraciones.js';
+import portfolioIa from './brands/portfolio-ia.js';
 
 export const BRANDS = [
   macabi,
@@ -27,6 +28,7 @@ export const BRANDS = [
   escuelaDaVinci,
   capitanoAgency,
   kevingstonAltoPalermo,
+  portfolioIa,
   academiaSumeria,
   galiciaIndumentaria,
   landingsTesis,
