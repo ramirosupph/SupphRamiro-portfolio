@@ -7432,9 +7432,10 @@ main#top {
   border-radius: 999px;
   display: grid;
   place-items: center;
-  background-color: var(--accent);
+  background-color: transparent;
+  border: 2.5px solid #ffffff;
   color: #ffffff;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
   transition: transform 0.25s var(--ease-expo), background-color 0.25s ease;
 }
 
@@ -7442,12 +7443,13 @@ main#top {
   width: 34px;
   height: 34px;
   margin-left: 4px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
 }
 
 .portrait-frame__play:hover,
 .portrait-frame__play:focus-visible {
   transform: scale(1.08);
-  background-color: var(--accent-deep);
+  background-color: rgba(255, 255, 255, 0.12);
 }
 
 .portrait-frame__play[hidden] {
