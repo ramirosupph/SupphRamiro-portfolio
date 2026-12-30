@@ -1064,6 +1064,7 @@ main#top {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.6rem;
   width: 100%;
   margin-top: 1.15rem;
   padding: 0.95rem 1.5rem;
@@ -1076,6 +1077,12 @@ main#top {
   text-transform: uppercase;
   border-radius: 999px;
   transition: background-color 0.3s ease, transform 0.3s var(--ease-expo);
+}
+
+.portrait-cv-btn svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
 }
 
 .portrait-cv-btn:hover {
