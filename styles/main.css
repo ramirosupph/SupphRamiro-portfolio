@@ -7467,7 +7467,7 @@ main#top {
 .portrait-video-caption {
   margin: 0.75rem 0 0;
   text-align: center;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem + 6px);
   font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--ink-light-muted);
