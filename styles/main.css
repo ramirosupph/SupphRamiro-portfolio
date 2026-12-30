@@ -840,6 +840,12 @@ a {
   max-width: 18ch;
 }
 
+.section-head__title--single-line {
+  max-width: none;
+  font-size: clamp(1.4rem, 4.6vw, 4.75rem);
+  white-space: nowrap;
+}
+
 .accent-slash,
 .accent-dot {
   color: var(--accent);
