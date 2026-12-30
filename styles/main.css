@@ -7464,6 +7464,15 @@ main#top {
   display: none;
 }
 
+.portrait-video-caption {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-light-muted);
+}
+
 /* Campo de iconos flotantes exclusivo de #about */
 .about-float-field {
   position: absolute;
