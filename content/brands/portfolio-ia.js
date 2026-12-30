@@ -11,6 +11,7 @@ export default {
   layout: 'presentation-deck',
   subtitle: 'Presentación interactiva — Mi historia',
   intro: 'El paso a paso de un video de presentación realizado con inteligencia artificial.',
+  toolsUsed: 'Claude - Antigravity - Even Labs - ChatGPT',
   deckUrl: '/portfolio-ia/index.html',
   logo: null,
   logoSvg: `

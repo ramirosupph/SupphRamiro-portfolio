@@ -1148,12 +1148,20 @@ function renderPresentationDeckHtml(brand, adjacent) {
           <span class="agency-route">/proyectos/${escapeHtml(brand.slug)}</span>
         </div>
 
-        <div class="manual-hero__main">
+        <div class="manual-hero__main ${brand.toolsUsed ? 'manual-hero__main--with-logos' : ''}">
           <div class="manual-hero__body">
             <p class="manual-hero__subtitle">${escapeHtml(brand.subtitle || '')}</p>
             <h2 class="agency-hero__title" id="projectTitle">${brand.titleHtml || escapeHtml(brand.name)}</h2>
             <p class="manual-hero__intro">${escapeHtml(brand.intro || '')}</p>
           </div>
+          ${
+            brand.toolsUsed
+              ? `<div class="presentation-deck__tools">
+                  <span class="manual-hero__tools-label">HERRAMIENTAS UTILIZADAS:</span>
+                  <p class="manual-hero__tools">${escapeHtml(brand.toolsUsed)}</p>
+                </div>`
+              : ''
+          }
         </div>
       </section>
 
